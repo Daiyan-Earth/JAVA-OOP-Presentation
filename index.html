@@ -473,6 +473,24 @@
       cursor: pointer;
       background: transparent;
     }
+
+    /* Undo / Redo disabled state & minimal toast */
+    .history-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: 1.5px 1.5px 0px var(--ink-black) !important;
+    }
+
+    #history-toast {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #history-toast.toast-hidden {
+      opacity: 0;
+      transform: translate(-50%, -8px);
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="edit-mode swiss-grid-bg selection:bg-[#FF5500] selection:text-[#FBF7F0]">
@@ -482,16 +500,19 @@
     <div id="progress-bar" class="h-full bg-orange transition-all duration-300" style="width: 7.7%"></div>
   </div>
 
-  <!-- ========================================================================
-       DISTRACTION-FREE FULL-VIEW HOVER HUD (VISIBLE ONLY ON HOVER IN FULL VIEW)
-       ======================================================================== -->
+  <!-- UNDO / REDO FEEDBACK TOAST -->
+  <div id="history-toast" class="toast-hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-obsidian text-cream border border-orange px-3.5 py-1.5 rounded-full font-mono-code text-[11px] font-bold shadow-lg flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-orange inline-block"></span>
+    <span id="history-toast-text">UNDO</span>
+  </div>
+
+  <!-- FULL-VIEW HOVER EXIT HUD (VISIBLE ONLY ON HOVER IN FULL VIEW) -->
   <div id="fullview-hover-zone" class="hidden fixed top-0 right-0 z-50 p-4 items-center justify-end">
-    <div id="fullview-hud" class="flex items-center gap-2 bg-obsidian text-cream px-3 py-1.5 rounded-full border border-obsidian shadow-lg font-mono-code text-[11px]">
-      <span id="fv-counter" class="text-orange font-bold">01 / 13</span>
-      <span class="opacity-40">|</span>
-      <button id="fv-prev" class="px-1.5 py-0.5 hover:text-orange cursor-pointer" title="Previous Slide">&larr;</button>
-      <button id="fv-next" class="px-1.5 py-0.5 hover:text-orange cursor-pointer" title="Next Slide">&rarr;</button>
-      <span class="opacity-40">|</span>
+    <div id="fullview-hud" class="flex items-center gap-1.5 bg-obsidian text-cream border border-orange px-3 py-1.5 rounded-full font-mono-code text-[11px] shadow-xl">
+      <button id="fv-prev" class="px-1.5 hover:text-orange font-bold cursor-pointer" title="Previous Slide">&larr;</button>
+      <span id="fv-counter" class="text-cream/80 px-1">01 / 13</span>
+      <button id="fv-next" class="px-1.5 hover:text-orange font-bold cursor-pointer" title="Next Slide">&rarr;</button>
+      <span class="opacity-30 mx-0.5">|</span>
       <button id="btn-exit-fullview" class="text-orange font-bold hover:underline cursor-pointer">EXIT [ESC]</button>
     </div>
   </div>
@@ -526,6 +547,16 @@
 
       <!-- Right: Compact Studio Controls -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+
+        <!-- Undo / Redo Buttons (Ctrl+Z / Ctrl+Y) -->
+        <div class="flex items-center gap-1">
+          <button id="btn-undo" class="history-btn brutal-btn bg-cream text-obsidian w-7 h-7 rounded-md flex items-center justify-center" title="Undo (Ctrl+Z)" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </button>
+          <button id="btn-redo" class="history-btn brutal-btn bg-cream text-obsidian w-7 h-7 rounded-md flex items-center justify-center" title="Redo (Ctrl+Y)" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          </button>
+        </div>
 
         <!-- Edit / Present Toggle -->
         <button id="btn-mode-toggle" class="brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded-md font-mono-code text-[11px] font-bold flex items-center gap-1.5" title="Toggle Edit / Present Mode (E)">
@@ -2053,7 +2084,7 @@
       'use strict';
 
       /* --------------------------------------------------------------------
-         CORE STATE & DOM REFERENCES
+         1. CORE STATE & ALL DOM REFERENCES (DECLARED UP FRONT — ZERO TDZ)
          -------------------------------------------------------------------- */
       const viewport = document.getElementById('slides-viewport');
       const progressBar = document.getElementById('progress-bar');
@@ -2070,398 +2101,9 @@
       const addSlideModal = document.getElementById('add-slide-modal');
       const themePanel = document.getElementById('theme-panel');
       const insertDropdown = document.getElementById('insert-dropdown');
-
-      let currentSlide = 0;
-      let isEditMode = true;
-      let isFullView = false;
-
-      const speakerScripts = [
-        'Welcome! Today we explore Java Object-Oriented Programming visually and directly through live Java code.',
-        'Here is our roadmap. Click any GO button to jump straight to a topic, and flip between VISUAL and JAVA CODE on every concept.',
-        'Procedural code shares fragile global state. OOP stamps clean, isolated Car objects from a single class blueprint — toggle JAVA CODE to inspect CarDemo.java.',
-        'Encapsulation locks private fields inside a capsule. Validated deposits succeed; direct balance tampering is blocked at compile time.',
-        'Inheritance lets ElectricCar and Drone reuse Vehicle code while overriding move() with specialized behavior.',
-        'Polymorphism means calling Notification.send() once while the JVM dynamically dispatches Email, SMS, or Push at runtime.',
-        'Abstraction separates the simple startEngine() dashboard from complex fuel, key, and spark internals underneath.',
-        'Exception handling wraps risky math in try, intercepts ArithmeticException on zero in catch, and always cleans up in finally.',
-        'Event handling follows the Observer loop: JButton emits an ActionEvent object directly into registered actionPerformed listeners.',
-        'Drag the diff slider to see how Java 8 Lambdas collapse a 6-line Anonymous Inner Class down to 1 readable line.',
-        'Click the live simulated Swing JFrame buttons to watch each bound Lambda expression highlight and fire in real time.',
-        'Click Trace Signal Flow to see how Swing UI Events, Lambdas, OOP Models, and Exception Guards unite into one Java app.',
-        'To wrap up: protect state, code to interfaces, handle failures cleanly, and wire UI events with crisp Lambdas.'
-      ];
-
-      function pad2(n) {
-        return String(n).padStart(2, '0');
-      }
-
-      function getSlides() {
-        return Array.from(viewport.querySelectorAll(':scope > section.slide'));
-      }
-
-      /* --------------------------------------------------------------------
-         SLIDE NAVIGATION, MAP & VISUAL/CODE VIEW TOGGLE
-         -------------------------------------------------------------------- */
-      function rebuildSlideMap() {
-        const slides = getSlides();
-        slideMapList.innerHTML = '';
-        slides.forEach((slide, idx) => {
-          const title = slide.dataset.slideTitle || slide.querySelector('h1, h2')?.textContent?.trim() || `Slide ${idx + 1}`;
-          const btn = document.createElement('button');
-          btn.className = `w-full text-left px-2.5 py-1.5 rounded font-mono-code text-xs flex items-center gap-2 cursor-pointer ${
-            idx === currentSlide ? 'bg-obsidian text-cream font-bold' : 'hover:bg-soft text-obsidian'
-          }`;
-          btn.innerHTML = `<span class="${idx === currentSlide ? 'text-orange' : 'text-muted'} font-bold">${pad2(idx + 1)}</span><span class="truncate">${title}</span>`;
-          btn.addEventListener('click', () => {
-            goToSlide(idx);
-            slideMapPopover.classList.add('hidden');
-          });
-          slideMapList.appendChild(btn);
-        });
-      }
-
-      function renderSlideState() {
-        const slides = getSlides();
-        if (!slides.length) return;
-        currentSlide = Math.max(0, Math.min(currentSlide, slides.length - 1));
-
-        slides.forEach((s, i) => {
-          s.classList.toggle('active', i === currentSlide);
-        });
-
-        const label = `${pad2(currentSlide + 1)} / ${pad2(slides.length)}`;
-        slideCounter.textContent = label;
-        fvCounter.textContent = label;
-        progressBar.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
-
-        const active = slides[currentSlide];
-        btnDeleteSlide.classList.toggle('hidden', active.dataset.custom !== 'true');
-
-        // Sync speaker script
-        speakerTextarea.value = speakerScripts[currentSlide] || '';
-
-        // Sync per-slide background picker
-        const pickSlideBg = document.getElementById('pick-slide-bg');
-        if (pickSlideBg) {
-          pickSlideBg.value = active.dataset.customBg || document.getElementById('pick-cream').value;
-        }
-
-        rebuildSlideMap();
-        deselectInspector();
-      }
-
-      function goToSlide(idx) {
-        const slides = getSlides();
-        if (idx < 0 || idx >= slides.length) return;
-        currentSlide = idx;
-        renderSlideState();
-      }
-
-      function toggleSlideVisualCode(slide, target) {
-        const visualPanel = slide.querySelector('[data-panel="visual"]');
-        const codePanel = slide.querySelector('[data-panel="code"]');
-        if (!visualPanel || !codePanel) return;
-
-        const showCode = target === 'code';
-        visualPanel.classList.toggle('hidden', showCode);
-        codePanel.classList.toggle('hidden', !showCode);
-        if (showCode) {
-          codePanel.classList.add('grid');
-        } else {
-          codePanel.classList.remove('grid');
-        }
-
-        slide.querySelectorAll('.view-tab').forEach(tab => {
-          const active = tab.dataset.viewTarget === target;
-          tab.classList.toggle('active', active && target === 'visual');
-          tab.classList.toggle('active-orange', active && target === 'code');
-        });
-      }
-
-      // Bind Visual / Code toggle buttons on all slides
-      document.addEventListener('click', (e) => {
-        const tab = e.target.closest('.view-tab');
-        if (!tab) return;
-        const slide = tab.closest('section.slide');
-        if (slide) toggleSlideVisualCode(slide, tab.dataset.viewTarget);
-      });
-
-      // Index slide jump buttons
-      document.querySelectorAll('.index-jump-btn').forEach(btn => {
-        btn.addEventListener('click', () => goToSlide(Number(btn.dataset.jump)));
-      });
-
-      document.getElementById('btn-prev').addEventListener('click', () => goToSlide(currentSlide - 1));
-      document.getElementById('btn-next').addEventListener('click', () => goToSlide(currentSlide + 1));
-      document.getElementById('fv-prev').addEventListener('click', () => goToSlide(currentSlide - 1));
-      document.getElementById('fv-next').addEventListener('click', () => goToSlide(currentSlide + 1));
-
-      // Slide Map Popover
-      document.getElementById('btn-slide-map').addEventListener('click', (e) => {
-        e.stopPropagation();
-        rebuildSlideMap();
-        slideMapPopover.classList.toggle('hidden');
-      });
-
-      /* --------------------------------------------------------------------
-         EDIT MODE / PRESENT MODE & FULL-VIEW PRESENTATION MODE
-         -------------------------------------------------------------------- */
-      function applyEditMode(editable) {
-        isEditMode = editable;
-        document.body.classList.toggle('edit-mode', editable);
-        document.body.classList.toggle('present-mode', !editable);
-        modeLabel.textContent = editable ? 'EDIT [E]' : 'PRESENT [E]';
-        modeDot.style.backgroundColor = editable ? 'var(--accent-orange)' : '#16A34A';
-
-        document.querySelectorAll('[data-editable]').forEach(el => {
-          el.setAttribute('contenteditable', editable ? 'true' : 'false');
-          el.setAttribute('spellcheck', 'false');
-        });
-
-        if (!editable) deselectInspector();
-      }
-
-      btnModeToggle.addEventListener('click', () => applyEditMode(!isEditMode));
-
-      function enterFullView() {
-        isFullView = true;
-        applyEditMode(false);
-        document.body.classList.add('full-view');
-        themePanel.classList.add('hidden');
-        insertDropdown.classList.add('hidden');
-        slideMapPopover.classList.add('hidden');
-        speakerDrawer.classList.add('closed');
-        if (document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        }
-      }
-
-      function exitFullView() {
-        isFullView = false;
-        document.body.classList.remove('full-view');
-        if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
-        }
-      }
-
-      document.getElementById('btn-full-view').addEventListener('click', enterFullView);
-      document.getElementById('btn-exit-fullview').addEventListener('click', exitFullView);
-      document.addEventListener('fullscreenchange', () => {
-        if (!document.fullscreenElement && isFullView) {
-          document.body.classList.remove('full-view');
-          isFullView = false;
-        }
-      });
-
-      /* --------------------------------------------------------------------
-         SPEAKER SCRIPT DRAWER
-         -------------------------------------------------------------------- */
-      function toggleScriptDrawer() {
-        speakerDrawer.classList.toggle('closed');
-      }
-
-      document.getElementById('btn-script-toggle').addEventListener('click', toggleScriptDrawer);
-      document.getElementById('btn-close-script').addEventListener('click', () => speakerDrawer.classList.add('closed'));
-      speakerTextarea.addEventListener('input', () => {
-        speakerScripts[currentSlide] = speakerTextarea.value;
-      });
-
-      /* --------------------------------------------------------------------
-         CODE SPOTLIGHT PILLS & ONE-CLICK COPY JAVA
-         -------------------------------------------------------------------- */
-      document.addEventListener('click', (e) => {
-        const pill = e.target.closest('.spot-pill');
-        if (pill) {
-          const panel = pill.closest('[data-panel="code"]');
-          if (!panel) return;
-          const codeHost = panel.querySelector('[data-code-block]');
-          const noteBox = panel.querySelector('[data-spot-note]');
-
-          panel.querySelectorAll('.spot-pill').forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
-          if (noteBox && pill.dataset.note) noteBox.textContent = pill.dataset.note;
-
-          const linesSpec = pill.dataset.lines;
-          if (linesSpec === 'all') {
-            codeHost.classList.remove('code-block-spotlight');
-            codeHost.querySelectorAll('.code-line').forEach(l => l.classList.remove('is-lit'));
-          } else {
-            const set = new Set(linesSpec.split(',').map(s => s.trim()));
-            codeHost.classList.add('code-block-spotlight');
-            codeHost.querySelectorAll('.code-line').forEach(l => {
-              l.classList.toggle('is-lit', set.has(l.dataset.line));
-            });
-          }
-          return;
-        }
-
-        const copyBtn = e.target.closest('.btn-copy-code');
-        if (copyBtn) {
-          const container = copyBtn.closest('.brutal-card');
-          const codeHost = container?.querySelector('[data-code-block]');
-          if (!codeHost) return;
-          const text = Array.from(codeHost.querySelectorAll('.code-line'))
-            .map(row => row.querySelector('span[data-editable]')?.textContent || '')
-            .join('\n');
-
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (err) {}
-          document.body.removeChild(ta);
-
-          const prev = copyBtn.textContent;
-          copyBtn.textContent = 'COPIED!';
-          setTimeout(() => { copyBtn.textContent = prev; }, 1200);
-        }
-      });
-
-      /* --------------------------------------------------------------------
-         INSERTABLE DRAGGABLE & RESIZABLE SHAPES + CODE SNIPPETS STUDIO
-         -------------------------------------------------------------------- */
-      document.getElementById('btn-insert-menu').addEventListener('click', (e) => {
-        e.stopPropagation();
-        insertDropdown.classList.toggle('hidden');
-      });
-
-      const shapePalettes = [
-        { bg: '#FBF7F0', fg: '#121212' },
-        { bg: '#121212', fg: '#FBF7F0' },
-        { bg: '#FF5500', fg: '#FBF7F0' },
-        { bg: '#EAE3D5', fg: '#121212' }
-      ];
-
-      function makeItemInteractive(item) {
-        let dragging = false;
-        let resizing = false;
-        let startX = 0, startY = 0, origL = 0, origT = 0, origW = 0, origH = 0;
-
-        item.addEventListener('pointerdown', (e) => {
-          if (!isEditMode) return;
-          if (e.target.closest('.canvas-item-controls')) return;
-          if (e.target.isContentEditable && document.activeElement === e.target) return;
-
-          if (e.target.classList.contains('ci-resize')) {
-            resizing = true;
-            startX = e.clientX;
-            startY = e.clientY;
-            origW = item.offsetWidth;
-            origH = item.offsetHeight;
-            item.setPointerCapture(e.pointerId);
-            e.stopPropagation();
-            return;
-          }
-
-          dragging = true;
-          startX = e.clientX;
-          startY = e.clientY;
-          origL = item.offsetLeft;
-          origT = item.offsetTop;
-          item.setPointerCapture(e.pointerId);
-        });
-
-        item.addEventListener('pointermove', (e) => {
-          if (resizing) {
-            item.style.width = `${Math.max(80, origW + (e.clientX - startX))}px`;
-            item.style.minHeight = `${Math.max(36, origH + (e.clientY - startY))}px`;
-          } else if (dragging) {
-            item.style.left = `${origL + (e.clientX - startX)}px`;
-            item.style.top = `${origT + (e.clientY - startY)}px`;
-          }
-        });
-
-        item.addEventListener('pointerup', () => {
-          dragging = false;
-          resizing = false;
-        });
-
-        item.querySelector('.ci-del')?.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (selectedEl === item) deselectInspector();
-          item.remove();
-        });
-
-        let palIdx = 0;
-        item.querySelector('.ci-color')?.addEventListener('click', (e) => {
-          e.stopPropagation();
-          palIdx = (palIdx + 1) % shapePalettes.length;
-          const body = item.querySelector('.ci-body');
-          if (body) {
-            body.style.backgroundColor = shapePalettes[palIdx].bg;
-            body.style.color = shapePalettes[palIdx].fg;
-          }
-        });
-
-        let angle = 0;
-        item.querySelector('.ci-rot')?.addEventListener('click', (e) => {
-          e.stopPropagation();
-          angle = (angle + 15) % 360;
-          item.dataset.rot = String(angle);
-          item.style.transform = `rotate(${angle}deg)`;
-        });
-      }
-
-      function insertCanvasItem(type) {
-        const activeSlide = getSlides()[currentSlide];
-        if (!activeSlide) return;
-
-        const wrap = document.createElement('div');
-        wrap.className = 'canvas-item';
-        wrap.style.left = `${80 + Math.floor(Math.random() * 90)}px`;
-        wrap.style.top = `${90 + Math.floor(Math.random() * 60)}px`;
-
-        const controls = `
-          <div class="canvas-item-controls absolute -top-7 right-0 flex items-center gap-1 bg-obsidian text-cream px-1.5 py-0.5 rounded font-mono-code text-[10px]">
-            <button class="ci-color hover:text-orange px-1 cursor-pointer" title="Cycle Color">CLR</button>
-            <button class="ci-rot hover:text-orange px-1 cursor-pointer" title="Rotate +15deg">ROT</button>
-            <button class="ci-del text-orange font-bold px-1 cursor-pointer" title="Delete">&times;</button>
-          </div>
-          <div class="ci-resize" title="Drag to resize"></div>
-        `;
-
-        if (type === 'rect') {
-          wrap.style.width = '200px';
-          wrap.innerHTML = `${controls}<div class="ci-body brutal-card bg-cream p-4 font-display font-bold text-sm" data-editable>Editable Box</div>`;
-        } else if (type === 'circle') {
-          wrap.style.width = '115px';
-          wrap.innerHTML = `${controls}<div class="ci-body brutal-card bg-orange text-cream rounded-full aspect-square flex items-center justify-center p-3 text-center font-mono-code text-xs font-bold" data-editable>Node</div>`;
-        } else if (type === 'triangle') {
-          wrap.style.width = '140px';
-          wrap.innerHTML = `${controls}<div class="ci-body flex flex-col items-center justify-center p-2"><svg viewBox="0 0 120 104" class="w-full h-auto"><polygon points="60,4 116,100 4,100" fill="var(--accent-orange)" stroke="var(--ink-black)" stroke-width="3"/></svg><span class="font-mono-code text-[11px] font-bold -mt-8 text-cream" data-editable>ALERT</span></div>`;
-        } else if (type === 'arrow') {
-          wrap.style.width = '160px';
-          wrap.innerHTML = `${controls}<div class="ci-body p-2 flex items-center"><svg viewBox="0 0 160 28" class="w-full h-7"><line x1="4" y1="14" x2="142" y2="14" stroke="var(--accent-orange)" stroke-width="3"/><polyline points="134,5 150,14 134,23" fill="none" stroke="var(--ink-black)" stroke-width="3"/></svg></div>`;
-        } else if (type === 'pill') {
-          wrap.innerHTML = `${controls}<div class="ci-body brutal-card bg-obsidian text-cream rounded-full px-4 py-1.5 font-mono-code text-xs font-bold whitespace-nowrap" data-editable>KEY CALLOUT</div>`;
-        } else if (type === 'textbox') {
-          wrap.style.width = '240px';
-          wrap.innerHTML = `${controls}<div class="ci-body p-2 font-display text-lg font-bold" data-editable>Click to edit text...</div>`;
-        } else if (type === 'divider') {
-          wrap.style.width = '260px';
-          wrap.innerHTML = `${controls}<div class="ci-body py-2"><div class="w-full h-1 bg-orange rounded-full"></div></div>`;
-        } else {
-          wrap.style.width = '340px';
-          wrap.innerHTML = `${controls}<div class="ci-body brutal-card bg-obsidian text-cream p-4 font-mono-code text-xs"><div class="text-orange font-bold text-[10px] mb-1.5 border-b border-cream/20 pb-1" data-editable>Snippet.java</div><pre class="leading-relaxed whitespace-pre-wrap" data-editable>System.out.println("Hello OOP!");</pre></div>`;
-        }
-
-        activeSlide.appendChild(wrap);
-        makeItemInteractive(wrap);
-        applyEditMode(isEditMode);
-        selectForInspector(wrap);
-        insertDropdown.classList.add('hidden');
-      }
-
-      document.querySelectorAll('.insert-item-btn').forEach(btn => {
-        btn.addEventListener('click', () => insertCanvasItem(btn.dataset.insert));
-      });
-
-      /* --------------------------------------------------------------------
-         UNIVERSAL LIVE ELEMENT INSPECTOR (STYLE ANY ELEMENT ON ANY SLIDE)
-         -------------------------------------------------------------------- */
       const inspector = document.getElementById('element-inspector');
+
+      // Universal Element Inspector controls
       const inspTag = document.getElementById('insp-tag');
       const inspBg = document.getElementById('insp-bg');
       const inspColor = document.getElementById('insp-color');
@@ -2475,10 +2117,637 @@
       const inspOpacity = document.getElementById('insp-opacity');
       const inspMove = document.getElementById('insp-move');
       const inspUndo = document.getElementById('insp-undo');
+      const btnUndo = document.getElementById('btn-undo');
+      const btnRedo = document.getElementById('btn-redo');
+      const historyToast = document.getElementById('history-toast');
+      const historyToastText = document.getElementById('history-toast-text');
 
+      // Theme & slide background controls
+      const pickCream = document.getElementById('pick-cream');
+      const pickBlack = document.getElementById('pick-black');
+      const pickOrange = document.getElementById('pick-orange');
+      const pickBorder = document.getElementById('pick-border');
+      const pickSlideBg = document.getElementById('pick-slide-bg');
+      const themeFontScale = document.getElementById('theme-font-scale');
+      const themeRadius = document.getElementById('theme-radius');
+      const themeShadow = document.getElementById('theme-shadow');
+
+      let currentSlide = 0;
+      let isEditMode = true;
+      let wasEditModeBeforeFullView = true;
+      let isFullView = false;
       let selectedEl = null;
       let lastDeleted = null;
 
+      /* --------------------------------------------------------------------
+         1B. UNIFIED UNDO (CTRL+Z) / REDO (CTRL+Y) HISTORY ENGINE
+         -------------------------------------------------------------------- */
+      const MAX_HISTORY = 100;
+      const undoStack = [];
+      const redoStack = [];
+      let isRestoringHistory = false;
+      let toastTimer = null;
+
+      // Pending continuous edit sessions (committed on change/blur or before undo)
+      let activeTextEdit = null;
+      let textEditDebounce = null;
+      let activeSpeakerEdit = null;
+      let speakerDebounce = null;
+      let pendingStyleSession = null;
+      let pendingThemeSession = null;
+      let pendingSlideBgSession = null;
+
+      // Tracked theme state for clean before/after snapshots
+      const currentTheme = {
+        cream: '#FBF7F0',
+        black: '#121212',
+        orange: '#FF5500',
+        border: '#EAE3D5',
+        scale: 100,
+        radius: 12,
+        shadow: 4,
+        pattern: 'dots'
+      };
+
+      function showHistoryToast(msg) {
+        historyToastText.textContent = msg;
+        historyToast.classList.remove('toast-hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          historyToast.classList.add('toast-hidden');
+        }, 1300);
+      }
+
+      function updateHistoryButtons() {
+        btnUndo.disabled = undoStack.length === 0;
+        btnRedo.disabled = redoStack.length === 0;
+        inspUndo.classList.toggle('hidden', undoStack.length === 0);
+      }
+
+      function pushHistory(cmd) {
+        if (isRestoringHistory) return;
+        undoStack.push(cmd);
+        if (undoStack.length > MAX_HISTORY) undoStack.shift();
+        redoStack.length = 0;
+        updateHistoryButtons();
+      }
+
+      function focusSlideContaining(el) {
+        if (!el) return;
+        const slide = el.tagName === 'SECTION' ? el : el.closest?.('section.slide');
+        if (!slide) return;
+        const idx = getSlides().indexOf(slide);
+        if (idx !== -1 && idx !== currentSlide) {
+          goToSlide(idx);
+        }
+      }
+
+      // Snapshots for Element Inspector & Free Drag
+      function captureElementStyle(el) {
+        return {
+          style: el.getAttribute('style') || '',
+          rot: el.dataset.rot ?? '',
+          scl: el.dataset.scl ?? '',
+          dx: el.dataset.dx ?? '',
+          dy: el.dataset.dy ?? '',
+          freeDrag: el.dataset.freeDrag ?? ''
+        };
+      }
+
+      function applyElementStyle(el, snap) {
+        if (snap.style) el.setAttribute('style', snap.style);
+        else el.removeAttribute('style');
+        if (snap.rot !== '') el.dataset.rot = snap.rot; else delete el.dataset.rot;
+        if (snap.scl !== '') el.dataset.scl = snap.scl; else delete el.dataset.scl;
+        if (snap.dx !== '') el.dataset.dx = snap.dx; else delete el.dataset.dx;
+        if (snap.dy !== '') el.dataset.dy = snap.dy; else delete el.dataset.dy;
+        if (snap.freeDrag !== '') el.dataset.freeDrag = snap.freeDrag; else delete el.dataset.freeDrag;
+      }
+
+      function styleSnapsEqual(a, b) {
+        return a.style === b.style && a.rot === b.rot && a.scl === b.scl &&
+          a.dx === b.dx && a.dy === b.dy && a.freeDrag === b.freeDrag;
+      }
+
+      function recordElementStyleChange(el, before, label) {
+        const after = captureElementStyle(el);
+        if (styleSnapsEqual(before, after)) return;
+        pushHistory({
+          label,
+          undo() {
+            focusSlideContaining(el);
+            applyElementStyle(el, before);
+            if (isEditMode && el.style.display !== 'none' && el.isConnected) selectForInspector(el);
+            else if (selectedEl === el) deselectInspector();
+          },
+          redo() {
+            focusSlideContaining(el);
+            applyElementStyle(el, after);
+            if (isEditMode && el.style.display !== 'none' && el.isConnected) selectForInspector(el);
+            else if (selectedEl === el) deselectInspector();
+          }
+        });
+      }
+
+      function beginStyleSession(el, label) {
+        if (!el) return;
+        if (pendingStyleSession && pendingStyleSession.el !== el) {
+          commitStyleSession();
+        }
+        if (!pendingStyleSession) {
+          pendingStyleSession = { el, label, before: captureElementStyle(el) };
+        }
+      }
+
+      function commitStyleSession() {
+        if (!pendingStyleSession) return;
+        const { el, label, before } = pendingStyleSession;
+        pendingStyleSession = null;
+        recordElementStyleChange(el, before, label);
+      }
+
+      // Snapshots for Canvas Items (Shapes / Code Snippets)
+      function captureCanvasGeom(item) {
+        return {
+          left: item.style.left || '',
+          top: item.style.top || '',
+          width: item.style.width || '',
+          height: item.style.height || '',
+          transform: item.style.transform || '',
+          rot: item.dataset.rot ?? ''
+        };
+      }
+
+      function applyCanvasGeom(item, g) {
+        item.style.left = g.left;
+        item.style.top = g.top;
+        item.style.width = g.width;
+        item.style.height = g.height;
+        item.style.transform = g.transform;
+        if (g.rot !== '') item.dataset.rot = g.rot;
+        else delete item.dataset.rot;
+      }
+
+      // Snapshots for Per-Slide Background
+      function captureSlideBg(slide) {
+        return {
+          customBg: slide.dataset.customBg ?? '',
+          bg: slide.style.backgroundColor || '',
+          padding: slide.style.padding || '',
+          radius: slide.style.borderRadius || ''
+        };
+      }
+
+      function applySlideBg(slide, snap) {
+        if (snap.customBg !== '') slide.dataset.customBg = snap.customBg;
+        else delete slide.dataset.customBg;
+        slide.style.backgroundColor = snap.bg;
+        slide.style.padding = snap.padding;
+        slide.style.borderRadius = snap.radius;
+        if (getSlides()[currentSlide] === slide) {
+          pickSlideBg.value = slide.dataset.customBg || pickCream.value;
+        }
+      }
+
+      function commitSlideBgSession() {
+        if (!pendingSlideBgSession) return;
+        const { slide, before } = pendingSlideBgSession;
+        pendingSlideBgSession = null;
+        const after = captureSlideBg(slide);
+        if (before.customBg === after.customBg && before.bg === after.bg) return;
+        pushHistory({
+          label: 'Slide Background',
+          undo() {
+            focusSlideContaining(slide);
+            applySlideBg(slide, before);
+          },
+          redo() {
+            focusSlideContaining(slide);
+            applySlideBg(slide, after);
+          }
+        });
+      }
+
+      // Snapshots for Global Theme & UI Tokens
+      function captureThemeState() {
+        return { ...currentTheme };
+      }
+
+      function commitThemeSession() {
+        if (!pendingThemeSession) return;
+        const before = pendingThemeSession;
+        pendingThemeSession = null;
+        const after = captureThemeState();
+        if (JSON.stringify(before) === JSON.stringify(after)) return;
+        pushHistory({
+          label: 'Theme Change',
+          undo() { applyThemeState(before); },
+          redo() { applyThemeState(after); }
+        });
+      }
+
+      // Commit pending inline text & speaker script edits
+      function commitTextEdit() {
+        clearTimeout(textEditDebounce);
+        if (!activeTextEdit) return;
+        const { el, beforeHTML } = activeTextEdit;
+        const afterHTML = el.innerHTML;
+        if (afterHTML === beforeHTML) return;
+        activeTextEdit.beforeHTML = afterHTML;
+        pushHistory({
+          label: 'Text Edit',
+          undo() {
+            focusSlideContaining(el);
+            el.innerHTML = beforeHTML;
+            if (activeTextEdit && activeTextEdit.el === el) activeTextEdit.beforeHTML = beforeHTML;
+          },
+          redo() {
+            focusSlideContaining(el);
+            el.innerHTML = afterHTML;
+            if (activeTextEdit && activeTextEdit.el === el) activeTextEdit.beforeHTML = afterHTML;
+          }
+        });
+      }
+
+      function commitSpeakerEdit() {
+        clearTimeout(speakerDebounce);
+        if (!activeSpeakerEdit) return;
+        const { slideIdx, before } = activeSpeakerEdit;
+        const after = speakerScripts[slideIdx] || '';
+        if (after === before) return;
+        activeSpeakerEdit.before = after;
+        pushHistory({
+          label: 'Speaker Script',
+          undo() {
+            speakerScripts[slideIdx] = before;
+            if (currentSlide === slideIdx) speakerTextarea.value = before;
+            if (activeSpeakerEdit && activeSpeakerEdit.slideIdx === slideIdx) activeSpeakerEdit.before = before;
+          },
+          redo() {
+            speakerScripts[slideIdx] = after;
+            if (currentSlide === slideIdx) speakerTextarea.value = after;
+            if (activeSpeakerEdit && activeSpeakerEdit.slideIdx === slideIdx) activeSpeakerEdit.before = after;
+          }
+        });
+      }
+
+      function flushPendingEdits() {
+        commitTextEdit();
+        commitSpeakerEdit();
+        commitStyleSession();
+        commitThemeSession();
+        commitSlideBgSession();
+      }
+
+      function performUndo() {
+        flushPendingEdits();
+        if (!undoStack.length) {
+          showHistoryToast('NOTHING TO UNDO');
+          return;
+        }
+        const cmd = undoStack.pop();
+        isRestoringHistory = true;
+        try {
+          cmd.undo();
+        } finally {
+          isRestoringHistory = false;
+        }
+        redoStack.push(cmd);
+        updateHistoryButtons();
+        showHistoryToast(`UNDO: ${cmd.label}`);
+      }
+
+      function performRedo() {
+        flushPendingEdits();
+        if (!redoStack.length) {
+          showHistoryToast('NOTHING TO REDO');
+          return;
+        }
+        const cmd = redoStack.pop();
+        isRestoringHistory = true;
+        try {
+          cmd.redo();
+        } finally {
+          isRestoringHistory = false;
+        }
+        undoStack.push(cmd);
+        updateHistoryButtons();
+        showHistoryToast(`REDO: ${cmd.label}`);
+      }
+
+      btnUndo.addEventListener('click', performUndo);
+      btnRedo.addEventListener('click', performRedo);
+
+      // Track inline [data-editable] text changes automatically
+      viewport.addEventListener('focusin', (e) => {
+        const el = e.target.closest?.('[data-editable]');
+        if (!el || !el.isContentEditable) return;
+        if (activeTextEdit && activeTextEdit.el !== el) commitTextEdit();
+        activeTextEdit = { el, beforeHTML: el.innerHTML };
+      });
+
+      viewport.addEventListener('input', (e) => {
+        const el = e.target.closest?.('[data-editable]');
+        if (!el || !el.isContentEditable) return;
+        if (!activeTextEdit || activeTextEdit.el !== el) {
+          activeTextEdit = { el, beforeHTML: el.innerHTML };
+        }
+        clearTimeout(textEditDebounce);
+        textEditDebounce = setTimeout(commitTextEdit, 700);
+      });
+
+      viewport.addEventListener('focusout', (e) => {
+        const el = e.target.closest?.('[data-editable]');
+        if (!el || !activeTextEdit || activeTextEdit.el !== el) return;
+        commitTextEdit();
+        activeTextEdit = null;
+      });
+
+      // Default speaker scripts for all 13 slides (editable live)
+      const speakerScripts = [
+        'Welcome to Object-Oriented Programming in Java. Today we will explore every core pillar visually and line-by-line in real Java code.',
+        'Here is our roadmap. Every topic includes both an interactive visual sandbox and a spotlighted Java code walkthrough—click any GO button to jump directly.',
+        'Procedural code shares raw global variables, causing tangled side effects. OOP bundles state and methods inside isolated Class blueprints stamped into Heap memory.',
+        'Encapsulation protects private fields inside a capsule. External callers must go through validated public methods—direct mutation fails at compile time.',
+        'Inheritance lets ElectricCar and Drone reuse shared Vehicle state while overriding specialized move() behaviors cleanly.',
+        'Polymorphism lets one Notification.send() call dispatch to Email, SMS, or Push implementations dynamically at runtime—zero if/else chains.',
+        'Abstraction separates the simple driver dashboard from intricate fuel injection and spark timing internals hidden underneath.',
+        'Exception handling keeps the JVM resilient: risky code runs in try, errors recover in catch, and finally always releases resources.',
+        'Event handling uses the Observer pattern: a Swing JButton emits an ActionEvent object that notifies registered ActionListener callbacks.',
+        'Before Java 8, wiring one line of click logic required 6 lines of Anonymous Inner Class ceremony. Lambdas strip away 83% of that boilerplate.',
+        'Here is a live Swing JFrame counter. Watch how each button click executes its exact 1-line lambda expression on the Event Dispatch Thread.',
+        'Trace the full Java desktop architecture: Swing UI events flow through concise Lambdas into encapsulated OOP models protected by try/catch blocks.',
+        'To recap: isolate state in objects, lock fields privately, extend and dispatch polymorphically, hide complexity, handle exceptions, and wire events with lambdas.'
+      ];
+
+      /* --------------------------------------------------------------------
+         2. CORE SLIDE NAVIGATION, MAP & EDIT/PRESENT MODE
+         -------------------------------------------------------------------- */
+      function getSlides() {
+        return Array.from(viewport.querySelectorAll('section.slide'));
+      }
+
+      function formatSlideNum(idx) {
+        return String(idx + 1).padStart(2, '0');
+      }
+
+      function rebuildSlideMap() {
+        const slides = getSlides();
+        slideMapList.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const title = slide.dataset.slideTitle || `Slide ${formatSlideNum(idx)}`;
+          const btn = document.createElement('button');
+          btn.className = `w-full text-left px-2.5 py-1.5 rounded font-mono-code text-xs flex items-center justify-between gap-2 cursor-pointer ${
+            idx === currentSlide ? 'bg-obsidian text-cream font-bold' : 'hover:bg-soft text-obsidian'
+          }`;
+          btn.innerHTML = `
+            <span class="truncate"><span class="text-orange font-bold mr-1.5">${formatSlideNum(idx)}</span>${title}</span>
+            ${slide.dataset.custom === 'true' ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-orange text-cream">CUSTOM</span>' : ''}
+          `;
+          btn.addEventListener('click', () => {
+            goToSlide(idx);
+            slideMapPopover.classList.add('hidden');
+          });
+          slideMapList.appendChild(btn);
+        });
+      }
+
+      function renderSlideState() {
+        const slides = getSlides();
+        if (!slides.length) return;
+        currentSlide = Math.max(0, Math.min(currentSlide, slides.length - 1));
+
+        slides.forEach((s, idx) => {
+          s.classList.toggle('active', idx === currentSlide);
+        });
+
+        const total = slides.length;
+        const label = `${formatSlideNum(currentSlide)} / ${String(total).padStart(2, '0')}`;
+        slideCounter.textContent = label;
+        fvCounter.textContent = label;
+        progressBar.style.width = `${((currentSlide + 1) / total) * 100}%`;
+
+        const activeSlide = slides[currentSlide];
+        btnDeleteSlide.classList.toggle('hidden', activeSlide.dataset.custom !== 'true');
+
+        // Sync slide background picker
+        pickSlideBg.value = activeSlide.dataset.customBg || pickCream.value;
+
+        // Sync speaker script textarea
+        speakerTextarea.value = speakerScripts[currentSlide] || '';
+
+        deselectInspector();
+        rebuildSlideMap();
+      }
+
+      function goToSlide(idx) {
+        const slides = getSlides();
+        if (!slides.length) return;
+        currentSlide = Math.max(0, Math.min(idx, slides.length - 1));
+        renderSlideState();
+      }
+
+      function applyEditMode(enabled) {
+        isEditMode = enabled;
+        document.body.classList.toggle('edit-mode', enabled);
+        document.body.classList.toggle('present-mode', !enabled);
+        modeLabel.textContent = enabled ? 'EDIT [E]' : 'PRESENT [E]';
+        modeDot.style.backgroundColor = enabled ? 'var(--accent-orange)' : '#16A34A';
+
+        viewport.querySelectorAll('[data-editable]').forEach(el => {
+          el.setAttribute('contenteditable', enabled ? 'true' : 'false');
+          el.setAttribute('spellcheck', 'false');
+        });
+
+        if (!enabled) {
+          deselectInspector();
+        }
+      }
+
+      // Header navigation controls
+      document.getElementById('btn-prev').addEventListener('click', () => goToSlide(currentSlide - 1));
+      document.getElementById('btn-next').addEventListener('click', () => goToSlide(currentSlide + 1));
+      document.getElementById('fv-prev').addEventListener('click', () => goToSlide(currentSlide - 1));
+      document.getElementById('fv-next').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      btnModeToggle.addEventListener('click', () => applyEditMode(!isEditMode));
+
+      document.getElementById('btn-slide-map').addEventListener('click', (e) => {
+        e.stopPropagation();
+        rebuildSlideMap();
+        slideMapPopover.classList.toggle('hidden');
+      });
+
+      // Slide 02 Index "GO ->" buttons
+      document.querySelectorAll('.index-jump-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetIdx = Number(btn.dataset.jump);
+          if (!Number.isNaN(targetIdx)) goToSlide(targetIdx);
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         3. DISTRACTION-FREE FULL-VIEW MODE
+         -------------------------------------------------------------------- */
+      function enterFullView() {
+        wasEditModeBeforeFullView = isEditMode;
+        isFullView = true;
+        document.body.classList.add('full-view');
+        applyEditMode(false);
+        speakerDrawer.classList.add('closed');
+        themePanel.classList.add('hidden');
+        insertDropdown.classList.add('hidden');
+        slideMapPopover.classList.add('hidden');
+        try {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function exitFullView() {
+        if (!isFullView) return;
+        isFullView = false;
+        document.body.classList.remove('full-view');
+        applyEditMode(wasEditModeBeforeFullView);
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      document.getElementById('btn-full-view').addEventListener('click', enterFullView);
+      document.getElementById('btn-exit-fullview').addEventListener('click', exitFullView);
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && isFullView) exitFullView();
+      });
+
+      /* --------------------------------------------------------------------
+         4. SPEAKER VOICEOVER SCRIPT DRAWER
+         -------------------------------------------------------------------- */
+      function toggleScriptDrawer() {
+        speakerDrawer.classList.toggle('closed');
+      }
+
+      document.getElementById('btn-script-toggle').addEventListener('click', toggleScriptDrawer);
+      document.getElementById('btn-close-script').addEventListener('click', toggleScriptDrawer);
+
+      speakerTextarea.addEventListener('focus', () => {
+        activeSpeakerEdit = { slideIdx: currentSlide, before: speakerScripts[currentSlide] || '' };
+      });
+
+      speakerTextarea.addEventListener('input', () => {
+        if (!activeSpeakerEdit || activeSpeakerEdit.slideIdx !== currentSlide) {
+          activeSpeakerEdit = { slideIdx: currentSlide, before: speakerScripts[currentSlide] || '' };
+        }
+        speakerScripts[currentSlide] = speakerTextarea.value;
+        clearTimeout(speakerDebounce);
+        speakerDebounce = setTimeout(commitSpeakerEdit, 700);
+      });
+
+      speakerTextarea.addEventListener('blur', () => {
+        commitSpeakerEdit();
+        activeSpeakerEdit = null;
+      });
+
+      /* --------------------------------------------------------------------
+         5. UNIFIED [ VISUAL | JAVA CODE ] TOGGLE, LINE SPOTLIGHT & COPY
+         -------------------------------------------------------------------- */
+      function toggleSlideVisualCode(slide, target) {
+        if (!slide) return;
+        const visPanel = slide.querySelector('[data-panel="visual"]');
+        const codePanel = slide.querySelector('[data-panel="code"]');
+        if (!visPanel || !codePanel) return;
+
+        const showCode = target === 'code';
+        const visDisplay = visPanel.classList.contains('grid-cols-1') ? 'grid' : 'flex';
+
+        if (showCode) {
+          visPanel.classList.add('hidden');
+          visPanel.classList.remove('grid', 'flex');
+          codePanel.classList.remove('hidden');
+          codePanel.classList.add('grid');
+        } else {
+          codePanel.classList.add('hidden');
+          codePanel.classList.remove('grid');
+          visPanel.classList.remove('hidden');
+          visPanel.classList.add(visDisplay);
+        }
+
+        slide.querySelectorAll('.view-tab').forEach(tab => {
+          const isActive = tab.dataset.viewTarget === target;
+          tab.classList.toggle('active', isActive && target === 'visual');
+          tab.classList.toggle('active-orange', isActive && target === 'code');
+        });
+      }
+
+      viewport.addEventListener('click', (e) => {
+        const tab = e.target.closest('.view-tab');
+        if (tab) {
+          const slide = tab.closest('section.slide');
+          toggleSlideVisualCode(slide, tab.dataset.viewTarget);
+          return;
+        }
+
+        // Line spotlight pills
+        const pill = e.target.closest('.spot-pill');
+        if (pill) {
+          const codePanel = pill.closest('[data-panel="code"]');
+          if (!codePanel) return;
+          const codeBlock = codePanel.querySelector('[data-code-block]');
+          const noteBox = codePanel.querySelector('[data-spot-note]');
+
+          codePanel.querySelectorAll('.spot-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+
+          const spec = pill.dataset.lines;
+          if (spec === 'all') {
+            codeBlock.classList.remove('code-block-spotlight');
+            codeBlock.querySelectorAll('.code-line').forEach(l => l.classList.remove('is-lit'));
+          } else {
+            const set = new Set(spec.split(',').map(s => s.trim()));
+            codeBlock.classList.add('code-block-spotlight');
+            codeBlock.querySelectorAll('.code-line').forEach(l => {
+              l.classList.toggle('is-lit', set.has(l.dataset.line));
+            });
+          }
+
+          if (noteBox && pill.dataset.note) {
+            noteBox.textContent = pill.dataset.note;
+          }
+          return;
+        }
+
+        // Copy Java Code button (iframe-safe execCommand fallback)
+        const copyBtn = e.target.closest('.btn-copy-code');
+        if (copyBtn) {
+          const codeHost = copyBtn.closest('.brutal-card')?.querySelector('[data-code-block]');
+          if (!codeHost) return;
+          const lines = Array.from(codeHost.querySelectorAll('.code-line')).map(line => {
+            const clone = line.cloneNode(true);
+            clone.querySelectorAll('.code-ln').forEach(n => n.remove());
+            return clone.textContent;
+          });
+          const text = lines.join('\n');
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          ta.remove();
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = 'COPIED!';
+          setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         6. UNIVERSAL LIVE ELEMENT INSPECTOR
+         -------------------------------------------------------------------- */
       function rgbToHex(rgb) {
         if (!rgb || rgb === 'transparent' || rgb.includes('rgba(0, 0, 0, 0)')) return '#FBF7F0';
         const m = rgb.match(/\d+/g);
@@ -2540,7 +2809,7 @@
         selectedEl.style.transform = `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(${scl})`;
       }
 
-      // Click any element inside the active slide in Edit Mode to open Universal Inspector
+      // Click any element inside active slide in Edit Mode to open Inspector
       viewport.addEventListener('click', (e) => {
         if (!isEditMode || isFullView) return;
         const target = e.target;
@@ -2560,23 +2829,30 @@
 
       inspBg.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Background Color');
         if (isSvgShape(selectedEl)) selectedEl.style.fill = inspBg.value;
         else selectedEl.style.backgroundColor = inspBg.value;
       });
+      inspBg.addEventListener('change', commitStyleSession);
 
       document.getElementById('insp-bg-clear').addEventListener('click', () => {
         if (!selectedEl) return;
+        const before = captureElementStyle(selectedEl);
         if (isSvgShape(selectedEl)) selectedEl.style.fill = 'none';
         else selectedEl.style.backgroundColor = 'transparent';
+        recordElementStyleChange(selectedEl, before, 'Clear Background');
       });
 
       inspColor.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Text Color');
         selectedEl.style.color = inspColor.value;
       });
+      inspColor.addEventListener('change', commitStyleSession);
 
       inspBorder.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Border Color');
         if (isSvgShape(selectedEl)) {
           selectedEl.style.stroke = inspBorder.value;
         } else {
@@ -2587,9 +2863,11 @@
           }
         }
       });
+      inspBorder.addEventListener('change', commitStyleSession);
 
       inspBw.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Border Width');
         if (isSvgShape(selectedEl)) {
           selectedEl.style.strokeWidth = `${inspBw.value}px`;
         } else {
@@ -2597,13 +2875,16 @@
           selectedEl.style.borderWidth = `${inspBw.value}px`;
         }
       });
+      inspBw.addEventListener('change', commitStyleSession);
 
       function stepFontSize(delta) {
         if (!selectedEl) return;
+        const before = captureElementStyle(selectedEl);
         const curr = Math.round(parseFloat(getComputedStyle(selectedEl).fontSize) || 16);
         const next = Math.max(9, Math.min(110, curr + delta));
         selectedEl.style.fontSize = `${next}px`;
         inspFsVal.textContent = `${next}px`;
+        recordElementStyleChange(selectedEl, before, 'Font Size');
       }
 
       document.getElementById('insp-fs-dec').addEventListener('click', () => stepFontSize(-2));
@@ -2611,61 +2892,79 @@
 
       document.getElementById('insp-font-toggle').addEventListener('click', () => {
         if (!selectedEl) return;
+        const before = captureElementStyle(selectedEl);
         const isMono = getComputedStyle(selectedEl).fontFamily.toLowerCase().includes('mono');
         selectedEl.style.fontFamily = isMono ? 'var(--font-display)' : 'var(--font-mono)';
+        recordElementStyleChange(selectedEl, before, 'Font Family');
       });
 
       document.getElementById('insp-bold').addEventListener('click', () => {
         if (!selectedEl) return;
+        const before = captureElementStyle(selectedEl);
         const w = Number(getComputedStyle(selectedEl).fontWeight) || 400;
         selectedEl.style.fontWeight = w >= 600 ? '400' : '700';
+        recordElementStyleChange(selectedEl, before, 'Font Weight');
       });
 
       const aligns = ['left', 'center', 'right'];
       document.getElementById('insp-align').addEventListener('click', () => {
         if (!selectedEl) return;
+        const before = captureElementStyle(selectedEl);
         const curr = getComputedStyle(selectedEl).textAlign;
         const idx = (aligns.indexOf(curr) + 1) % aligns.length;
         selectedEl.style.textAlign = aligns[idx];
+        recordElementStyleChange(selectedEl, before, 'Text Alignment');
       });
 
       inspRadius.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Corner Radius');
         selectedEl.style.borderRadius = `${inspRadius.value}px`;
       });
+      inspRadius.addEventListener('change', commitStyleSession);
 
       inspPad.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Padding');
         selectedEl.style.padding = `${inspPad.value}px`;
       });
+      inspPad.addEventListener('change', commitStyleSession);
 
       inspRot.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Rotate');
         selectedEl.dataset.rot = inspRot.value;
         applyTransformToSelected();
       });
+      inspRot.addEventListener('change', commitStyleSession);
 
       inspScale.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Scale');
         selectedEl.dataset.scl = inspScale.value;
         applyTransformToSelected();
       });
+      inspScale.addEventListener('change', commitStyleSession);
 
       inspOpacity.addEventListener('input', () => {
         if (!selectedEl) return;
+        beginStyleSession(selectedEl, 'Opacity');
         selectedEl.style.opacity = String(Number(inspOpacity.value) / 100);
       });
+      inspOpacity.addEventListener('change', commitStyleSession);
 
-      // Enable Free Drag on ANY native slide element
-      let dragTarget = null, dragStartX = 0, dragStartY = 0, dragOrigX = 0, dragOrigY = 0;
+      // Enable Free Drag on any native slide element
+      let dragTarget = null, dragStartX = 0, dragStartY = 0, dragOrigX = 0, dragOrigY = 0, dragBeforeSnap = null;
 
       inspMove.addEventListener('click', () => {
         if (!selectedEl) return;
+        const before = captureElementStyle(selectedEl);
         const enabled = selectedEl.dataset.freeDrag !== 'true';
         selectedEl.dataset.freeDrag = enabled ? 'true' : 'false';
         selectedEl.style.cursor = enabled ? 'grab' : '';
         inspMove.classList.toggle('bg-orange', enabled);
         inspMove.classList.toggle('text-cream', enabled);
+        recordElementStyleChange(selectedEl, before, 'Toggle Free Drag');
       });
 
       viewport.addEventListener('pointerdown', (e) => {
@@ -2673,6 +2972,7 @@
         const el = e.target.closest('[data-free-drag="true"]');
         if (!el || el.classList.contains('canvas-item')) return;
         dragTarget = el;
+        dragBeforeSnap = captureElementStyle(el);
         dragStartX = e.clientX;
         dragStartY = e.clientY;
         dragOrigX = Number(el.dataset.dx || 0);
@@ -2691,56 +2991,291 @@
 
       window.addEventListener('pointerup', () => {
         if (!dragTarget) return;
-        dragTarget.style.cursor = 'grab';
+        const movedEl = dragTarget;
+        const before = dragBeforeSnap;
+        movedEl.style.cursor = 'grab';
         dragTarget = null;
+        dragBeforeSnap = null;
+        if (before) recordElementStyleChange(movedEl, before, 'Move Element');
       });
 
       document.getElementById('insp-clone').addEventListener('click', () => {
         if (!selectedEl || !selectedEl.parentElement) return;
-        const clone = selectedEl.cloneNode(true);
+        const originEl = selectedEl;
+        const clone = originEl.cloneNode(true);
         clone.classList.remove('inspector-selected');
         if (clone.id) clone.id = `${clone.id}-copy-${Date.now()}`;
-        selectedEl.insertAdjacentElement('afterend', clone);
+        originEl.insertAdjacentElement('afterend', clone);
         if (clone.classList.contains('canvas-item')) {
-          clone.style.left = `${selectedEl.offsetLeft + 24}px`;
-          clone.style.top = `${selectedEl.offsetTop + 24}px`;
+          clone.style.left = `${originEl.offsetLeft + 24}px`;
+          clone.style.top = `${originEl.offsetTop + 24}px`;
           makeItemInteractive(clone);
         }
         selectForInspector(clone);
+        pushHistory({
+          label: 'Clone Element',
+          undo() {
+            focusSlideContaining(originEl);
+            if (selectedEl === clone) deselectInspector();
+            clone.remove();
+          },
+          redo() {
+            focusSlideContaining(originEl);
+            originEl.insertAdjacentElement('afterend', clone);
+            if (isEditMode) selectForInspector(clone);
+          }
+        });
       });
 
       document.getElementById('insp-reset').addEventListener('click', () => {
         if (!selectedEl) return;
-        selectedEl.removeAttribute('style');
-        delete selectedEl.dataset.rot;
-        delete selectedEl.dataset.scl;
-        delete selectedEl.dataset.dx;
-        delete selectedEl.dataset.dy;
-        delete selectedEl.dataset.freeDrag;
-        selectForInspector(selectedEl);
+        const targetEl = selectedEl;
+        const before = captureElementStyle(targetEl);
+        const keepPos = targetEl.classList.contains('canvas-item');
+        const prevL = targetEl.style.left;
+        const prevT = targetEl.style.top;
+        targetEl.removeAttribute('style');
+        if (keepPos) {
+          targetEl.style.left = prevL;
+          targetEl.style.top = prevT;
+        }
+        delete targetEl.dataset.rot;
+        delete targetEl.dataset.scl;
+        delete targetEl.dataset.dx;
+        delete targetEl.dataset.dy;
+        delete targetEl.dataset.freeDrag;
+        selectForInspector(targetEl);
+        recordElementStyleChange(targetEl, before, 'Reset Style');
       });
 
       document.getElementById('insp-delete').addEventListener('click', () => {
         if (!selectedEl) return;
-        lastDeleted = { el: selectedEl, prevDisplay: selectedEl.style.display };
-        selectedEl.style.display = 'none';
-        selectedEl.classList.remove('inspector-selected');
+        const targetEl = selectedEl;
+        const before = captureElementStyle(targetEl);
+        lastDeleted = { el: targetEl, prevDisplay: targetEl.style.display };
+        targetEl.style.display = 'none';
+        targetEl.classList.remove('inspector-selected');
         selectedEl = null;
-        inspUndo.classList.remove('hidden');
+        recordElementStyleChange(targetEl, before, 'Hide Element');
       });
 
-      inspUndo.addEventListener('click', () => {
-        if (!lastDeleted) return;
-        lastDeleted.el.style.display = lastDeleted.prevDisplay || '';
-        selectForInspector(lastDeleted.el);
-        lastDeleted = null;
-        inspUndo.classList.add('hidden');
-      });
+      inspUndo.addEventListener('click', performUndo);
 
       document.getElementById('insp-close').addEventListener('click', deselectInspector);
 
       /* --------------------------------------------------------------------
-         ADD SLIDE MODAL & DYNAMIC CUSTOM SLIDES
+         7. INSERTABLE DRAGGABLE & RESIZABLE SHAPES / CODE SNIPPETS STUDIO
+         -------------------------------------------------------------------- */
+      document.getElementById('btn-insert-menu').addEventListener('click', (e) => {
+        e.stopPropagation();
+        insertDropdown.classList.toggle('hidden');
+      });
+
+      function makeItemInteractive(item) {
+        let dragging = false, resizing = false;
+        let startX = 0, startY = 0, origL = 0, origT = 0, origW = 0, origH = 0;
+        let beforeGeom = null;
+
+        item.addEventListener('pointerdown', (e) => {
+          if (!isEditMode) return;
+          if (e.target.closest('.canvas-item-controls')) return;
+
+          if (e.target.classList.contains('ci-resize')) {
+            resizing = true;
+            beforeGeom = captureCanvasGeom(item);
+            startX = e.clientX;
+            startY = e.clientY;
+            origW = item.offsetWidth;
+            origH = item.offsetHeight;
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+
+          if (e.target.isContentEditable && document.activeElement === e.target) return;
+
+          dragging = true;
+          beforeGeom = captureCanvasGeom(item);
+          startX = e.clientX;
+          startY = e.clientY;
+          origL = item.offsetLeft;
+          origT = item.offsetTop;
+          e.preventDefault();
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (dragging) {
+            item.style.left = `${origL + (e.clientX - startX)}px`;
+            item.style.top = `${origT + (e.clientY - startY)}px`;
+          } else if (resizing) {
+            item.style.width = `${Math.max(70, origW + (e.clientX - startX))}px`;
+            item.style.height = `${Math.max(40, origH + (e.clientY - startY))}px`;
+          }
+        });
+
+        window.addEventListener('pointerup', () => {
+          if ((dragging || resizing) && beforeGeom) {
+            const wasResizing = resizing;
+            const before = beforeGeom;
+            const after = captureCanvasGeom(item);
+            if (JSON.stringify(before) !== JSON.stringify(after)) {
+              pushHistory({
+                label: wasResizing ? 'Resize Shape' : 'Move Shape',
+                undo() {
+                  focusSlideContaining(item);
+                  applyCanvasGeom(item, before);
+                },
+                redo() {
+                  focusSlideContaining(item);
+                  applyCanvasGeom(item, after);
+                }
+              });
+            }
+          }
+          dragging = false;
+          resizing = false;
+          beforeGeom = null;
+        });
+
+        const delBtn = item.querySelector('.ci-del');
+        if (delBtn) {
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const parentSlide = item.closest('section.slide');
+            if (selectedEl === item) deselectInspector();
+            item.remove();
+            if (parentSlide) {
+              pushHistory({
+                label: 'Delete Shape',
+                undo() {
+                  focusSlideContaining(parentSlide);
+                  parentSlide.appendChild(item);
+                  if (isEditMode) selectForInspector(item);
+                },
+                redo() {
+                  focusSlideContaining(parentSlide);
+                  if (selectedEl === item) deselectInspector();
+                  item.remove();
+                }
+              });
+            }
+          });
+        }
+
+        const rotBtn = item.querySelector('.ci-rot');
+        if (rotBtn) {
+          rotBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const before = captureCanvasGeom(item);
+            const nextRot = (Number(item.dataset.rot || 0) + 45) % 360;
+            item.dataset.rot = String(nextRot);
+            item.style.transform = `rotate(${nextRot}deg)`;
+            const after = captureCanvasGeom(item);
+            pushHistory({
+              label: 'Rotate Shape',
+              undo() {
+                focusSlideContaining(item);
+                applyCanvasGeom(item, before);
+              },
+              redo() {
+                focusSlideContaining(item);
+                applyCanvasGeom(item, after);
+              }
+            });
+          });
+        }
+      }
+
+      function insertCanvasItem(kind) {
+        const activeSlide = getSlides()[currentSlide];
+        if (!activeSlide) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'canvas-item';
+        wrap.style.left = `${80 + Math.floor(Math.random() * 80)}px`;
+        wrap.style.top = `${90 + Math.floor(Math.random() * 60)}px`;
+
+        const controls = `
+          <div class="canvas-item-controls absolute -top-7 right-0 flex items-center gap-1 bg-obsidian text-cream px-1.5 py-0.5 rounded font-mono-code text-[10px]">
+            <button class="ci-rot hover:text-orange cursor-pointer" title="Rotate 45deg">&#8635;</button>
+            <button class="ci-del hover:text-[#D92626] font-bold cursor-pointer" title="Delete">&times;</button>
+          </div>
+          <div class="ci-resize" title="Drag to resize"></div>
+        `;
+
+        if (kind === 'rect') {
+          wrap.style.width = '180px';
+          wrap.style.height = '96px';
+          wrap.classList.add('brutal-card', 'bg-cream', 'p-3', 'flex', 'items-center', 'justify-center');
+          wrap.innerHTML = `${controls}<div class="font-mono-code text-xs font-bold text-center" data-editable>Rectangle Node</div>`;
+        } else if (kind === 'circle') {
+          wrap.style.width = '112px';
+          wrap.style.height = '112px';
+          wrap.classList.add('brutal-card', 'bg-orange', 'text-cream', 'rounded-full', 'p-3', 'flex', 'items-center', 'justify-center');
+          wrap.style.borderRadius = '999px';
+          wrap.innerHTML = `${controls}<div class="font-mono-code text-xs font-bold text-center" data-editable>Node</div>`;
+        } else if (kind === 'triangle') {
+          wrap.style.width = '120px';
+          wrap.style.height = '105px';
+          wrap.innerHTML = `${controls}
+            <svg viewBox="0 0 120 105" class="w-full h-full overflow-visible">
+              <polygon points="60,6 114,98 6,98" fill="var(--accent-orange)" stroke="var(--ink-black)" stroke-width="2.5"/>
+            </svg>`;
+        } else if (kind === 'arrow') {
+          wrap.style.width = '150px';
+          wrap.style.height = '38px';
+          wrap.innerHTML = `${controls}
+            <svg viewBox="0 0 150 38" class="w-full h-full overflow-visible">
+              <line x1="6" y1="19" x2="134" y2="19" stroke="var(--ink-black)" stroke-width="3"/>
+              <polyline points="122,8 138,19 122,30" fill="none" stroke="var(--accent-orange)" stroke-width="3"/>
+            </svg>`;
+        } else if (kind === 'pill') {
+          wrap.classList.add('brutal-card', 'bg-obsidian', 'text-cream', 'px-4', 'py-2');
+          wrap.style.borderRadius = '999px';
+          wrap.innerHTML = `${controls}<span class="font-mono-code text-xs font-bold text-orange" data-editable>KEY CALLOUT</span>`;
+        } else if (kind === 'textbox') {
+          wrap.style.width = '220px';
+          wrap.classList.add('p-2');
+          wrap.innerHTML = `${controls}<div class="font-display text-lg font-bold" data-editable>Editable Annotation</div>`;
+        } else if (kind === 'divider') {
+          wrap.style.width = '220px';
+          wrap.style.height = '14px';
+          wrap.classList.add('flex', 'items-center');
+          wrap.innerHTML = `${controls}<div class="w-full h-1 bg-orange rounded-full"></div>`;
+        } else if (kind === 'code') {
+          wrap.style.width = '300px';
+          wrap.classList.add('brutal-card', 'bg-obsidian', 'text-cream', 'p-3.5');
+          wrap.innerHTML = `${controls}
+            <div class="font-mono-code text-[10px] text-orange font-bold mb-1.5" data-editable>Snippet.java</div>
+            <pre class="font-mono-code text-xs leading-relaxed whitespace-pre-wrap" data-editable>System.out.println("Hello Java OOP!");</pre>`;
+        }
+
+        activeSlide.appendChild(wrap);
+        makeItemInteractive(wrap);
+        applyEditMode(isEditMode);
+        selectForInspector(wrap);
+        insertDropdown.classList.add('hidden');
+        pushHistory({
+          label: `Insert ${kind.toUpperCase()}`,
+          undo() {
+            focusSlideContaining(activeSlide);
+            if (selectedEl === wrap) deselectInspector();
+            wrap.remove();
+          },
+          redo() {
+            focusSlideContaining(activeSlide);
+            activeSlide.appendChild(wrap);
+            if (isEditMode) selectForInspector(wrap);
+          }
+        });
+      }
+
+      document.querySelectorAll('.insert-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => insertCanvasItem(btn.dataset.insert));
+      });
+
+      /* --------------------------------------------------------------------
+         8. ADD / DELETE CUSTOM SLIDE STUDIO
          -------------------------------------------------------------------- */
       document.getElementById('btn-add-slide').addEventListener('click', () => {
         addSlideModal.classList.remove('hidden');
@@ -2756,7 +3291,7 @@
 
       function createCustomSlide(template) {
         const slides = getSlides();
-        const newNum = pad2(slides.length + 1);
+        const newNum = String(slides.length + 1).padStart(2, '0');
         const section = document.createElement('section');
         section.className = 'slide flex-col gap-6 min-h-[74vh]';
         section.dataset.custom = 'true';
@@ -2834,19 +3369,51 @@
         }
 
         const activeSlide = slides[currentSlide];
+        const prevSlideIdx = currentSlide;
+        const defaultScript = 'Custom slide voiceover notes — edit live.';
+        let insertedIdx;
+
         if (activeSlide) {
           activeSlide.insertAdjacentElement('afterend', section);
           currentSlide += 1;
-          speakerScripts.splice(currentSlide, 0, 'Custom slide voiceover notes — edit live.');
+          insertedIdx = currentSlide;
+          speakerScripts.splice(currentSlide, 0, defaultScript);
         } else {
           viewport.appendChild(section);
           currentSlide = getSlides().length - 1;
-          speakerScripts.push('Custom slide voiceover notes — edit live.');
+          insertedIdx = currentSlide;
+          speakerScripts.push(defaultScript);
         }
 
         addSlideModal.classList.add('hidden');
         applyEditMode(isEditMode);
         renderSlideState();
+
+        pushHistory({
+          label: 'Add Slide',
+          undo() {
+            const idx = getSlides().indexOf(section);
+            if (idx !== -1) {
+              section.remove();
+              speakerScripts.splice(idx, 1);
+            }
+            currentSlide = Math.max(0, Math.min(prevSlideIdx, getSlides().length - 1));
+            renderSlideState();
+          },
+          redo() {
+            const currSlides = getSlides();
+            const targetIdx = Math.min(insertedIdx, currSlides.length);
+            if (targetIdx < currSlides.length) {
+              currSlides[targetIdx].insertAdjacentElement('beforebegin', section);
+            } else {
+              viewport.appendChild(section);
+            }
+            speakerScripts.splice(targetIdx, 0, defaultScript);
+            currentSlide = targetIdx;
+            applyEditMode(isEditMode);
+            renderSlideState();
+          }
+        });
       }
 
       document.querySelectorAll('.add-template-btn').forEach(btn => {
@@ -2857,24 +3424,43 @@
         const slides = getSlides();
         const activeSlide = slides[currentSlide];
         if (!activeSlide || activeSlide.dataset.custom !== 'true') return;
+        const removedIdx = currentSlide;
+        const removedScript = speakerScripts[removedIdx] || '';
         activeSlide.remove();
-        speakerScripts.splice(currentSlide, 1);
+        speakerScripts.splice(removedIdx, 1);
         if (currentSlide >= getSlides().length) currentSlide = getSlides().length - 1;
         renderSlideState();
+
+        pushHistory({
+          label: 'Delete Slide',
+          undo() {
+            const currSlides = getSlides();
+            const targetIdx = Math.min(removedIdx, currSlides.length);
+            if (targetIdx < currSlides.length) {
+              currSlides[targetIdx].insertAdjacentElement('beforebegin', activeSlide);
+            } else {
+              viewport.appendChild(activeSlide);
+            }
+            speakerScripts.splice(targetIdx, 0, removedScript);
+            currentSlide = targetIdx;
+            applyEditMode(isEditMode);
+            renderSlideState();
+          },
+          redo() {
+            const idx = getSlides().indexOf(activeSlide);
+            if (idx !== -1) {
+              activeSlide.remove();
+              speakerScripts.splice(idx, 1);
+            }
+            if (currentSlide >= getSlides().length) currentSlide = Math.max(0, getSlides().length - 1);
+            renderSlideState();
+          }
+        });
       });
 
       /* --------------------------------------------------------------------
-         LIVE TOP-BAR THEME, UI & SLIDE BACKGROUND CUSTOMIZER
+         9. LIVE TOP-BAR THEME, UI & SLIDE BACKGROUND CUSTOMIZER
          -------------------------------------------------------------------- */
-      const pickCream = document.getElementById('pick-cream');
-      const pickBlack = document.getElementById('pick-black');
-      const pickOrange = document.getElementById('pick-orange');
-      const pickBorder = document.getElementById('pick-border');
-      const pickSlideBg = document.getElementById('pick-slide-bg');
-      const themeFontScale = document.getElementById('theme-font-scale');
-      const themeRadius = document.getElementById('theme-radius');
-      const themeShadow = document.getElementById('theme-shadow');
-
       document.getElementById('btn-theme-pill').addEventListener('click', (e) => {
         e.stopPropagation();
         themePanel.classList.toggle('hidden');
@@ -2905,100 +3491,192 @@
         document.getElementById('swatch-cream').style.background = cream;
         document.getElementById('swatch-black').style.background = black;
         document.getElementById('swatch-orange').style.background = orange;
+        currentTheme.cream = cream;
+        currentTheme.black = black;
+        currentTheme.orange = orange;
+        if (border) currentTheme.border = border;
+      }
+
+      function applyBackgroundPattern(pat) {
+        currentTheme.pattern = pat;
+        document.body.classList.remove('swiss-grid-bg', 'bg-pattern-lines', 'bg-pattern-solid');
+        if (pat === 'dots') document.body.classList.add('swiss-grid-bg');
+        if (pat === 'lines') document.body.classList.add('bg-pattern-lines');
+        if (pat === 'solid') document.body.classList.add('bg-pattern-solid');
+
+        document.querySelectorAll('.bg-pat-btn').forEach(b => {
+          const active = b.dataset.bgPattern === pat;
+          b.classList.toggle('bg-obsidian', active);
+          b.classList.toggle('text-cream', active);
+          b.classList.toggle('bg-cream', !active);
+          b.classList.toggle('text-obsidian', !active);
+        });
+      }
+
+      function applyThemeState(state) {
+        pickCream.value = state.cream;
+        pickBlack.value = state.black;
+        pickOrange.value = state.orange;
+        pickBorder.value = state.border;
+        applyThemeTokens(state.cream, state.black, state.orange, state.border);
+
+        currentTheme.scale = state.scale;
+        themeFontScale.value = state.scale;
+        document.documentElement.style.setProperty('--ui-scale', String(state.scale / 100));
+        document.getElementById('theme-scale-val').textContent = `${state.scale}%`;
+
+        currentTheme.radius = state.radius;
+        themeRadius.value = state.radius;
+        document.documentElement.style.setProperty('--card-radius', `${state.radius}px`);
+        document.getElementById('theme-radius-val').textContent = `${state.radius}px`;
+
+        currentTheme.shadow = state.shadow;
+        themeShadow.value = state.shadow;
+        document.documentElement.style.setProperty('--card-shadow', `${state.shadow}px`);
+        document.getElementById('theme-shadow-val').textContent = `${state.shadow}px`;
+
+        applyBackgroundPattern(state.pattern);
       }
 
       [pickCream, pickBlack, pickOrange, pickBorder].forEach(picker => {
         picker.addEventListener('input', () => {
+          if (!pendingThemeSession) pendingThemeSession = captureThemeState();
           applyThemeTokens(pickCream.value, pickBlack.value, pickOrange.value, pickBorder.value);
         });
+        picker.addEventListener('change', commitThemeSession);
       });
 
       pickSlideBg.addEventListener('input', () => {
         const activeSlide = getSlides()[currentSlide];
         if (!activeSlide) return;
+        if (!pendingSlideBgSession || pendingSlideBgSession.slide !== activeSlide) {
+          commitSlideBgSession();
+          pendingSlideBgSession = { slide: activeSlide, before: captureSlideBg(activeSlide) };
+        }
         activeSlide.dataset.customBg = pickSlideBg.value;
         activeSlide.style.backgroundColor = pickSlideBg.value;
         activeSlide.style.padding = '1.5rem';
         activeSlide.style.borderRadius = 'var(--card-radius)';
       });
+      pickSlideBg.addEventListener('change', commitSlideBgSession);
 
       document.getElementById('btn-clear-slide-bg').addEventListener('click', () => {
         const activeSlide = getSlides()[currentSlide];
         if (!activeSlide) return;
+        const before = captureSlideBg(activeSlide);
         delete activeSlide.dataset.customBg;
         activeSlide.style.backgroundColor = '';
         activeSlide.style.padding = '';
         activeSlide.style.borderRadius = '';
         pickSlideBg.value = pickCream.value;
+        const after = captureSlideBg(activeSlide);
+        if (before.customBg !== after.customBg || before.bg !== after.bg) {
+          pushHistory({
+            label: 'Clear Slide BG',
+            undo() { focusSlideContaining(activeSlide); applySlideBg(activeSlide, before); },
+            redo() { focusSlideContaining(activeSlide); applySlideBg(activeSlide, after); }
+          });
+        }
       });
 
       document.querySelectorAll('.bg-pat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const pat = btn.dataset.bgPattern;
-          document.body.classList.remove('swiss-grid-bg', 'bg-pattern-lines', 'bg-pattern-solid');
-          if (pat === 'dots') document.body.classList.add('swiss-grid-bg');
-          if (pat === 'lines') document.body.classList.add('bg-pattern-lines');
-          if (pat === 'solid') document.body.classList.add('bg-pattern-solid');
-
-          document.querySelectorAll('.bg-pat-btn').forEach(b => {
-            const active = b === btn;
-            b.classList.toggle('bg-obsidian', active);
-            b.classList.toggle('text-cream', active);
-            b.classList.toggle('bg-cream', !active);
-            b.classList.toggle('text-obsidian', !active);
-          });
+          const before = captureThemeState();
+          applyBackgroundPattern(btn.dataset.bgPattern);
+          const after = captureThemeState();
+          if (before.pattern !== after.pattern) {
+            pushHistory({
+              label: 'Canvas Pattern',
+              undo() { applyThemeState(before); },
+              redo() { applyThemeState(after); }
+            });
+          }
         });
       });
 
       themeFontScale.addEventListener('input', () => {
+        if (!pendingThemeSession) pendingThemeSession = captureThemeState();
         const pct = Number(themeFontScale.value);
+        currentTheme.scale = pct;
         document.documentElement.style.setProperty('--ui-scale', String(pct / 100));
         document.getElementById('theme-scale-val').textContent = `${pct}%`;
       });
+      themeFontScale.addEventListener('change', commitThemeSession);
 
       themeRadius.addEventListener('input', () => {
+        if (!pendingThemeSession) pendingThemeSession = captureThemeState();
         const px = Number(themeRadius.value);
+        currentTheme.radius = px;
         document.documentElement.style.setProperty('--card-radius', `${px}px`);
         document.getElementById('theme-radius-val').textContent = `${px}px`;
       });
+      themeRadius.addEventListener('change', commitThemeSession);
 
       themeShadow.addEventListener('input', () => {
+        if (!pendingThemeSession) pendingThemeSession = captureThemeState();
         const px = Number(themeShadow.value);
+        currentTheme.shadow = px;
         document.documentElement.style.setProperty('--card-shadow', `${px}px`);
         document.getElementById('theme-shadow-val').textContent = `${px}px`;
       });
+      themeShadow.addEventListener('change', commitThemeSession);
 
       document.getElementById('btn-theme-reset').addEventListener('click', () => {
-        pickCream.value = '#FBF7F0';
-        pickBlack.value = '#121212';
-        pickOrange.value = '#FF5500';
-        pickBorder.value = '#EAE3D5';
-        applyThemeTokens('#FBF7F0', '#121212', '#FF5500', '#EAE3D5');
-        themeFontScale.value = 100;
-        themeRadius.value = 12;
-        themeShadow.value = 4;
-        document.documentElement.style.setProperty('--ui-scale', '1');
-        document.documentElement.style.setProperty('--card-radius', '12px');
-        document.documentElement.style.setProperty('--card-shadow', '4px');
-        document.getElementById('theme-scale-val').textContent = '100%';
-        document.getElementById('theme-radius-val').textContent = '12px';
-        document.getElementById('theme-shadow-val').textContent = '4px';
-        document.body.classList.remove('bg-pattern-lines', 'bg-pattern-solid');
-        document.body.classList.add('swiss-grid-bg');
+        const beforeTheme = captureThemeState();
+        const slideBgsBefore = getSlides().map(s => ({ slide: s, snap: captureSlideBg(s) }));
+        const defaultTheme = {
+          cream: '#FBF7F0',
+          black: '#121212',
+          orange: '#FF5500',
+          border: '#EAE3D5',
+          scale: 100,
+          radius: 12,
+          shadow: 4,
+          pattern: 'dots'
+        };
+        applyThemeState(defaultTheme);
         getSlides().forEach(s => {
           delete s.dataset.customBg;
           s.style.backgroundColor = '';
           s.style.padding = '';
           s.style.borderRadius = '';
         });
+        pickSlideBg.value = defaultTheme.cream;
+        pushHistory({
+          label: 'Reset Theme',
+          undo() {
+            applyThemeState(beforeTheme);
+            slideBgsBefore.forEach(({ slide, snap }) => applySlideBg(slide, snap));
+          },
+          redo() {
+            applyThemeState(defaultTheme);
+            slideBgsBefore.forEach(({ slide }) => applySlideBg(slide, { customBg: '', bg: '', padding: '', radius: '' }));
+          }
+        });
       });
 
       /* --------------------------------------------------------------------
-         KEYBOARD NAVIGATION & SHORTCUTS
+         10. KEYBOARD NAVIGATION & SHORTCUTS (CTRL+Z UNDO, CTRL+Y REDO)
          -------------------------------------------------------------------- */
       document.addEventListener('keydown', (e) => {
-        const activeTag = document.activeElement?.tagName;
-        const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || document.activeElement?.isContentEditable;
+        const activeEl = document.activeElement;
+        const activeTag = activeEl?.tagName;
+        const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeEl?.isContentEditable;
+
+        // Ctrl+Z (Undo) & Ctrl+Y / Ctrl+Shift+Z (Redo)
+        if (!isFullView && (e.ctrlKey || e.metaKey) && !e.altKey && activeEl?.id !== 'exc-input') {
+          const key = e.key.toLowerCase();
+          if (key === 'z' && !e.shiftKey) {
+            e.preventDefault();
+            performUndo();
+            return;
+          }
+          if (key === 'y' || (key === 'z' && e.shiftKey)) {
+            e.preventDefault();
+            performRedo();
+            return;
+          }
+        }
 
         if (e.key === 'Escape') {
           if (isFullView) exitFullView();
@@ -3010,7 +3688,7 @@
           return;
         }
 
-        if (isTyping) return;
+        if (isTyping || e.ctrlKey || e.metaKey || e.altKey) return;
 
         if (e.key === 'ArrowRight' || (e.key === ' ' && isFullView)) {
           e.preventDefault();
@@ -3037,8 +3715,9 @@
       });
 
       /* --------------------------------------------------------------------
-         SLIDE 03: PROCEDURAL VS OOP BLUEPRINT STAMP
+         11. INTERACTIVE SLIDE DEMOS (SLIDES 03 — 12)
          -------------------------------------------------------------------- */
+      // SLIDE 03: Procedural vs OOP Blueprint Stamp
       const tabProc = document.getElementById('s2-tab-proc');
       const tabOop = document.getElementById('s2-tab-oop');
       const viewProc = document.getElementById('s2-view-proc');
@@ -3134,9 +3813,7 @@
       });
       stampCar();
 
-      /* --------------------------------------------------------------------
-         SLIDE 04: ENCAPSULATION CAPSULE & SHIELD BLOCK
-         -------------------------------------------------------------------- */
+      // SLIDE 04: Encapsulation Capsule & Shield Block
       let encapBalance = 1000;
       const encapDisplay = document.getElementById('encap-balance-display');
       const encapCapsule = document.getElementById('encap-capsule');
@@ -3168,9 +3845,7 @@
         encapLog.textContent = '> Balance reset to $1,000.00.';
       });
 
-      /* --------------------------------------------------------------------
-         SLIDE 05: INHERITANCE NODE TREE
-         -------------------------------------------------------------------- */
+      // SLIDE 05: Inheritance Node Tree
       const inhData = {
         car: {
           title: 'ElectricCar extends Vehicle',
@@ -3214,9 +3889,7 @@
       nodeCar.addEventListener('click', () => selectInheritanceNode('car'));
       nodeDrone.addEventListener('click', () => selectInheritanceNode('drone'));
 
-      /* --------------------------------------------------------------------
-         SLIDE 06: POLYMORPHISM RUNTIME MORPH
-         -------------------------------------------------------------------- */
+      // SLIDE 06: Polymorphism Runtime Morph
       const polyOrder = ['email', 'sms', 'push'];
       let polyIdx = 0;
 
@@ -3311,9 +3984,7 @@
       });
       renderPolymorphism('email');
 
-      /* --------------------------------------------------------------------
-         SLIDE 07: ABSTRACTION 3D FLIP CARD & ENGINE IGNITION
-         -------------------------------------------------------------------- */
+      // SLIDE 07: Abstraction 3D Flip Card & Engine Ignition
       const absCard = document.getElementById('abstraction-card');
       const flipLabel = document.getElementById('flip-btn-label');
       let isFlipped = false;
@@ -3345,9 +4016,7 @@
         });
       });
 
-      /* --------------------------------------------------------------------
-         SLIDE 08: EXCEPTION HANDLING STEPPER
-         -------------------------------------------------------------------- */
+      // SLIDE 08: Exception Handling Stepper
       const excInput = document.getElementById('exc-input');
       const bTry = document.getElementById('block-try');
       const bCatch = document.getElementById('block-catch');
@@ -3415,9 +4084,7 @@
         }, 1150));
       });
 
-      /* --------------------------------------------------------------------
-         SLIDE 09: EVENT HANDLING (OBSERVER LOOP ANIMATION)
-         -------------------------------------------------------------------- */
+      // SLIDE 09: Event Handling (Observer Loop Animation)
       let obsCounter = 0;
       const pulse1 = document.getElementById('obs-pulse-1');
       const pulse2 = document.getElementById('obs-pulse-2');
@@ -3454,9 +4121,7 @@
         }, 850);
       });
 
-      /* --------------------------------------------------------------------
-         SLIDE 10: SWING & LAMBDAS DIFF SLIDER
-         -------------------------------------------------------------------- */
+      // SLIDE 10: Swing & Lambdas Diff Slider (divider moves with thumb)
       const diffSlider = document.getElementById('diff-slider');
       const diffOverlay = document.getElementById('diff-overlay');
       const diffDivider = document.getElementById('diff-divider');
@@ -3464,9 +4129,8 @@
       function updateDiff(val) {
         const pct = Number(val);
         diffSlider.value = pct;
-        const leftClip = 100 - pct;
-        diffOverlay.style.clipPath = `inset(0 0 0 ${leftClip}%)`;
-        diffDivider.style.left = `${leftClip}%`;
+        diffOverlay.style.clipPath = `inset(0 0 0 ${100 - pct}%)`;
+        diffDivider.style.left = `${100 - pct}%`;
       }
 
       diffSlider.addEventListener('input', (e) => updateDiff(e.target.value));
@@ -3475,9 +4139,7 @@
       });
       updateDiff(50);
 
-      /* --------------------------------------------------------------------
-         SLIDE 11: LIVE SWING JFRAME SANDBOX
-         -------------------------------------------------------------------- */
+      // SLIDE 11: Live Swing JFrame Sandbox
       let swingCount = 0;
       let swingAlert = false;
       const swingLabel = document.getElementById('swing-label');
@@ -3521,9 +4183,7 @@
         flashLambdaLine('lambda-line-reset', 'resetBtn Lambda');
       });
 
-      /* --------------------------------------------------------------------
-         SLIDE 12: ARCHITECTURAL MIND-MAP
-         -------------------------------------------------------------------- */
+      // SLIDE 12: Architectural Mind-Map
       const mapDetails = {
         pillars: {
           tag: '03 // OOP PILLARS',
@@ -3577,12 +4237,19 @@
       });
 
       /* --------------------------------------------------------------------
-         INITIALIZE DECK ON WINDOW LOAD
+         12. INITIALIZE DECK ON WINDOW LOAD
          -------------------------------------------------------------------- */
-      window.addEventListener('load', () => {
+      function initDeck() {
         applyEditMode(true);
         renderSlideState();
-      });
+        updateHistoryButtons();
+      }
+
+      if (document.readyState === 'complete') {
+        initDeck();
+      } else {
+        window.addEventListener('load', initDeck);
+      }
     })();
   </script>
 </body>
