@@ -396,6 +396,148 @@
       display: flex !important;
     }
 
+    /* ==========================================================================
+       LASER DRAW OVERLAY (strokes fade out after ~1.8s)
+       ========================================================================== */
+    #laser-canvas {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 35;
+      touch-action: none;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23ff2d2d' fill-opacity='.25'/%3E%3Ccircle cx='12' cy='12' r='5' fill='%23ff2d2d'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff'/%3E%3C/svg%3E") 12 12, crosshair;
+    }
+
+    #laser-canvas.on {
+      display: block;
+    }
+
+    /* Blackout / whiteout screen (B / W / . / ,) */
+    #blackout {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      cursor: none !important;
+    }
+
+    #blackout.on {
+      display: block;
+    }
+
+    /* Whiteboard (D): a temporary white slide with a pen and a size slider */
+    #whiteboard {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #fff;
+    }
+
+    #whiteboard.on {
+      display: block;
+    }
+
+    #wb-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #wb-toolbar {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--ink-black);
+      color: var(--bg-cream);
+      border: 1px solid var(--accent-orange);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+      user-select: none;
+    }
+
+    #wb-toolbar button {
+      background: transparent;
+      border: 0;
+      font: inherit;
+      color: var(--bg-cream);
+      font-weight: 700;
+      padding: 2px 6px;
+    }
+
+    #wb-toolbar button:hover {
+      color: var(--accent-orange);
+    }
+
+    #wb-toolbar input[type="range"] {
+      width: 140px;
+      accent-color: var(--accent-orange);
+    }
+
+    #wb-size-box {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 8px;
+    }
+
+    #wb-size-dot {
+      display: block;
+      border-radius: 50%;
+      background: #111;
+    }
+
+    /* Timer states */
+    .timer-warn { color: var(--accent-orange) !important; }
+    .timer-over { color: #E11D2E !important; }
+
+    /* ==========================================================================
+       HIGHLIGHTED CURSOR (present mode only): yellow halo + dark dot
+       ========================================================================== */
+    body.present-mode,
+    body.present-mode * {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23FFD60A' fill-opacity='.4'/%3E%3Ccircle cx='20' cy='20' r='17' fill='none' stroke='%23FFB800' stroke-width='2' stroke-opacity='.9'/%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23111' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 20 20, auto;
+    }
+
+    /* clickable things get an orange, thicker halo so they still read as buttons */
+    body.present-mode button,
+    body.present-mode a,
+    body.present-mode [role="button"],
+    body.present-mode summary,
+    body.present-mode select,
+    body.present-mode label,
+    body.present-mode .cursor-pointer,
+    body.present-mode .brutal-btn,
+    body.present-mode .brutal-btn-orange {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23FF7A1A' fill-opacity='.4'/%3E%3Ccircle cx='20' cy='20' r='17' fill='none' stroke='%23FF5A00' stroke-width='3.5'/%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23111' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 20 20, pointer;
+    }
+
+    body.present-mode input,
+    body.present-mode textarea {
+      cursor: text;
+    }
+
+    .brutal-btn.laser-on {
+      background-color: #E11D2E;
+      color: #fff;
+    }
+
     #fullview-hud {
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -510,12 +652,38 @@
   <div id="fullview-hover-zone" class="hidden fixed top-0 right-0 z-50 p-4 items-center justify-end">
     <div id="fullview-hud" class="flex items-center gap-1.5 bg-obsidian text-cream border border-orange px-3 py-1.5 rounded-full font-mono-code text-[11px] shadow-xl">
       <button id="fv-prev" class="px-1.5 hover:text-orange font-bold cursor-pointer" title="Previous Slide">&larr;</button>
-      <span id="fv-counter" class="text-cream/80 px-1">01 / 13</span>
+      <span id="fv-counter" class="text-cream/80 px-1">01 / 14</span>
       <button id="fv-next" class="px-1.5 hover:text-orange font-bold cursor-pointer" title="Next Slide">&rarr;</button>
+      <span class="opacity-30 mx-0.5">|</span>
+      <button id="fv-timer" class="px-1.5 hover:text-orange font-bold cursor-pointer" title="Timer: click to start/pause (T)">00:00</button>
+      <span class="opacity-30 mx-0.5">|</span>
+      <button id="fv-laser" class="px-1.5 hover:text-orange font-bold cursor-pointer" title="Laser Draw (L)">LASER [L]</button>
+      <button id="fv-board" class="px-1.5 hover:text-orange font-bold cursor-pointer" title="Whiteboard (D)">BOARD [D]</button>
       <span class="opacity-30 mx-0.5">|</span>
       <button id="btn-exit-fullview" class="text-orange font-bold hover:underline cursor-pointer">EXIT [ESC]</button>
     </div>
   </div>
+
+  <!-- LASER DRAW CANVAS (active only when laser mode is on) -->
+  <canvas id="laser-canvas" aria-hidden="true"></canvas>
+
+  <!-- WHITEBOARD: temporary white slide (D). Pen + stroke size only. -->
+  <div id="whiteboard" aria-hidden="true">
+    <canvas id="wb-canvas"></canvas>
+    <div id="wb-toolbar">
+      <span>PEN</span>
+      <input id="wb-size" type="range" min="1" max="40" value="4" title="Stroke size" />
+      <span id="wb-size-box" title="Stroke preview"><span id="wb-size-dot"></span></span>
+      <button id="wb-clear" class="cursor-pointer" title="Clear the board (C)">CLEAR [C]</button>
+      <button id="wb-close" class="cursor-pointer" title="Back to slides (D)">CLOSE [D]</button>
+    </div>
+  </div>
+
+  <!-- BLACKOUT / WHITEOUT SCREEN (press any key or click to return) -->
+  <div id="blackout" aria-hidden="true"></div>
+
+  <!-- Hidden file picker for "Import backup" -->
+  <input id="file-import-input" type="file" accept=".json,application/json" class="hidden" />
 
   <!-- ========================================================================
        MINIMAL SWISS HEADER NAVIGATION & COMPACT CONTROLS
@@ -531,7 +699,7 @@
         </span>
 
         <button id="btn-slide-map" class="inline-flex items-center gap-1.5 font-mono-code text-xs font-bold px-2.5 py-1 rounded-md border border-subtle hover:border-obsidian bg-cream cursor-pointer" title="Jump to any slide">
-          <span id="slide-counter">01 / 13</span>
+          <span id="slide-counter">01 / 14</span>
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
@@ -677,6 +845,38 @@
           </div>
         </div>
 
+        <!-- Presentation Timer -->
+        <button id="btn-timer" class="brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded-md font-mono-code text-[11px] font-bold flex items-center gap-1.5" title="Timer: click = start/pause, Shift+click = reset, right-click = set time limit (T)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
+          <span id="timer-text">00:00</span>
+        </button>
+
+        <!-- File: backup / restore -->
+        <div class="relative">
+          <button id="btn-file-menu" class="brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded-md font-mono-code text-[11px] font-bold flex items-center gap-1" title="Autosave is on. Export / import a backup file.">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span class="hidden lg:inline">FILE</span>
+          </button>
+          <div id="file-dropdown" class="hidden absolute right-0 top-9 w-64 brutal-card bg-cream p-2.5 z-50 space-y-1 font-mono-code text-[11px]">
+            <div class="text-[10px] text-muted px-1 pb-1">Autosaves in this browser. <span id="file-saved-at"></span></div>
+            <button id="file-export" class="w-full text-left px-2 py-1.5 rounded hover:bg-soft font-bold cursor-pointer">Export backup (.json)</button>
+            <button id="file-import" class="w-full text-left px-2 py-1.5 rounded hover:bg-soft font-bold cursor-pointer">Import backup...</button>
+            <button id="file-clear" class="w-full text-left px-2 py-1.5 rounded hover:bg-soft font-bold text-[#D92626] cursor-pointer">Discard saved changes</button>
+          </div>
+        </div>
+
+        <!-- Whiteboard Toggle -->
+        <button id="btn-board-toggle" class="brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded-md font-mono-code text-[11px] font-bold flex items-center gap-1" title="Whiteboard: a blank white slide to draw on (D)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="1"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+          <span class="hidden lg:inline">BOARD [D]</span>
+        </button>
+
+        <!-- Laser Draw Toggle -->
+        <button id="btn-laser-toggle" class="brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded-md font-mono-code text-[11px] font-bold flex items-center gap-1" title="Laser Draw: drag on screen, lines fade in ~2s (L)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          <span class="hidden lg:inline">LASER [L]</span>
+        </button>
+
         <!-- Speaker Script Toggle -->
         <button id="btn-script-toggle" class="brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded-md font-mono-code text-[11px] font-bold flex items-center gap-1" title="Speaker Voiceover Script (S)">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
@@ -715,7 +915,7 @@
   </header>
 
   <!-- ========================================================================
-       MAIN SLIDES VIEWPORT (13 UNIFIED INTERACTIVE SLIDES)
+       MAIN SLIDES VIEWPORT (14 UNIFIED INTERACTIVE SLIDES)
        ======================================================================== -->
   <main id="slides-viewport" class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-28 min-h-[calc(100vh-58px)] flex flex-col justify-center">
 
@@ -725,7 +925,7 @@
     <section class="slide active flex-col justify-between min-h-[74vh] py-4" data-slide-title="Cover — OOP in Java">
       <div class="flex items-center justify-between border-b-[1.5px] border-obsidian pb-3">
         <span class="font-mono-code text-xs font-bold uppercase tracking-widest text-orange" data-editable>01 // CORE JAVA ARCHITECTURE</span>
-        <span class="font-mono-code text-xs text-muted" data-editable>INTERACTIVE VISUAL &amp; CODE DECK</span>
+        <span class="font-mono-code text-xs text-muted" data-editable>THEORY, VISUAL &amp; CODE DECK</span>
       </div>
 
       <div class="my-auto py-10 max-w-4xl space-y-6">
@@ -764,97 +964,202 @@
           <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>02 // ROADMAP</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Deck Index</h2>
         </div>
-        <span class="font-mono-code text-xs text-muted" data-editable>Visual Sandbox + Java Code on Every Topic</span>
+        <span class="font-mono-code text-xs text-muted" data-editable>Theory + Visual + Java Code on Every Topic</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 my-auto">
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>03 // PARADIGM</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>What is Object Orientation?</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>03 // BASICS</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Class &amp; Object</div>
           </div>
           <button data-jump="2" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>04 // PILLAR 01</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Encapsulation</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>04 // PARADIGM</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>What is Object Orientation?</div>
           </div>
           <button data-jump="3" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>05 // PILLAR 02</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Inheritance</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>05 // PILLAR 01</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Encapsulation</div>
           </div>
           <button data-jump="4" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>06 // PILLAR 03</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Polymorphism</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>06 // PILLAR 02</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Inheritance</div>
           </div>
           <button data-jump="5" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>07 // PILLAR 04</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Abstraction</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>07 // PILLAR 03</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Polymorphism</div>
           </div>
           <button data-jump="6" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>08 // RESILIENCE</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Exception Handling</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>08 // PILLAR 04</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Abstraction</div>
           </div>
           <button data-jump="7" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>09 // OBSERVER</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Event Handling Loop</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>09 // RESILIENCE</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Exception Handling</div>
           </div>
           <button data-jump="8" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>10 // LAMBDAS I</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Swing Verbosity Diff</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>10 // OBSERVER</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Event Handling Loop</div>
           </div>
           <button data-jump="9" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>11 // LAMBDAS II</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Live Swing JFrame App</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>11 // LAMBDAS I</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Swing Verbosity Diff</div>
           </div>
           <button data-jump="10" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
-        <div class="brutal-card bg-obsidian text-cream p-4 flex items-center justify-between gap-3 sm:col-span-2 lg:col-span-2">
+        <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>12 // ARCHITECTURE</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>12 // LAMBDAS II</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Live Swing JFrame App</div>
+          </div>
+          <button data-jump="11" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
+        </div>
+
+        <div class="brutal-card bg-obsidian text-cream p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>13 // ARCHITECTURE</div>
             <div class="font-display font-bold text-lg mt-0.5" data-editable>How It All Connects — Complete Java App Mind-Map</div>
           </div>
-          <button data-jump="11" class="index-jump-btn brutal-btn-orange px-3 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
+          <button data-jump="12" class="index-jump-btn brutal-btn-orange px-3 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-orange text-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] font-bold opacity-90" data-editable>13 // WRAP-UP</div>
+            <div class="font-mono-code text-[11px] font-bold opacity-90" data-editable>14 // WRAP-UP</div>
             <div class="font-display font-bold text-lg mt-0.5" data-editable>Core Recap</div>
           </div>
-          <button data-jump="12" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
+          <button data-jump="13" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CLASS AND OBJECT (BASICS)
+         ====================================================================== -->
+    <section class="slide flex-col gap-4 min-h-[74vh]" data-slide-title="Class &amp; Object">
+      <div class="border-b-[1.5px] border-obsidian pb-3">
+        <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>03 // THE BASICS</div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Class and Object</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 content-center items-stretch">
+        <!-- CLASS: the blueprint -->
+        <div class="lg:col-span-5 brutal-card bg-obsidian text-cream p-5 flex flex-col gap-2">
+          <div class="font-display text-xl font-bold text-orange" data-editable>CLASS = Blueprint</div>
+          <p class="text-sm leading-relaxed" data-editable>A <b>class</b> is a design for making objects. It says what data and actions every object will have.</p>
+
+          <svg viewBox="0 0 320 130" class="w-full h-32" role="img" aria-label="Blueprint drawing of a car">
+            <path d="M40 92 L43 68 Q46 62 58 60 L96 56 L124 32 Q128 28 136 28 L200 28 Q208 28 214 34 L240 58 L272 64 Q286 68 286 80 L286 92 Z" stroke="var(--bg-cream)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 4"/>
+            <path d="M109 56 L134 37 L164 37 L164 56 Z M174 37 L201 37 L224 56 L174 56 Z" stroke="var(--bg-cream)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 3"/>
+            <circle cx="96" cy="94" r="20" stroke="var(--bg-cream)" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="96" cy="94" r="7" stroke="var(--bg-cream)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <circle cx="232" cy="94" r="20" stroke="var(--bg-cream)" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="232" cy="94" r="7" stroke="var(--bg-cream)" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <path d="M40 122 H286 M40 117 V127 M286 117 V127" stroke="var(--accent-orange)" stroke-width="1.5" fill="none"/>
+            <path d="M302 28 V114 M297 28 H307 M297 114 H307" stroke="var(--accent-orange)" stroke-width="1.5" fill="none"/>
+            <text x="40" y="18" fill="var(--accent-orange)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">class Car</text>
+          </svg>
+
+          <div class="grid grid-cols-2 gap-3 font-mono-code text-xs border-t border-obsidian pt-1">
+            <div>
+              <div class="text-orange font-bold mb-1" data-editable>Data (fields)</div>
+              <div data-editable>model<br/>color<br/>speed</div>
+            </div>
+            <div>
+              <div class="text-orange font-bold mb-1" data-editable>Actions (methods)</div>
+              <div data-editable>start()<br/>accelerate()<br/>brake()</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="lg:col-span-2 flex flex-col items-center justify-center gap-2 text-center">
+          <div class="font-mono-code text-sm font-bold text-orange" data-editable>new Car()</div>
+          <svg viewBox="0 0 100 28" class="w-24 h-7 rotate-90 lg:rotate-0" aria-hidden="true">
+            <path d="M4 14 H88 M76 4 L92 14 L76 24" fill="none" stroke="var(--accent-orange)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="font-mono-code text-[11px] text-muted" data-editable>creates objects</div>
+        </div>
+
+        <!-- OBJECTS: real cars -->
+        <div class="lg:col-span-5 flex flex-col gap-2.5">
+          <div>
+            <div class="font-display text-xl font-bold text-orange" data-editable>OBJECTS = Real Cars</div>
+            <p class="text-sm leading-relaxed" data-editable>An <b>object</b> is a real thing made from a class. Each object has its own values.</p>
+          </div>
+          <div class="brutal-card bg-cream px-4 py-2.5 flex items-center gap-4">
+            <svg viewBox="0 0 120 52" class="w-28 h-12 shrink-0" aria-hidden="true">
+              <path d="M6 38 L8 26 Q10 22 18 21 L34 19 L46 8 Q48 6 52 6 L78 6 Q82 6 85 9 L96 20 L108 23 Q114 25 114 31 L114 38 Z" fill="var(--accent-orange)" stroke="var(--ink-black)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M40 19 L50 10 L62 10 L62 19 Z M67 10 L79 10 L89 19 L67 19 Z" fill="var(--bg-cream)" stroke="var(--ink-black)" stroke-width="2"/>
+              <circle cx="30" cy="39" r="9" fill="var(--ink-black)"/><circle cx="30" cy="39" r="3.5" fill="var(--bg-cream)"/>
+              <circle cx="92" cy="39" r="9" fill="var(--ink-black)"/><circle cx="92" cy="39" r="3.5" fill="var(--bg-cream)"/>
+            </svg>
+            <div class="font-mono-code text-xs leading-relaxed">
+              <div class="font-bold text-orange text-sm" data-editable>car1</div>
+              <div data-editable>model = "Porsche 911"</div>
+              <div data-editable>color = "Orange" &middot; speed = 0</div>
+            </div>
+          </div>
+          <div class="brutal-card bg-cream px-4 py-2.5 flex items-center gap-4">
+            <svg viewBox="0 0 120 52" class="w-28 h-12 shrink-0" aria-hidden="true">
+              <path d="M6 38 L8 26 Q10 22 18 21 L34 19 L46 8 Q48 6 52 6 L78 6 Q82 6 85 9 L96 20 L108 23 Q114 25 114 31 L114 38 Z" fill="#2E8B57" stroke="var(--ink-black)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M40 19 L50 10 L62 10 L62 19 Z M67 10 L79 10 L89 19 L67 19 Z" fill="var(--bg-cream)" stroke="var(--ink-black)" stroke-width="2"/>
+              <circle cx="30" cy="39" r="9" fill="var(--ink-black)"/><circle cx="30" cy="39" r="3.5" fill="var(--bg-cream)"/>
+              <circle cx="92" cy="39" r="9" fill="var(--ink-black)"/><circle cx="92" cy="39" r="3.5" fill="var(--bg-cream)"/>
+            </svg>
+            <div class="font-mono-code text-xs leading-relaxed">
+              <div class="font-bold text-orange text-sm" data-editable>car2</div>
+              <div data-editable>model = "Honda NSX"</div>
+              <div data-editable>color = "Green" &middot; speed = 40</div>
+            </div>
+          </div>
+          <div class="brutal-card bg-cream px-4 py-2.5 flex items-center gap-4">
+            <svg viewBox="0 0 120 52" class="w-28 h-12 shrink-0" aria-hidden="true">
+              <path d="M6 38 L8 26 Q10 22 18 21 L34 19 L46 8 Q48 6 52 6 L78 6 Q82 6 85 9 L96 20 L108 23 Q114 25 114 31 L114 38 Z" fill="#8E867B" stroke="var(--ink-black)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M40 19 L50 10 L62 10 L62 19 Z M67 10 L79 10 L89 19 L67 19 Z" fill="var(--bg-cream)" stroke="var(--ink-black)" stroke-width="2"/>
+              <circle cx="30" cy="39" r="9" fill="var(--ink-black)"/><circle cx="30" cy="39" r="3.5" fill="var(--bg-cream)"/>
+              <circle cx="92" cy="39" r="9" fill="var(--ink-black)"/><circle cx="92" cy="39" r="3.5" fill="var(--bg-cream)"/>
+            </svg>
+            <div class="font-mono-code text-xs leading-relaxed">
+              <div class="font-bold text-orange text-sm" data-editable>car3</div>
+              <div data-editable>model = "Rivian R3"</div>
+              <div data-editable>color = "Grey" &middot; speed = 25</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-12 border-l-[3px] border-orange pl-4 py-1 text-sm font-bold" data-editable>Remember: one class can make many objects. A class is the design; an object is the real thing.</div>
       </div>
     </section>
 
@@ -864,64 +1169,101 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="What is OOP?">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>03 // PARADIGM SHIFT</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>04 // PARADIGM SHIFT</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>What is Object Orientation?</h2>
         </div>
         <!-- Unified Visual / Code Switcher -->
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>OOP means writing programs with objects that keep data and actions together.</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> a car has a color (data) and can drive (action).</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable>Objects are made from classes</li>
+              <li data-editable>It stands on 4 main ideas</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Object-Oriented Programming</div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 px-2"><div class="border-x-4 border-obsidian bg-soft h-36 flex flex-col items-center justify-center text-center px-1"><div class="text-2xl" data-editable>&#128274;</div><div class="font-bold text-xs sm:text-sm mt-1" data-editable>Encapsulation</div><div class="text-xs text-muted" data-editable>protect data</div></div><div class="border-x-4 border-obsidian bg-soft h-36 flex flex-col items-center justify-center text-center px-1"><div class="text-2xl" data-editable>&#127795;</div><div class="font-bold text-xs sm:text-sm mt-1" data-editable>Inheritance</div><div class="text-xs text-muted" data-editable>reuse code</div></div><div class="border-x-4 border-obsidian bg-soft h-36 flex flex-col items-center justify-center text-center px-1"><div class="text-2xl" data-editable>&#127917;</div><div class="font-bold text-xs sm:text-sm mt-1" data-editable>Polymorphism</div><div class="text-xs text-muted" data-editable>many forms</div></div><div class="border-x-4 border-obsidian bg-soft h-36 flex flex-col items-center justify-center text-center px-1"><div class="text-2xl" data-editable>&#129482;</div><div class="font-bold text-xs sm:text-sm mt-1" data-editable>Abstraction</div><div class="text-xs text-muted" data-editable>hide details</div></div></div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Class &amp; Object</div><div class="text-xs mt-0.5" data-editable>the base</div></div></div>
+          </div>
+      </div>
+
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="flex flex-col gap-4 flex-1">
+      <div data-panel="visual" class="hidden flex flex-col gap-4 flex-1">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <p class="font-mono-code text-xs text-muted" data-editable>Bundle state + behavior inside isolated blueprints instead of fragile global variables.</p>
+          <p class="font-mono-code text-xs text-muted" data-editable>Compare the old way of programming with the OOP way.</p>
           <div class="inline-flex border-[1.5px] border-obsidian rounded-md overflow-hidden font-mono-code text-[11px] font-bold">
-            <button id="s2-tab-proc" class="px-3 py-1.5 cursor-pointer">PROCEDURAL SPAGHETTI</button>
-            <button id="s2-tab-oop" class="px-3 py-1.5 bg-obsidian text-cream border-l-[1.5px] border-obsidian cursor-pointer">OOP BLUEPRINTS</button>
+            <button id="s2-tab-proc" class="px-3 py-1.5 cursor-pointer">OLD WAY (PROCEDURAL)</button>
+            <button id="s2-tab-oop" class="px-3 py-1.5 bg-obsidian text-cream border-l-[1.5px] border-obsidian cursor-pointer">NEW WAY (OOP)</button>
           </div>
         </div>
 
-        <!-- Procedural Spaghetti View -->
+        <!-- Procedural (old way) View -->
         <div id="s2-view-proc" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch">
-          <div class="lg:col-span-7 brutal-card bg-cream p-5 flex flex-col justify-between gap-4">
-            <div class="flex items-center justify-between font-mono-code text-xs">
-              <span class="font-bold text-orange" data-editable>GLOBAL SHARED STATE</span>
-              <span id="proc-status" class="text-muted font-bold">SAFE (FOR NOW)</span>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-between gap-3">
+            <div class="grid grid-cols-2 gap-4">
+              <div id="proc-car-a" class="border-2 border-obsidian rounded-xl p-3 flex flex-col items-center gap-1 text-center">
+                <svg viewBox="0 0 120 52" class="w-28 h-12" aria-hidden="true">
+                  <path d="M6 38 L8 26 Q10 22 18 21 L34 19 L46 8 Q48 6 52 6 L78 6 Q82 6 85 9 L96 20 L108 23 Q114 25 114 31 L114 38 Z" fill="var(--accent-orange)" stroke="var(--ink-black)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M40 19 L50 10 L62 10 L62 19 Z M67 10 L79 10 L89 19 L67 19 Z" fill="var(--bg-cream)" stroke="var(--ink-black)" stroke-width="2"/>
+                  <circle cx="30" cy="39" r="9" fill="var(--ink-black)"/><circle cx="92" cy="39" r="9" fill="var(--ink-black)"/>
+                </svg>
+                <div class="font-bold text-sm" data-editable>Orange car</div>
+                <div class="font-display text-2xl font-bold"><span class="proc-car-speed">0</span> km/h</div>
+                <div class="text-xs text-muted" data-editable>You press its button</div>
+              </div>
+              <div id="proc-car-b" class="border-2 border-obsidian rounded-xl p-3 flex flex-col items-center gap-1 text-center">
+                <svg viewBox="0 0 120 52" class="w-28 h-12" aria-hidden="true">
+                  <path d="M6 38 L8 26 Q10 22 18 21 L34 19 L46 8 Q48 6 52 6 L78 6 Q82 6 85 9 L96 20 L108 23 Q114 25 114 31 L114 38 Z" fill="#2E8B57" stroke="var(--ink-black)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M40 19 L50 10 L62 10 L62 19 Z M67 10 L79 10 L89 19 L67 19 Z" fill="var(--bg-cream)" stroke="var(--ink-black)" stroke-width="2"/>
+                  <circle cx="30" cy="39" r="9" fill="var(--ink-black)"/><circle cx="92" cy="39" r="9" fill="var(--ink-black)"/>
+                </svg>
+                <div class="font-bold text-sm" data-editable>Green car</div>
+                <div class="font-display text-2xl font-bold"><span class="proc-car-speed">0</span> km/h</div>
+                <div class="text-xs text-muted" data-editable>Nobody touches it</div>
+              </div>
             </div>
-            <svg id="proc-svg" viewBox="0 0 460 190" class="w-full h-44">
-              <rect x="175" y="14" width="110" height="44" rx="6" fill="var(--ink-black)" stroke="var(--ink-black)" stroke-width="1.5"/>
-              <text x="230" y="33" text-anchor="middle" fill="var(--bg-cream)" font-family="JetBrains Mono" font-size="10">global speed</text>
-              <text id="proc-speed-val" x="230" y="49" text-anchor="middle" fill="var(--accent-orange)" font-family="JetBrains Mono" font-size="13" font-weight="700">40</text>
 
-              <rect x="175" y="132" width="110" height="44" rx="6" fill="var(--ink-black)" stroke="var(--ink-black)" stroke-width="1.5"/>
-              <text x="230" y="151" text-anchor="middle" fill="var(--bg-cream)" font-family="JetBrains Mono" font-size="10">global fuel</text>
-              <text id="proc-fuel-val" x="230" y="167" text-anchor="middle" fill="var(--accent-orange)" font-family="JetBrains Mono" font-size="13" font-weight="700">80</text>
+            <!-- both cars read the same box -->
+            <div class="flex flex-col items-center">
+              <svg viewBox="0 0 400 36" class="w-full h-9" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M100 0 L100 14 L300 14 L300 0 M200 14 L200 34" fill="none" stroke="var(--ink-black)" stroke-width="2.5"/>
+              </svg>
+              <div id="proc-box" class="bg-obsidian text-cream rounded-xl px-8 py-2 text-center">
+                <div class="text-xs font-bold text-orange" data-editable>ONE shared speed for both cars</div>
+                <div class="font-display text-2xl font-bold">speed = <span id="proc-speed-val">0</span></div>
+              </div>
+            </div>
 
-              <rect x="12" y="72" width="98" height="42" rx="6" fill="var(--bg-cream)" stroke="var(--ink-black)" stroke-width="1.5"/>
-              <text x="61" y="97" text-anchor="middle" fill="var(--ink-black)" font-family="JetBrains Mono" font-size="11" font-weight="700">drive()</text>
+            <div id="proc-status" class="text-center text-sm font-bold text-muted">Both cars are stopped. Try speeding up the Orange car.</div>
 
-              <rect x="350" y="72" width="98" height="42" rx="6" fill="var(--bg-cream)" stroke="var(--ink-black)" stroke-width="1.5"/>
-              <text x="399" y="97" text-anchor="middle" fill="var(--ink-black)" font-family="JetBrains Mono" font-size="11" font-weight="700">brake()</text>
-
-              <path d="M110 86 C145 50, 145 36, 175 36" fill="none" stroke="var(--accent-orange)" stroke-width="1.8" stroke-dasharray="4 3"/>
-              <path d="M110 100 C145 135, 145 154, 175 154" fill="none" stroke="var(--ink-black)" stroke-width="1.6"/>
-              <path d="M350 86 C315 50, 315 36, 285 36" fill="none" stroke="#D92626" stroke-width="1.8"/>
-              <path d="M350 100 C315 135, 315 154, 285 154" fill="none" stroke="var(--accent-orange)" stroke-width="1.6" stroke-dasharray="4 3"/>
-            </svg>
-            <button id="btn-proc-mutate" class="brutal-btn-orange py-2.5 rounded-lg font-mono-code text-xs font-bold">
-              CALL drive() &amp; brake() ON SHARED GLOBALS
-            </button>
+            <div class="flex gap-2">
+              <button id="btn-proc-mutate" class="brutal-btn-orange flex-1 py-2.5 rounded-lg font-mono-code text-xs font-bold">SPEED UP ORANGE CAR +20</button>
+              <button id="btn-proc-reset" class="brutal-btn bg-cream text-obsidian px-4 py-2.5 rounded-lg font-mono-code text-xs font-bold">RESET</button>
+            </div>
           </div>
-          <div class="lg:col-span-5 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between">
-            <div>
-              <span class="font-mono-code text-[10px] text-orange font-bold uppercase tracking-widest" data-editable>THE PROBLEM</span>
-              <h3 class="font-display text-2xl font-bold mt-2" data-editable>Tangled Side Effects</h3>
-              <p class="font-mono-code text-xs text-cream/75 mt-3 leading-relaxed" data-editable>Every function mutates the same raw globals. One bug corrupts every vehicle at once.</p>
+
+          <div class="lg:col-span-4 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-center gap-4">
+            <div class="font-mono-code text-[11px] text-orange font-bold uppercase tracking-widest" data-editable>THE PROBLEM</div>
+            <h3 class="font-display text-2xl font-bold" data-editable>Everything is shared</h3>
+            <p class="text-sm leading-relaxed" data-editable>In the old way, both cars use the same speed. Change it for one car, and the other car changes too.</p>
+            <div class="font-mono-code text-xs leading-relaxed bg-cream/10 border border-cream/20 rounded-lg px-3 py-2.5 overflow-x-auto">
+              <div data-editable><span class="tok-cmt">// one variable for ALL cars</span></div>
+              <div data-editable><span class="tok-kw">int</span> speed = <span class="tok-num">0</span>;</div>
+              <div data-editable>&nbsp;</div>
+              <div data-editable><span class="tok-kw">void</span> speedUp() { speed += <span class="tok-num">20</span>; }</div>
+              <div data-editable>&nbsp;</div>
+              <div data-editable>speedUp(); <span class="tok-cmt">// both cars now show 20</span></div>
             </div>
-            <div class="border-t border-cream/20 pt-3 font-mono-code text-[11px] text-orange font-bold" data-editable>ZERO ISOLATION // HIGH COUPLING</div>
+            <p class="text-sm leading-relaxed border-t border-orange pt-3" data-editable><b class="text-orange">OOP fixes this:</b> every car object keeps its own speed.</p>
           </div>
         </div>
 
@@ -1003,17 +1345,38 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Pillar 1 — Encapsulation">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>04 // PILLAR 01</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>05 // PILLAR 01</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Encapsulation</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>Keeping data and methods in one class, and protecting the data.</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> an ATM. You use its buttons; you never open the cash box.</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable>Make fields <b>private</b></li>
+              <li data-editable>Use <b>public</b> methods to reach them</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+<div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Outside code</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>deposit()</div><div class="text-xs mt-0.5" data-editable>checks first &#10003;</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128274; balance</div><div class="text-xs mt-0.5" data-editable>private</div></div>
+            </div>
+            <div class="text-center text-sm font-bold text-[#D92626]" data-editable>&#10007; account.balance = -999 is blocked</div>
+            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Access modifiers: smallest to widest</div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end"><div class="border-2 border-obsidian rounded-lg px-2 py-2 text-center bg-obsidian text-cream" style="height:56px"><div class="font-bold text-xs sm:text-sm" data-editable>private</div><div class="text-xs" data-editable>same class</div></div><div class="border-2 border-obsidian rounded-lg px-2 py-2 text-center bg-soft" style="height:68px"><div class="font-bold text-xs sm:text-sm" data-editable>default</div><div class="text-xs" data-editable>same package</div></div><div class="border-2 border-obsidian rounded-lg px-2 py-2 text-center bg-soft" style="height:80px"><div class="font-bold text-xs sm:text-sm" data-editable>protected</div><div class="text-xs" data-editable>+ subclasses</div></div><div class="border-2 border-obsidian rounded-lg px-2 py-2 text-center bg-orange text-cream" style="height:92px"><div class="font-bold text-xs sm:text-sm" data-editable>public</div><div class="text-xs" data-editable>everywhere</div></div></div></div>
+          </div>
+      </div>
+
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
+      <div data-panel="visual" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
         <!-- Capsule Visualizer -->
         <div class="lg:col-span-7 flex flex-col items-center">
           <div id="encap-capsule" class="relative w-full max-w-lg brutal-card bg-obsidian text-cream p-7 rounded-[2.25rem] flex flex-col items-center gap-5 overflow-hidden">
@@ -1110,17 +1473,39 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Pillar 2 — Inheritance">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>05 // PILLAR 02</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>06 // PILLAR 02</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Inheritance</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>A child class gets the fields and methods of a parent class.</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> a child gets some features from a parent.</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable>Keyword: <b>extends</b></li>
+              <li data-editable>A class can extend only one class</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+<div class="flex flex-col items-center gap-1"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Single</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Vehicle</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0">&darr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Car</div></div></div>
+<div class="flex flex-col items-center gap-1"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Multilevel</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Vehicle</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0">&darr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Car</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0">&darr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>ElectricCar</div></div></div>
+<div class="flex flex-col items-center gap-1"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Hierarchical</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Vehicle</div></div><div class="flex gap-10"><div class="text-orange font-bold text-2xl leading-none text-center shrink-0">&#8601;</div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0">&#8600;</div></div><div class="flex gap-2"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Car</div></div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Drone</div></div></div></div>
+            </div>
+            <div class="border-t border-obsidian pt-3 text-center text-sm" data-editable><b class="text-[#D92626]">&#10007; Multiple inheritance</b> (two parent classes) is not allowed. Use interfaces.</div>
+          </div>
+      </div>
+
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-stretch">
+      <div data-panel="visual" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-stretch">
         <!-- Interactive Node Tree -->
         <div class="lg:col-span-7 brutal-card bg-cream p-5 flex flex-col items-center justify-center">
           <!-- Parent Node -->
@@ -1225,17 +1610,35 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Pillar 3 — Polymorphism">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>06 // PILLAR 03</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>07 // PILLAR 03</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Polymorphism</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>"Many forms": one method name, different behavior.</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> one "Send" button for email, SMS and alerts.</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable><b>Overriding:</b> child changes the parent method</li>
+              <li data-editable><b>Overloading:</b> same name, different inputs</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Runtime: overriding</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>send()</div><div class="text-xs mt-0.5" data-editable>one call</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="grid gap-2 w-48"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#9993; Email</div><div class="text-xs mt-0.5 text-muted" data-editable>sends a mail</div></div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128172; SMS</div><div class="text-xs mt-0.5 text-muted" data-editable>sends a text</div></div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128276; Push</div><div class="text-xs mt-0.5 text-muted" data-editable>shows an alert</div></div></div></div></div>
+            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Compile-time: overloading</div><div class="grid grid-cols-2 gap-3 font-mono-code"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>add(2, 3)</div><div class="text-xs mt-0.5 text-muted" data-editable>two int values</div></div><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>add(2.5, 1.5)</div><div class="text-xs mt-0.5 text-muted" data-editable>two double values</div></div></div></div>
+          </div>
+      </div>
+
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
+      <div data-panel="visual" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
         <div class="lg:col-span-5 brutal-card bg-obsidian text-cream p-6 flex flex-col justify-between gap-5">
           <div>
             <div class="font-mono-code text-[10px] text-orange font-bold uppercase">SINGLE INTERFACE CALL</div>
@@ -1308,17 +1711,38 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Pillar 4 — Abstraction">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>07 // PILLAR 04</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>08 // PILLAR 04</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Abstraction</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>Show what something does. Hide how it does it.</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> you press Start without knowing how the engine works.</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable><b>Abstract class:</b> some methods done, some left for the child</li>
+              <li data-editable><b>Interface:</b> a list of methods a class promises to have</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div class="flex flex-col items-center">
+              <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>What you see</div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center w-56"><div class="font-bold text-sm" data-editable>&#9654; startEngine()</div><div class="text-xs mt-0.5" data-editable>one simple button</div></div>
+            </div>
+            <div class="border-t-4 border-dashed border-orange"></div>
+            <div class="bg-obsidian text-cream rounded-xl p-4"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>What is hidden</div><div class="grid grid-cols-3 gap-2"><div class="border border-orange rounded px-2 py-1.5 text-xs text-center" data-editable>&#128273; check key</div><div class="border border-orange rounded px-2 py-1.5 text-xs text-center" data-editable>&#9981; pump fuel</div><div class="border border-orange rounded px-2 py-1.5 text-xs text-center" data-editable>&#9889; fire spark</div></div></div>
+          </div>
+      </div>
+
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="flex flex-col gap-4 flex-1 justify-center">
+      <div data-panel="visual" class="hidden flex flex-col gap-4 flex-1 justify-center">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <span class="font-mono-code text-xs text-muted" data-editable>Expose what it does. Hide how it works underneath.</span>
           <button id="btn-flip-abstraction" class="brutal-btn bg-obsidian text-cream px-4 py-2 rounded-lg font-mono-code text-xs font-bold flex items-center gap-2">
@@ -1433,17 +1857,39 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Exception Handling">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>08 // RESILIENT CONTROL FLOW</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>09 // RESILIENT CONTROL FLOW</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Exception Handling</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>An exception is a problem while the program runs. Handling it prevents a crash.</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> a payment fails, and the app shows a message instead of closing.</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable><b>try:</b> risky code</li>
+              <li data-editable><b>catch:</b> handle the problem</li>
+              <li data-editable><b>finally:</b> cleanup, error or not</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+<div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>try</div><div class="text-xs mt-0.5" data-editable>100 / 0</div></div><div class="text-center"><div class="text-xs font-bold text-[#D92626]" data-editable>error!</div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div></div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>catch</div><div class="text-xs mt-0.5" data-editable>show message</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>finally</div><div class="text-xs mt-0.5 text-muted" data-editable>clean up</div></div>
+            </div>
+            <div class="text-center text-xs text-muted" data-editable>No error? catch is skipped, finally still runs.</div>
+            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Types</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Checked</div><div class="text-xs mt-0.5 text-muted" data-editable>compiler checks it<br/>IOException</div></div><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Unchecked</div><div class="text-xs mt-0.5 text-muted" data-editable>happens while running<br/>ArithmeticException</div></div><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Error</div><div class="text-xs mt-0.5 text-muted" data-editable>serious system problem<br/>OutOfMemoryError</div></div></div></div>
+          </div>
+      </div>
+
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="flex flex-col gap-5 flex-1 justify-center">
+      <div data-panel="visual" class="hidden flex flex-col gap-5 flex-1 justify-center">
         <!-- Input Bar -->
         <div class="brutal-card bg-cream p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5 font-mono-code text-sm font-bold">
@@ -1536,17 +1982,36 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Event Handling (Observer)">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>09 // THE OBSERVER LOOP</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>10 // THE OBSERVER LOOP</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Event Handling</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>An event is an action, like a click. Event handling is the code that answers it.</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> a doorbell. Someone presses it, you hear it, you open the door.</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable><b>Source</b> creates the event</li>
+              <li data-editable><b>Listener</b> responds to it</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Real life</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128276; Doorbell</div><div class="text-xs mt-0.5 text-muted" data-editable>someone presses</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128266; Ding-dong</div><div class="text-xs mt-0.5 text-muted" data-editable>the signal</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128694; You</div><div class="text-xs mt-0.5 text-muted" data-editable>open the door</div></div></div></div>
+            <div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>In Java</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>JButton</div><div class="text-xs mt-0.5" data-editable>source</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>ActionEvent</div><div class="text-xs mt-0.5" data-editable>event</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>actionPerformed()</div><div class="text-xs mt-0.5" data-editable>listener</div></div></div></div>
+            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Common event types</div><div class="flex flex-wrap gap-2 justify-center"><div class="border-2 border-obsidian rounded-full px-3 py-1 text-xs font-bold bg-soft" data-editable>&#128433; Mouse</div><div class="border-2 border-obsidian rounded-full px-3 py-1 text-xs font-bold bg-soft" data-editable>&#9000; Key</div><div class="border-2 border-obsidian rounded-full px-3 py-1 text-xs font-bold bg-soft" data-editable>&#128070; Button (Action)</div><div class="border-2 border-obsidian rounded-full px-3 py-1 text-xs font-bold bg-soft" data-editable>&#129695; Window</div></div></div>
+          </div>
+      </div>
+
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="flex flex-col justify-center gap-6 flex-1">
+      <div data-panel="visual" class="hidden flex flex-col justify-center gap-6 flex-1">
         <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center">
           <!-- Node 1: Event Source -->
           <div class="lg:col-span-3 brutal-card bg-cream p-5 flex flex-col justify-between gap-4">
@@ -1635,17 +2100,35 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Lambdas — Verbosity Diff">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>10 // SWING &amp; LAMBDAS (PART 1)</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>11 // SWING &amp; LAMBDAS (PART 1)</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>The Verbosity Problem</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>A lambda is a short method with no name. (Java 8+)</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> saying "Open!" instead of writing a long letter.</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable>Less code, easier to read</li>
+              <li data-editable>Works only with a functional interface</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Parts of a lambda</div><div class="flex items-start justify-center gap-2"><div class="flex flex-col items-center gap-1"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center font-mono-code min-w-[5rem]"><div class="font-bold text-sm" data-editable>(a, b)</div></div><div class="text-xs font-bold text-orange" data-editable>inputs</div></div><div class="flex flex-col items-center gap-1"><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center font-mono-code min-w-[5rem]"><div class="font-bold text-sm" data-editable>-&gt;</div></div><div class="text-xs font-bold text-orange" data-editable>arrow</div></div><div class="flex flex-col items-center gap-1"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center font-mono-code min-w-[5rem]"><div class="font-bold text-sm" data-editable>a + b</div></div><div class="text-xs font-bold text-orange" data-editable>action</div></div></div></div>
+            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Functional interface</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>interface</div><div class="text-xs mt-0.5 text-muted" data-editable>exactly 1 method<br/>run()</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center font-mono-code"><div class="font-bold text-sm" data-editable>lambda</div><div class="text-xs mt-0.5" data-editable>() -&gt; start()</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Ready to use</div><div class="text-xs mt-0.5" data-editable>no extra class</div></div></div></div>
+          </div>
+      </div>
+
       <!-- VISUAL DIFF SLIDER PANEL -->
-      <div data-panel="visual" class="flex flex-col gap-4 flex-1 justify-center">
+      <div data-panel="visual" class="hidden flex flex-col gap-4 flex-1 justify-center">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono-code text-xs">
           <span class="text-muted" data-editable>Drag slider to strip 5 lines of Anonymous Inner Class boilerplate.</span>
           <div class="flex gap-1.5">
@@ -1734,17 +2217,44 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Live Swing JFrame Sandbox">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>11 // SWING &amp; LAMBDAS (PART 2)</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>12 // SWING &amp; LAMBDAS (PART 2)</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Live Swing JFrame Sandbox</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
-          <button data-view-target="visual" class="view-tab active px-3.5 py-1.5">VISUAL</button>
+          <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
+          <button data-view-target="visual" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">VISUAL</button>
           <button data-view-target="code" class="view-tab px-3.5 py-1.5 border-l-[1.5px] border-obsidian">JAVA CODE</button>
         </div>
       </div>
 
+      <!-- THEORY PANEL -->
+      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
+          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
+            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
+            <p class="font-display text-xl font-bold leading-snug" data-editable>Swing is Java's toolkit for windows, buttons and text boxes (GUI).</p>
+            <p class="text-sm text-muted" data-editable><strong>Like:</strong> a calculator app: one window with buttons and a display.</p>
+            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
+              <li data-editable>A window holds components</li>
+              <li data-editable>A layout decides their position</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
+<div class="flex flex-col items-center">
+              <div class="border-2 border-obsidian rounded-lg overflow-hidden">
+                <div class="bg-obsidian text-cream px-3 py-1.5 text-xs font-bold flex justify-between gap-8"><span data-editable>My App (JFrame)</span><span>&#8211; &#9633; &#10005;</span></div>
+                <div class="p-3 space-y-2">
+                  <div class="flex items-center gap-3"><div class="w-44"><div class="text-sm font-bold">Your name:</div></div><div class="text-xs font-bold text-orange w-28" data-editable>&larr; JLabel</div></div>
+                  <div class="flex items-center gap-3"><div class="w-44"><div class="border-2 border-obsidian rounded px-2 py-1 text-sm bg-soft">Dayan</div></div><div class="text-xs font-bold text-orange w-28" data-editable>&larr; JTextField</div></div>
+                  <div class="flex items-center gap-3"><div class="w-44"><div class="bg-orange text-cream border-2 border-obsidian rounded text-sm font-bold text-center py-1">OK</div></div><div class="text-xs font-bold text-orange w-28" data-editable>&larr; JButton</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Layout types</div><div class="grid grid-cols-3 gap-3"><div><div class="font-bold text-xs text-center mb-1" data-editable>FlowLayout</div><div class="border-2 border-obsidian rounded-lg p-2 h-28 flex flex-col justify-center"><div class="flex justify-center gap-1"><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft ">1</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft ">2</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft ">3</div></div></div></div><div><div class="font-bold text-xs text-center mb-1" data-editable>BorderLayout</div><div class="border-2 border-obsidian rounded-lg p-2 h-28 flex flex-col justify-center"><div class="space-y-1"><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft ">North</div><div class="grid grid-cols-3 gap-1"><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft ">West</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-orange text-cream ">Center</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft ">East</div></div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft ">South</div></div></div></div><div><div class="font-bold text-xs text-center mb-1" data-editable>GridLayout</div><div class="border-2 border-obsidian rounded-lg p-2 h-28 flex flex-col justify-center"><div class="grid grid-cols-3 gap-1"><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft py-3">1</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft py-3">2</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft py-3">3</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft py-3">4</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft py-3">5</div><div class="border border-obsidian rounded text-[11px] font-bold text-center py-1 px-1 bg-soft py-3">6</div></div></div></div></div></div>
+          </div>
+      </div>
+
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
+      <div data-panel="visual" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
         <!-- Simulated Java Swing JFrame -->
         <div class="lg:col-span-6 brutal-card overflow-hidden bg-cream">
           <div class="bg-obsidian text-cream px-4 py-2.5 flex items-center justify-between font-mono-code text-xs">
@@ -1838,7 +2348,7 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="How It All Connects">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>12 // COMPLETE ARCHITECTURE</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>13 // COMPLETE ARCHITECTURE</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>How It All Connects</h2>
         </div>
         <button id="btn-trace-map" class="brutal-btn-orange px-4 py-2 rounded-lg font-mono-code text-xs font-bold">TRACE SIGNAL FLOW &rarr;</button>
@@ -1892,7 +2402,7 @@
     <section class="slide flex-col gap-6 min-h-[74vh]" data-slide-title="Recap">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-4">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>13 // KEY TAKEAWAYS</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>14 // KEY TAKEAWAYS</div>
           <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-1" data-editable>Java OOP Recap</h2>
         </div>
         <span class="font-mono-code text-xs text-muted" data-editable>6 Core Rules to Remember</span>
@@ -2034,7 +2544,7 @@
         <span class="text-orange font-bold uppercase tracking-wider">SPEAKER VOICEOVER SCRIPT // EDITABLE</span>
         <button id="btn-close-script" class="text-cream/75 hover:text-orange font-bold cursor-pointer">CLOSE [S]</button>
       </div>
-      <textarea id="speaker-textarea" rows="3" class="w-full bg-cream/10 border border-cream/25 rounded-lg p-3 font-mono-code text-xs sm:text-sm text-cream focus:outline-none focus:border-orange resize-none"></textarea>
+      <textarea id="speaker-textarea" rows="8" class="w-full bg-cream text-obsidian border-2 border-orange rounded-lg p-3 font-display text-sm leading-snug focus:outline-none resize-none"></textarea>
     </div>
   </aside>
 
@@ -2139,6 +2649,17 @@
       let selectedEl = null;
       let lastDeleted = null;
 
+      // Autosave flags (declared early so any hook can safely reference them)
+      let deckReady = false;
+      let suppressSave = false;
+      let saveTimer = null;
+      const editedEls = new Set();
+      function scheduleSave() {
+        if (!deckReady || suppressSave) return;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => saveDeckNow(), 500);
+      }
+
       /* --------------------------------------------------------------------
          1B. UNIFIED UNDO (CTRL+Z) / REDO (CTRL+Y) HISTORY ENGINE
          -------------------------------------------------------------------- */
@@ -2190,6 +2711,7 @@
         if (undoStack.length > MAX_HISTORY) undoStack.shift();
         redoStack.length = 0;
         updateHistoryButtons();
+        scheduleSave();
       }
 
       function focusSlideContaining(el) {
@@ -2414,6 +2936,7 @@
         }
         redoStack.push(cmd);
         updateHistoryButtons();
+        scheduleSave();
         showHistoryToast(`UNDO: ${cmd.label}`);
       }
 
@@ -2432,6 +2955,7 @@
         }
         undoStack.push(cmd);
         updateHistoryButtons();
+        scheduleSave();
         showHistoryToast(`REDO: ${cmd.label}`);
       }
 
@@ -2463,21 +2987,22 @@
         activeTextEdit = null;
       });
 
-      // Default speaker scripts for all 13 slides (editable live)
+      // Default speaker scripts for all 14 slides (editable live)
       const speakerScripts = [
-        'Welcome to Object-Oriented Programming in Java. Today we will explore every core pillar visually and line-by-line in real Java code.',
-        'Here is our roadmap. Every topic includes both an interactive visual sandbox and a spotlighted Java code walkthrough—click any GO button to jump directly.',
-        'Procedural code shares raw global variables, causing tangled side effects. OOP bundles state and methods inside isolated Class blueprints stamped into Heap memory.',
-        'Encapsulation protects private fields inside a capsule. External callers must go through validated public methods—direct mutation fails at compile time.',
-        'Inheritance lets ElectricCar and Drone reuse shared Vehicle state while overriding specialized move() behaviors cleanly.',
-        'Polymorphism lets one Notification.send() call dispatch to Email, SMS, or Push implementations dynamically at runtime—zero if/else chains.',
-        'Abstraction separates the simple driver dashboard from intricate fuel injection and spark timing internals hidden underneath.',
-        'Exception handling keeps the JVM resilient: risky code runs in try, errors recover in catch, and finally always releases resources.',
-        'Event handling uses the Observer pattern: a Swing JButton emits an ActionEvent object that notifies registered ActionListener callbacks.',
-        'Before Java 8, wiring one line of click logic required 6 lines of Anonymous Inner Class ceremony. Lambdas strip away 83% of that boilerplate.',
-        'Here is a live Swing JFrame counter. Watch how each button click executes its exact 1-line lambda expression on the Event Dispatch Thread.',
-        'Trace the full Java desktop architecture: Swing UI events flow through concise Lambdas into encapsulated OOP models protected by try/catch blocks.',
-        'To recap: isolate state in objects, lock fields privately, extend and dispatch polymorphically, hide complexity, handle exceptions, and wire events with lambdas.'
+        "Hello everyone. My name is Dayan. Today I will talk about Object-Oriented Programming in Java. I will also cover exceptions, events, Swing and lambdas. I will keep it simple, with pictures and code.",
+        "This is our plan. First, class and object. Then the four pillars of OOP. After that, exception handling, event handling, lambdas and Swing. At the end, we will connect everything and recap.",
+        "Let us start with two basic words. A class is a blueprint, like the design of a car. It says what data a car has and what it can do. An object is a real car made from that design. From one class, we can make many cars. Each car has its own color and speed.",
+        "THEORY: OOP means writing programs with objects. An object keeps data and actions together. OOP stands on four pillars: Encapsulation, Inheritance, Polymorphism and Abstraction.\n\nVISUAL: In the old way, both cars share one speed. I speed up only the orange car, but the green car changes too. That is the problem. In OOP, each car object has its own speed, so the others do not change.\n\nCODE: Here is a Car class with a model and a speed. We create two objects using the word new. When car1 accelerates, only car1 changes. car2 stays at zero.",
+        "THEORY: Encapsulation means keeping data safe inside a class. It is like an ATM. We use the buttons, but we cannot open the cash box. There are four access levels: private, default, protected and public.\n\nVISUAL: The balance is private. When I call deposit, the balance goes up. When I try to change the balance directly, it is blocked.\n\nCODE: The balance field is private. The deposit method checks the amount first. If the amount is zero or less, it throws an error. To read the balance, we use getBalance.",
+        "THEORY: Inheritance means a child class gets features from a parent class. We use the word extends. It can be single, multilevel or hierarchical. Java does not allow two parent classes.\n\nVISUAL: Vehicle is the parent. ElectricCar and Drone are its children. Both get speed and stop from Vehicle. But each one moves in its own way.\n\nCODE: ElectricCar and Drone both extend Vehicle. They write their own move method. This is called overriding.",
+        "THEORY: Polymorphism means many forms. The same method name can work in different ways. Overriding happens when a child changes the parent method. Overloading means the same name with different inputs.\n\nVISUAL: I call the same send method. It can become an email, an SMS or a push notification. The call is the same, but the result is different.\n\nCODE: Notification is an interface. Email and Sms both implement it. In one loop, we call send, and Java picks the correct method while the program runs.",
+        "THEORY: Abstraction means showing what something does and hiding how it does it. In Java, we use abstract classes and interfaces.\n\nVISUAL: The driver only presses Start Engine. Behind it, the car checks the key, pumps fuel and fires the spark. The driver does not need to know these steps.\n\nCODE: Engine is an abstract class. It only says that an engine must start. TurboEngine writes how it starts. The small steps are private, so they stay hidden.",
+        "THEORY: An exception is a problem that happens while the program runs. If we handle it, the program does not crash. There are checked exceptions, unchecked exceptions and errors.\n\nVISUAL: First I choose five. The code works, so catch is skipped. Now I choose zero. Dividing by zero causes an error, catch handles it, and finally still runs.\n\nCODE: The risky line is inside try. The catch block handles ArithmeticException. The finally block is used for cleanup, and it runs in both cases.",
+        "THEORY: An event is an action, like clicking a button. It is like a doorbell. Someone presses it, we hear it, and we open the door.\n\nVISUAL: The button is the source. When I click it, an ActionEvent object is created. It goes to the listener, and the actionPerformed method runs.\n\nCODE: First we create a button. Then we write an ActionListener. Finally, we connect them using addActionListener.",
+        "THEORY: A lambda is a short method without a name. It came in Java 8. It works only with a functional interface, which has exactly one abstract method.\n\nVISUAL: On one side is the old way, with many lines. On the other side is the lambda, with only one line. Both do the same job.\n\nCODE: ActionListener has only one method. So instead of writing a full anonymous class, we write e, an arrow, and the action.",
+        "THEORY: Swing is used to make windows, buttons and text boxes in Java. Layouts such as FlowLayout, BorderLayout and GridLayout decide where they go.\n\nVISUAL: This is a small counter app. Plus One increases the count. Toggle Alert changes the color. Reset sets everything back. Each button runs its own lambda.\n\nCODE: We create a window, a label and a button. A lambda updates the count when the button is clicked. invokeLater builds the window on the correct Swing thread.",
+        "Now let us connect everything. The user clicks a button, which creates an event. A lambda receives it and calls our objects. Those objects use the OOP pillars. Exception handling protects the program if something goes wrong.",
+        "To recap: a class is a blueprint and an object is the real thing. Keep data private. Reuse code with inheritance. Use one name in many forms. Hide hard details. Handle exceptions, and use lambdas for short event code. Thank you. Any questions?"
       ];
 
       /* --------------------------------------------------------------------
@@ -2538,6 +3063,10 @@
 
         deselectInspector();
         rebuildSlideMap();
+
+        // Keep the slide number in the URL (#5 = slide 5) and remember it
+        try { history.replaceState(null, '', `#${currentSlide + 1}`); } catch (_) {}
+        scheduleSave();
       }
 
       function goToSlide(idx) {
@@ -2593,6 +3122,7 @@
       function enterFullView() {
         wasEditModeBeforeFullView = isEditMode;
         isFullView = true;
+        if (!timerRunning && timerElapsed === 0) toggleTimer(); // start the clock when you start presenting
         document.body.classList.add('full-view');
         applyEditMode(false);
         speakerDrawer.classList.add('closed');
@@ -2657,28 +3187,20 @@
          -------------------------------------------------------------------- */
       function toggleSlideVisualCode(slide, target) {
         if (!slide) return;
-        const visPanel = slide.querySelector('[data-panel="visual"]');
-        const codePanel = slide.querySelector('[data-panel="code"]');
-        if (!visPanel || !codePanel) return;
+        const panels = Array.from(slide.querySelectorAll('[data-panel]'));
+        if (!panels.some(p => p.dataset.panel === target)) return;
 
-        const showCode = target === 'code';
-        const visDisplay = visPanel.classList.contains('grid-cols-1') ? 'grid' : 'flex';
-
-        if (showCode) {
-          visPanel.classList.add('hidden');
-          visPanel.classList.remove('grid', 'flex');
-          codePanel.classList.remove('hidden');
-          codePanel.classList.add('grid');
-        } else {
-          codePanel.classList.add('hidden');
-          codePanel.classList.remove('grid');
-          visPanel.classList.remove('hidden');
-          visPanel.classList.add(visDisplay);
-        }
+        panels.forEach(panel => {
+          // Grid panels carry grid-cols-*, the rest are flex columns
+          const display = panel.className.includes('grid-cols-') ? 'grid' : 'flex';
+          const show = panel.dataset.panel === target;
+          panel.classList.toggle('hidden', !show);
+          panel.classList.toggle(display, show);
+        });
 
         slide.querySelectorAll('.view-tab').forEach(tab => {
           const isActive = tab.dataset.viewTarget === target;
-          tab.classList.toggle('active', isActive && target === 'visual');
+          tab.classList.toggle('active', isActive && target !== 'code');
           tab.classList.toggle('active-orange', isActive && target === 'code');
         });
       }
@@ -3656,12 +4178,144 @@
       });
 
       /* --------------------------------------------------------------------
+         9b. LASER DRAW (press L, drag to draw; strokes fade out in ~1.8s)
+         -------------------------------------------------------------------- */
+      const laserCanvas = document.getElementById('laser-canvas');
+      const laserCtx = laserCanvas.getContext('2d');
+      const btnLaser = document.getElementById('btn-laser-toggle');
+      const btnLaserFv = document.getElementById('fv-laser');
+      const LASER_HOLD_MS = 700;   // stays fully visible
+      const LASER_FADE_MS = 1100;  // then fades out (total ~1.8s)
+      const LASER_LIFE_MS = LASER_HOLD_MS + LASER_FADE_MS;
+      let laserActive = false;
+      let laserStrokes = [];
+      let laserCurrent = null;
+      let laserRaf = 0;
+
+      function resizeLaserCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        laserCanvas.width = Math.round(window.innerWidth * dpr);
+        laserCanvas.height = Math.round(window.innerHeight * dpr);
+        laserCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeLaserCanvas);
+      resizeLaserCanvas();
+
+      function laserAlpha(age) {
+        if (age <= LASER_HOLD_MS) return 1;
+        return Math.max(0, 1 - (age - LASER_HOLD_MS) / LASER_FADE_MS);
+      }
+
+      function laserFrame() {
+        const now = performance.now();
+        laserCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        laserCtx.lineCap = 'round';
+        laserCtx.lineJoin = 'round';
+
+        laserStrokes.forEach(stroke => {
+          stroke.pts = stroke.pts.filter(p => now - p.t < LASER_LIFE_MS);
+        });
+        laserStrokes = laserStrokes.filter(s => s.pts.length > 0 || s === laserCurrent);
+
+        laserStrokes.forEach(stroke => {
+          const pts = stroke.pts;
+          if (pts.length === 1) {
+            const a = laserAlpha(now - pts[0].t);
+            laserCtx.fillStyle = `rgba(255,45,45,${0.5 * a})`;
+            laserCtx.beginPath(); laserCtx.arc(pts[0].x, pts[0].y, 9, 0, Math.PI * 2); laserCtx.fill();
+            laserCtx.fillStyle = `rgba(255,255,255,${a})`;
+            laserCtx.beginPath(); laserCtx.arc(pts[0].x, pts[0].y, 3, 0, Math.PI * 2); laserCtx.fill();
+          }
+          for (let i = 1; i < pts.length; i++) {
+            const a = laserAlpha(now - pts[i].t);
+            if (a <= 0) continue;
+            const w = 0.5 + 0.5 * a; // line thins as it fades
+            laserCtx.beginPath();
+            laserCtx.moveTo(pts[i - 1].x, pts[i - 1].y);
+            laserCtx.lineTo(pts[i].x, pts[i].y);
+            laserCtx.strokeStyle = `rgba(255,45,45,${0.35 * a})`;   // outer glow
+            laserCtx.lineWidth = 16 * w;
+            laserCtx.stroke();
+            laserCtx.strokeStyle = `rgba(255,45,45,${0.95 * a})`;   // red body
+            laserCtx.lineWidth = 7 * w;
+            laserCtx.stroke();
+            laserCtx.strokeStyle = `rgba(255,235,235,${a})`;        // hot core
+            laserCtx.lineWidth = 2.5 * w;
+            laserCtx.stroke();
+          }
+        });
+
+        if (laserStrokes.length) {
+          laserRaf = requestAnimationFrame(laserFrame);
+        } else {
+          laserRaf = 0;
+          laserCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      function kickLaser() {
+        if (!laserRaf) laserRaf = requestAnimationFrame(laserFrame);
+      }
+
+      function setLaser(on) {
+        laserActive = on;
+        laserCanvas.classList.toggle('on', on);
+        btnLaser.classList.toggle('laser-on', on);
+        if (!on) {
+          laserCurrent = null;
+          laserStrokes = [];
+          kickLaser();
+        }
+      }
+
+      laserCanvas.addEventListener('pointerdown', (e) => {
+        if (!laserActive) return;
+        e.preventDefault();
+        try { laserCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        laserCurrent = { pts: [{ x: e.clientX, y: e.clientY, t: performance.now() }] };
+        laserStrokes.push(laserCurrent);
+        kickLaser();
+      });
+
+      laserCanvas.addEventListener('pointermove', (e) => {
+        if (!laserCurrent) return;
+        const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+        const t = performance.now();
+        (events.length ? events : [e]).forEach(ev => {
+          laserCurrent.pts.push({ x: ev.clientX, y: ev.clientY, t });
+        });
+        kickLaser();
+      });
+
+      const endLaserStroke = () => { laserCurrent = null; };
+      laserCanvas.addEventListener('pointerup', endLaserStroke);
+      laserCanvas.addEventListener('pointercancel', endLaserStroke);
+
+      btnLaser.addEventListener('click', () => setLaser(!laserActive));
+      btnLaserFv.addEventListener('click', () => setLaser(!laserActive));
+
+      /* --------------------------------------------------------------------
          10. KEYBOARD NAVIGATION & SHORTCUTS (CTRL+Z UNDO, CTRL+Y REDO)
          -------------------------------------------------------------------- */
       document.addEventListener('keydown', (e) => {
         const activeEl = document.activeElement;
         const activeTag = activeEl?.tagName;
         const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeEl?.isContentEditable;
+
+        // Whiteboard open: only D / Esc (close) and C (clear) act; slides underneath stay put
+        if (wbOpen) {
+          if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+            const k = e.key.toLowerCase();
+            if (k === 'd' || e.key === 'Escape') {
+              e.preventDefault();
+              setWhiteboard(false);
+            } else if (k === 'c') {
+              e.preventDefault();
+              clearWhiteboard();
+            }
+          }
+          return;
+        }
 
         // Ctrl+Z (Undo) & Ctrl+Y / Ctrl+Shift+Z (Redo)
         if (!isFullView && (e.ctrlKey || e.metaKey) && !e.altKey && activeEl?.id !== 'exc-input') {
@@ -3679,6 +4333,7 @@
         }
 
         if (e.key === 'Escape') {
+          if (laserActive) { setLaser(false); return; }
           if (isFullView) exitFullView();
           addSlideModal.classList.add('hidden');
           themePanel.classList.add('hidden');
@@ -3690,26 +4345,53 @@
 
         if (isTyping || e.ctrlKey || e.metaKey || e.altKey) return;
 
-        if (e.key === 'ArrowRight' || (e.key === ' ' && isFullView)) {
+        // Presentation remotes send PageDown / PageUp; Space and Home / End also work while presenting
+        const presenting = isFullView || !isEditMode;
+        const goNext = e.key === 'ArrowRight' || (presenting && (e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)));
+        const goPrev = e.key === 'ArrowLeft' || (presenting && (e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)));
+
+        if (goNext) {
           e.preventDefault();
           goToSlide(currentSlide + 1);
-        } else if (e.key === 'ArrowLeft') {
+        } else if (goPrev) {
           e.preventDefault();
           goToSlide(currentSlide - 1);
+        } else if (presenting && e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (presenting && e.key === 'End') {
+          e.preventDefault();
+          goToSlide(getSlides().length - 1);
+        } else if (e.key.toLowerCase() === 'b' || e.key === '.') {
+          e.preventDefault();
+          setBlackout('#000');
+        } else if (e.key.toLowerCase() === 'w' || e.key === ',') {
+          e.preventDefault();
+          setBlackout('#fff');
+        } else if (e.key.toLowerCase() === 't') {
+          e.preventDefault();
+          toggleTimer();
         } else if (e.key.toLowerCase() === 'e') {
           e.preventDefault();
           applyEditMode(!isEditMode);
         } else if (e.key.toLowerCase() === 's') {
           e.preventDefault();
           if (!isFullView) toggleScriptDrawer();
+        } else if (e.key.toLowerCase() === 'd') {
+          e.preventDefault();
+          setWhiteboard(true);
+        } else if (e.key.toLowerCase() === 'l') {
+          e.preventDefault();
+          setLaser(!laserActive);
         } else if (e.key.toLowerCase() === 'f') {
           e.preventDefault();
           isFullView ? exitFullView() : enterFullView();
         } else if (e.key.toLowerCase() === 'v') {
           const slide = getSlides()[currentSlide];
-          const codePanel = slide?.querySelector('[data-panel="code"]');
-          if (codePanel) {
-            toggleSlideVisualCode(slide, codePanel.classList.contains('hidden') ? 'code' : 'visual');
+          const views = ['theory', 'visual', 'code'].filter(v => slide?.querySelector(`[data-panel="${v}"]`));
+          if (views.length) {
+            const now = views.findIndex(v => !slide.querySelector(`[data-panel="${v}"]`).classList.contains('hidden'));
+            toggleSlideVisualCode(slide, views[(now + 1) % views.length]);
           }
         }
       });
@@ -3741,18 +4423,23 @@
         viewProc.classList.remove('grid');
       });
 
-      let procSpeed = 40;
-      let procFuel = 80;
-      document.getElementById('btn-proc-mutate').addEventListener('click', () => {
-        procSpeed = procSpeed > 100 ? -15 : procSpeed + 35;
-        procFuel = Math.max(0, procFuel - 27);
+      let procSpeed = 0;
+      function renderProc(message) {
         document.getElementById('proc-speed-val').textContent = procSpeed;
-        document.getElementById('proc-fuel-val').textContent = procFuel;
-        document.getElementById('proc-status').textContent = 'COLLISION: brake() OVERWROTE drive()!';
-        const procSvg = document.getElementById('proc-svg');
-        procSvg.classList.remove('animate-shake');
-        void procSvg.offsetWidth;
-        procSvg.classList.add('animate-shake');
+        document.querySelectorAll('.proc-car-speed').forEach(el => { el.textContent = procSpeed; });
+        document.getElementById('proc-status').textContent = message;
+      }
+      document.getElementById('btn-proc-mutate').addEventListener('click', () => {
+        procSpeed += 20;
+        renderProc('Problem! You sped up only the Orange car, but the Green car changed too.');
+        const other = document.getElementById('proc-car-b');
+        other.classList.remove('animate-shake');
+        void other.offsetWidth;
+        other.classList.add('animate-shake');
+      });
+      document.getElementById('btn-proc-reset').addEventListener('click', () => {
+        procSpeed = 0;
+        renderProc('Both cars are stopped. Try speeding up the Orange car.');
       });
 
       const carCatalog = [
@@ -4237,12 +4924,428 @@
       });
 
       /* --------------------------------------------------------------------
+         11b. PRESENTATION TIMER (click = start/pause, Shift+click = reset,
+              right-click = set a countdown limit, T = start/pause)
+         -------------------------------------------------------------------- */
+      const TIMER_LIMIT_KEY = 'oop-deck-timer-limit';
+      const btnTimer = document.getElementById('btn-timer');
+      const timerText = document.getElementById('timer-text');
+      const fvTimer = document.getElementById('fv-timer');
+      let timerElapsed = 0;      // ms accumulated while paused
+      let timerStartedAt = 0;    // Date.now() when the current run began
+      let timerRunning = false;
+      let timerLimitMin = 0;     // 0 = count up, >0 = countdown
+      try { timerLimitMin = Number(localStorage.getItem(TIMER_LIMIT_KEY)) || 0; } catch (_) {}
+
+      function timerNowMs() {
+        return timerElapsed + (timerRunning ? Date.now() - timerStartedAt : 0);
+      }
+
+      function formatClock(totalSeconds) {
+        const neg = totalSeconds < 0;
+        const s = Math.abs(totalSeconds);
+        const mm = Math.floor(s / 60);
+        const ss = s % 60;
+        return `${neg ? '-' : ''}${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+      }
+
+      function renderTimer() {
+        const elapsed = timerNowMs();
+        const limitMs = timerLimitMin * 60000;
+        let label, state = '';
+        if (limitMs > 0) {
+          const remaining = limitMs - elapsed;
+          label = formatClock(remaining >= 0 ? Math.ceil(remaining / 1000) : -Math.floor(-remaining / 1000));
+          if (remaining < 0) state = 'timer-over';
+          else if (remaining <= limitMs * 0.2) state = 'timer-warn';
+        } else {
+          label = formatClock(Math.floor(elapsed / 1000));
+        }
+        const prefix = timerRunning ? '' : (elapsed > 0 ? '⏸ ' : '');
+        timerText.textContent = prefix + label;
+        fvTimer.textContent = prefix + label;
+        [timerText, fvTimer].forEach(el => {
+          el.classList.toggle('timer-warn', state === 'timer-warn');
+          el.classList.toggle('timer-over', state === 'timer-over');
+        });
+      }
+
+      function toggleTimer() {
+        if (timerRunning) {
+          timerElapsed += Date.now() - timerStartedAt;
+          timerRunning = false;
+        } else {
+          timerStartedAt = Date.now();
+          timerRunning = true;
+        }
+        renderTimer();
+      }
+
+      function resetTimer() {
+        timerRunning = false;
+        timerElapsed = 0;
+        renderTimer();
+      }
+
+      btnTimer.addEventListener('click', (e) => (e.shiftKey ? resetTimer() : toggleTimer()));
+      fvTimer.addEventListener('click', (e) => (e.shiftKey ? resetTimer() : toggleTimer()));
+      btnTimer.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        const answer = prompt('Time limit in minutes (0 = count up, no limit):', String(timerLimitMin));
+        if (answer === null) return;
+        const val = Math.max(0, Number(answer));
+        if (Number.isNaN(val)) return;
+        timerLimitMin = val;
+        try { localStorage.setItem(TIMER_LIMIT_KEY, String(val)); } catch (_) {}
+        renderTimer();
+      });
+      setInterval(renderTimer, 250);
+      renderTimer();
+
+      /* --------------------------------------------------------------------
+         11c. BLACKOUT / WHITEOUT SCREEN (B or . = black, W or , = white;
+              any key or click brings the slide back)
+         -------------------------------------------------------------------- */
+      const blackoutEl = document.getElementById('blackout');
+
+      function setBlackout(color) {
+        if (!color) {
+          blackoutEl.classList.remove('on');
+          return;
+        }
+        blackoutEl.style.background = color;
+        blackoutEl.classList.add('on');
+      }
+
+      blackoutEl.addEventListener('click', () => setBlackout(null));
+      document.addEventListener('keydown', (e) => {
+        if (!blackoutEl.classList.contains('on')) return;
+        if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setBlackout(null);
+      }, true);
+
+      /* --------------------------------------------------------------------
+         11c2. WHITEBOARD (D opens a blank white slide; pen + stroke size;
+               C clears; D or Esc closes; drawing is kept until cleared)
+         -------------------------------------------------------------------- */
+      const WB_SIZE_KEY = 'oop-deck-wb-size';
+      const wbEl = document.getElementById('whiteboard');
+      const wbCanvas = document.getElementById('wb-canvas');
+      const wbCtx = wbCanvas.getContext('2d');
+      const wbSizeInput = document.getElementById('wb-size');
+      const wbSizeDot = document.getElementById('wb-size-dot');
+      let wbOpen = false;
+      let wbStrokes = [];
+      let wbCurrent = null;
+      let wbWidth = 4;
+      try { wbWidth = Math.min(40, Math.max(1, Number(localStorage.getItem(WB_SIZE_KEY)) || 4)); } catch (_) {}
+
+      function wbSyncSize() {
+        wbSizeInput.value = String(wbWidth);
+        wbSizeDot.style.width = `${wbWidth}px`;
+        wbSizeDot.style.height = `${wbWidth}px`;
+      }
+
+      function wbStyleCtx() {
+        wbCtx.lineCap = 'round';
+        wbCtx.lineJoin = 'round';
+        wbCtx.strokeStyle = '#111';
+        wbCtx.fillStyle = '#111';
+      }
+
+      function wbDrawStroke(s) {
+        wbStyleCtx();
+        if (s.pts.length === 1) {
+          wbCtx.beginPath();
+          wbCtx.arc(s.pts[0].x, s.pts[0].y, s.size / 2, 0, Math.PI * 2);
+          wbCtx.fill();
+          return;
+        }
+        wbCtx.lineWidth = s.size;
+        wbCtx.beginPath();
+        wbCtx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) wbCtx.lineTo(s.pts[i].x, s.pts[i].y);
+        wbCtx.stroke();
+      }
+
+      function wbRedraw() {
+        wbCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        wbStrokes.forEach(wbDrawStroke);
+      }
+
+      function wbResize() {
+        const dpr = window.devicePixelRatio || 1;
+        wbCanvas.width = Math.round(window.innerWidth * dpr);
+        wbCanvas.height = Math.round(window.innerHeight * dpr);
+        wbCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        wbRedraw();
+      }
+      window.addEventListener('resize', wbResize);
+      wbResize();
+      wbSyncSize();
+
+      function setWhiteboard(on) {
+        wbOpen = on;
+        wbEl.classList.toggle('on', on);
+        if (on) {
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          wbResize();
+        } else {
+          wbCurrent = null;
+        }
+      }
+
+      function clearWhiteboard() {
+        wbStrokes = [];
+        wbCurrent = null;
+        wbRedraw();
+      }
+
+      wbCanvas.addEventListener('pointerdown', (e) => {
+        if (!wbOpen) return;
+        e.preventDefault();
+        try { wbCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        wbCurrent = { size: wbWidth, pts: [{ x: e.clientX, y: e.clientY }] };
+        wbStrokes.push(wbCurrent);
+        wbDrawStroke(wbCurrent);
+      });
+
+      wbCanvas.addEventListener('pointermove', (e) => {
+        if (!wbCurrent) return;
+        const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+        (events.length ? events : [e]).forEach((ev) => {
+          const pts = wbCurrent.pts;
+          const last = pts[pts.length - 1];
+          pts.push({ x: ev.clientX, y: ev.clientY });
+          wbStyleCtx();
+          wbCtx.lineWidth = wbCurrent.size;
+          wbCtx.beginPath();
+          wbCtx.moveTo(last.x, last.y);
+          wbCtx.lineTo(ev.clientX, ev.clientY);
+          wbCtx.stroke();
+        });
+      });
+
+      const wbEndStroke = () => { wbCurrent = null; };
+      wbCanvas.addEventListener('pointerup', wbEndStroke);
+      wbCanvas.addEventListener('pointercancel', wbEndStroke);
+
+      wbSizeInput.addEventListener('input', () => {
+        wbWidth = Number(wbSizeInput.value) || 4;
+        wbSyncSize();
+        try { localStorage.setItem(WB_SIZE_KEY, String(wbWidth)); } catch (_) {}
+      });
+      // let go of the slider so the D / C keys keep working right after using it
+      wbSizeInput.addEventListener('change', () => wbSizeInput.blur());
+
+      document.getElementById('wb-clear').addEventListener('click', clearWhiteboard);
+      document.getElementById('wb-close').addEventListener('click', () => setWhiteboard(false));
+      document.getElementById('btn-board-toggle').addEventListener('click', () => setWhiteboard(!wbOpen));
+      document.getElementById('fv-board').addEventListener('click', () => setWhiteboard(!wbOpen));
+
+      /* --------------------------------------------------------------------
+         11d. AUTOSAVE + BACKUP (text edits, shapes, custom slides, speaker
+              scripts, theme, slide backgrounds, current slide)
+         -------------------------------------------------------------------- */
+      const SAVE_KEY = `oop-deck:${location.pathname}`;
+
+      // Editable text blocks that can be addressed by position (skips shapes and demo-driven ids)
+      function editableList(slide) {
+        return Array.from(slide.querySelectorAll('[data-editable]'))
+          .filter(el => !el.closest('.canvas-item') && !el.id);
+      }
+
+      function cleanClone(node) {
+        const c = node.cloneNode(true);
+        c.classList.remove('active');
+        [c, ...c.querySelectorAll('*')].forEach(el => {
+          el.classList.remove('inspector-selected');
+          el.removeAttribute('contenteditable');
+          el.removeAttribute('spellcheck');
+          if (el.getAttribute('class') === '') el.removeAttribute('class');
+        });
+        return c;
+      }
+
+      function collectDeckState() {
+        flushPendingEdits();
+        let builtIdx = -1;
+        const slides = getSlides().map((s) => {
+          if (s.dataset.custom === 'true') {
+            return { custom: true, html: cleanClone(s).outerHTML };
+          }
+          builtIdx += 1;
+          const edits = {};
+          editableList(s).forEach((el, i) => {
+            if (editedEls.has(el)) edits[i] = el.innerHTML;
+          });
+          const items = Array.from(s.querySelectorAll(':scope > .canvas-item')).map(it => cleanClone(it).outerHTML);
+          return { custom: false, b: builtIdx, edits, items, bg: captureSlideBg(s) };
+        });
+        return {
+          v: 1,
+          savedAt: Date.now(),
+          current: currentSlide,
+          scripts: speakerScripts.slice(),
+          theme: { ...currentTheme },
+          slides
+        };
+      }
+
+      function saveDeckNow() {
+        if (!deckReady || suppressSave) return;
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(collectDeckState()));
+          const at = document.getElementById('file-saved-at');
+          if (at) at.textContent = `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`;
+        } catch (_) { /* storage full or blocked: ignore */ }
+      }
+
+      function parseHTMLElement(html) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = html.trim();
+        return tpl.content.firstElementChild;
+      }
+
+      function restoreDeckState(st) {
+        if (!st || st.v !== 1 || !Array.isArray(st.slides)) return;
+        const builtins = getSlides().filter(s => s.dataset.custom !== 'true');
+        let prev = null;
+
+        st.slides.forEach((entry) => {
+          let slide = null;
+          if (entry.custom) {
+            slide = parseHTMLElement(entry.html || '');
+            if (!slide) return;
+            slide.querySelectorAll('.canvas-item').forEach(makeItemInteractive);
+            if (prev) prev.insertAdjacentElement('afterend', slide);
+            else if (builtins[0]) builtins[0].insertAdjacentElement('beforebegin', slide);
+            else viewport.appendChild(slide);
+          } else {
+            slide = builtins[entry.b];
+            if (!slide) return;
+            const list = editableList(slide);
+            Object.entries(entry.edits || {}).forEach(([i, html]) => {
+              if (list[i]) {
+                list[i].innerHTML = html;
+                editedEls.add(list[i]);
+              }
+            });
+            slide.querySelectorAll(':scope > .canvas-item').forEach(el => el.remove());
+            (entry.items || []).forEach((html) => {
+              const item = parseHTMLElement(html);
+              if (!item) return;
+              slide.appendChild(item);
+              makeItemInteractive(item);
+            });
+            if (entry.bg) applySlideBg(slide, entry.bg);
+          }
+          prev = slide;
+        });
+
+        if (Array.isArray(st.scripts) && st.scripts.length === getSlides().length) {
+          speakerScripts.length = 0;
+          st.scripts.forEach(s => speakerScripts.push(s));
+        }
+        if (st.theme) applyThemeState({ ...currentTheme, ...st.theme });
+        if (Number.isInteger(st.current)) currentSlide = Math.max(0, Math.min(st.current, getSlides().length - 1));
+      }
+
+      // Track which text blocks the user actually typed in (so demo-driven text is never saved)
+      viewport.addEventListener('input', (e) => {
+        const el = e.target.closest?.('[data-editable]');
+        if (el) {
+          editedEls.add(el);
+          scheduleSave();
+        }
+      });
+      speakerTextarea.addEventListener('input', scheduleSave);
+
+      // Final save when the tab is hidden or closed
+      window.addEventListener('pagehide', saveDeckNow);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') saveDeckNow();
+      });
+
+      // FILE menu: export / import / discard
+      const fileDropdown = document.getElementById('file-dropdown');
+      const fileImportInput = document.getElementById('file-import-input');
+
+      document.getElementById('btn-file-menu').addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileDropdown.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!fileDropdown.contains(e.target)) fileDropdown.classList.add('hidden');
+      });
+
+      document.getElementById('file-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(collectDeckState(), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'oop-deck-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        fileDropdown.classList.add('hidden');
+        showHistoryToast('BACKUP DOWNLOADED');
+      });
+
+      document.getElementById('file-import').addEventListener('click', () => {
+        fileDropdown.classList.add('hidden');
+        fileImportInput.click();
+      });
+
+      fileImportInput.addEventListener('change', () => {
+        const file = fileImportInput.files && fileImportInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || parsed.v !== 1 || !Array.isArray(parsed.slides)) throw new Error('bad file');
+            suppressSave = true;
+            localStorage.setItem(SAVE_KEY, JSON.stringify(parsed));
+            location.reload();
+          } catch (_) {
+            suppressSave = false;
+            showHistoryToast('NOT A VALID BACKUP FILE');
+          }
+        };
+        reader.readAsText(file);
+        fileImportInput.value = '';
+      });
+
+      document.getElementById('file-clear').addEventListener('click', () => {
+        fileDropdown.classList.add('hidden');
+        if (!confirm('Discard all saved changes and reload the original deck?')) return;
+        suppressSave = true;
+        try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+        location.reload();
+      });
+
+      /* --------------------------------------------------------------------
          12. INITIALIZE DECK ON WINDOW LOAD
          -------------------------------------------------------------------- */
       function initDeck() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) restoreDeckState(JSON.parse(raw));
+        } catch (err) {
+          console.warn('Saved deck could not be restored:', err);
+        }
+
+        // A slide number in the URL (#5) wins over the saved slide
+        const hashSlide = parseInt(location.hash.replace('#', ''), 10);
+        if (hashSlide >= 1) currentSlide = Math.min(hashSlide, getSlides().length) - 1;
+
         applyEditMode(true);
         renderSlideState();
         updateHistoryButtons();
+        deckReady = true;
       }
 
       if (document.readyState === 'complete') {
