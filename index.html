@@ -934,7 +934,7 @@
           Object-Oriented<br/>Programming<br/><span class="text-orange">in Java.</span>
         </h1>
         <p class="font-mono-code text-sm sm:text-base text-muted max-w-xl leading-relaxed" data-editable>
-          Pillars, Exceptions, Observer Events, Swing UI &amp; Lambdas — Explained Visually and Line-by-Line.
+          Pillars, Exceptions, Events, Lambdas &amp; Swing — explained with pictures and code.
         </p>
       </div>
 
@@ -1018,7 +1018,7 @@
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>09 // RESILIENCE</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>09 // ERRORS</div>
             <div class="font-display font-bold text-lg mt-0.5" data-editable>Exception Handling</div>
           </div>
           <button data-jump="8" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
@@ -1026,40 +1026,40 @@
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>10 // OBSERVER</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Event Handling Loop</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>10 // EVENTS</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Event Handling</div>
           </div>
           <button data-jump="9" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>11 // LAMBDAS I</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Swing Verbosity Diff</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>11 // LAMBDAS</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Shorter Code with Lambdas</div>
           </div>
           <button data-jump="10" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>12 // LAMBDAS II</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Live Swing JFrame App</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>12 // SWING</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Building a Window with Swing</div>
           </div>
           <button data-jump="11" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-obsidian text-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>13 // ARCHITECTURE</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>How It All Connects — Complete Java App Mind-Map</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold" data-editable>13 // BIG PICTURE</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>How It All Connects</div>
           </div>
           <button data-jump="12" class="index-jump-btn brutal-btn-orange px-3 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
 
         <div class="brutal-card bg-orange text-cream p-4 flex items-center justify-between gap-3">
           <div>
-            <div class="font-mono-code text-[11px] font-bold opacity-90" data-editable>14 // WRAP-UP</div>
-            <div class="font-display font-bold text-lg mt-0.5" data-editable>Core Recap</div>
+            <div class="font-mono-code text-[11px] font-bold opacity-90" data-editable>14 // RECAP</div>
+            <div class="font-display font-bold text-lg mt-0.5" data-editable>Java OOP at a Glance</div>
           </div>
           <button data-jump="13" class="index-jump-btn brutal-btn bg-obsidian text-cream px-2.5 py-1.5 rounded font-mono-code text-[11px] font-bold shrink-0">GO &rarr;</button>
         </div>
@@ -1621,88 +1621,31 @@
       </div>
 
       <!-- THEORY PANEL -->
-      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
-          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
-            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
-            <p class="font-display text-xl font-bold leading-snug" data-editable>"Many forms": one method name, different behavior.</p>
-            <p class="text-sm text-muted" data-editable><strong>Like:</strong> one "Send" button for email, SMS and alerts.</p>
-            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
-              <li data-editable><b>Overriding:</b> child changes the parent method</li>
-              <li data-editable><b>Overloading:</b> same name, different inputs</li>
-            </ul>
-          </div>
-          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
-<div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Runtime: overriding</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>send()</div><div class="text-xs mt-0.5" data-editable>one call</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="grid gap-2 w-48"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#9993; Email</div><div class="text-xs mt-0.5 text-muted" data-editable>sends a mail</div></div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128172; SMS</div><div class="text-xs mt-0.5 text-muted" data-editable>sends a text</div></div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128276; Push</div><div class="text-xs mt-0.5 text-muted" data-editable>shows an alert</div></div></div></div></div>
-            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Compile-time: overloading</div><div class="grid grid-cols-2 gap-3 font-mono-code"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>add(2, 3)</div><div class="text-xs mt-0.5 text-muted" data-editable>two int values</div></div><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>add(2.5, 1.5)</div><div class="text-xs mt-0.5 text-muted" data-editable>two double values</div></div></div></div>
-          </div>
-      </div>
+<div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch"><div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>IN SIMPLE WORDS</div><p class="font-display text-xl font-bold leading-snug" data-editable>Poly = many. Morph = forms. One action, many results.</p><p class="text-sm text-muted" data-editable><strong>Like:</strong> saying &ldquo;speak&rdquo; to a dog and a cat. Same word, different sound.</p><ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3"><li data-editable><b>Overriding:</b> the child writes its own version</li><li data-editable><b>Overloading:</b> same name, different inputs</li></ul></div><div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4"><div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Type 1: Overriding (child changes the parent&rsquo;s method)</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>speak()</div><div class="text-xs mt-0.5" data-editable>one call</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="grid gap-2 w-48"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>&#128054; Dog</div><div class="text-xs mt-0.5" data-editable>says &ldquo;Woof!&rdquo;</div></div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>&#128049; Cat</div><div class="text-xs mt-0.5" data-editable>says &ldquo;Meow!&rdquo;</div></div></div></div></div><div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Type 2: Overloading (same name, different inputs)</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="grid grid-cols-2 gap-3 font-mono-code w-full"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>add(2, 3)</div><div class="text-xs mt-0.5" data-editable>whole numbers</div></div><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>add(2.5, 1.5)</div><div class="text-xs mt-0.5" data-editable>decimal numbers</div></div></div></div></div></div></div>
 
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
-        <div class="lg:col-span-5 brutal-card bg-obsidian text-cream p-6 flex flex-col justify-between gap-5">
-          <div>
-            <div class="font-mono-code text-[10px] text-orange font-bold uppercase">SINGLE INTERFACE CALL</div>
-            <div class="font-mono-code text-xl sm:text-2xl font-bold mt-2" data-editable>Notification.send()</div>
-            <p class="font-mono-code text-xs text-cream/70 mt-2" data-editable>Same method call. Different runtime form.</p>
-          </div>
-
-          <div class="flex flex-wrap gap-2">
-            <button data-poly="email" class="poly-pill px-3 py-1.5 rounded font-mono-code text-xs font-bold border bg-orange border-orange text-cream cursor-pointer">Email</button>
-            <button data-poly="sms" class="poly-pill px-3 py-1.5 rounded font-mono-code text-xs font-bold border border-cream/30 cursor-pointer">SMS</button>
-            <button data-poly="push" class="poly-pill px-3 py-1.5 rounded font-mono-code text-xs font-bold border border-cream/30 cursor-pointer">Push</button>
-          </div>
-
-          <button id="btn-poly-trigger" class="brutal-btn-orange w-full py-3 rounded-lg font-mono-code text-xs font-bold">
-            EXECUTE notification.send() &rarr;
-          </button>
-
-          <div class="font-mono-code text-[11px] border-t border-cream/20 pt-3 flex justify-between">
-            <span class="opacity-60">RUNTIME INSTANCE:</span>
-            <span id="poly-runtime-type" class="text-orange font-bold">EmailNotification</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <div id="poly-card" class="brutal-card bg-cream p-6 min-h-[270px] flex flex-col justify-between transition-transform duration-150"></div>
-        </div>
-      </div>
+<div data-panel="visual" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center"><div class="lg:col-span-5 brutal-card bg-obsidian text-cream p-6 flex flex-col justify-between gap-5"><div><div class="font-mono-code text-[10px] text-orange font-bold uppercase">THE SAME CALL</div><div class="font-mono-code text-xl sm:text-2xl font-bold mt-2" data-editable>animal.speak()</div><p class="font-mono-code text-xs text-cream/70 mt-2" data-editable>Pick an animal, then press the button.</p></div><div class="flex flex-wrap gap-2"><button data-poly="dog" class="poly-pill px-3 py-1.5 rounded font-mono-code text-xs font-bold border bg-orange border-orange text-cream cursor-pointer">Dog</button><button data-poly="cat" class="poly-pill px-3 py-1.5 rounded font-mono-code text-xs font-bold border border-cream/30 cursor-pointer">Cat</button><button data-poly="cow" class="poly-pill px-3 py-1.5 rounded font-mono-code text-xs font-bold border border-cream/30 cursor-pointer">Cow</button></div><button id="btn-poly-trigger" class="brutal-btn-orange w-full py-3 rounded-lg font-mono-code text-xs font-bold">CALL speak() &rarr;</button><div class="font-mono-code text-[11px] border-t border-cream/20 pt-3 flex justify-between"><span class="opacity-60">THE OBJECT IS A:</span><span id="poly-runtime-type" class="text-orange font-bold">Dog</span></div></div><div class="lg:col-span-7"><div id="poly-card" class="brutal-card bg-cream p-6 min-h-[270px] flex flex-col justify-between transition-transform duration-150"></div></div></div>
 
       <!-- CODE PANEL -->
-      <div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch">
-        <div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between border-b border-cream/20 pb-2.5">
-            <span class="font-mono-code text-xs text-orange font-bold" data-editable>PolymorphismDemo.java</span>
-            <button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button>
-          </div>
-          <div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block>
-            <div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable><span class="tok-kw">interface</span> Notification { <span class="tok-kw">void</span> send(String msg); }</span></div>
-            <div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable></span></div>
-            <div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable><span class="tok-kw">class</span> Email <span class="tok-kw">implements</span> Notification {</span></div>
-            <div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>    <span class="tok-kw">public void</span> send(String m) { System.out.println(<span class="tok-str">"SMTP: "</span> + m); }</span></div>
-            <div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable>}</span></div>
-            <div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable><span class="tok-kw">class</span> Sms <span class="tok-kw">implements</span> Notification {</span></div>
-            <div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable>    <span class="tok-kw">public void</span> send(String m) { System.out.println(<span class="tok-str">"SMS: "</span> + m); }</span></div>
-            <div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable>}</span></div>
-            <div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable><span class="tok-cmt">// One loop, zero if/else type checks:</span></span></div>
-            <div class="code-line" data-line="10"><span class="code-ln">10</span><span data-editable>List&lt;Notification&gt; queue = List.of(<span class="tok-kw">new</span> Email(), <span class="tok-kw">new</span> Sms());</span></div>
-            <div class="code-line" data-line="11"><span class="code-ln">11</span><span data-editable><span class="tok-kw">for</span> (Notification n : queue) n.send(<span class="tok-str">"Deploy Complete"</span>);</span></div>
-          </div>
-        </div>
-        <div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div>
-            <div class="space-y-2">
-              <button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="JVM picks the exact send() implementation dynamically at runtime.">ALL LINES</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="1" data-note="Common interface defines the single contract every channel fulfills.">01 // Common Contract</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="3,4,5,6,7,8" data-note="Each concrete class supplies its own transport behavior.">03-08 // Implementations</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="10,11" data-note="Dynamic Dispatch: n.send() routes to Email or Sms automatically.">10-11 // Dynamic Dispatch</button>
-            </div>
-          </div>
-          <div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>
-            JVM picks the exact send() implementation dynamically at runtime.
-          </div>
-        </div>
-      </div>
+<div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch"><div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between border-b border-cream/20 pb-2.5"><span class="font-mono-code text-xs text-orange font-bold" data-editable>PolymorphismDemo.java</span><button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button></div><div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block><div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable><span class="tok-kw">class</span> Animal {</span></div>
+<div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable>    <span class="tok-kw">void</span> speak() { System.out.println(<span class="tok-str">"..."</span>); }</span></div>
+<div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable>}</span></div>
+<div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable><span class="tok-kw">class</span> Dog <span class="tok-kw">extends</span> Animal {</span></div>
+<div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable>    <span class="tok-kw">void</span> speak() { System.out.println(<span class="tok-str">"Woof!"</span>); }</span></div>
+<div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable>}</span></div>
+<div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable><span class="tok-kw">class</span> Cat <span class="tok-kw">extends</span> Animal {</span></div>
+<div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable>    <span class="tok-kw">void</span> speak() { System.out.println(<span class="tok-str">"Meow!"</span>); }</span></div>
+<div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>}</span></div>
+<div class="code-line" data-line="10"><span class="code-ln">10</span><span data-editable></span></div>
+<div class="code-line" data-line="11"><span class="code-ln">11</span><span data-editable>Animal pet = <span class="tok-kw">new</span> Dog();</span></div>
+<div class="code-line" data-line="12"><span class="code-ln">12</span><span data-editable>pet.speak();  <span class="tok-cmt">// Woof!</span></span></div>
+<div class="code-line" data-line="13"><span class="code-ln">13</span><span data-editable>pet = <span class="tok-kw">new</span> Cat();</span></div>
+<div class="code-line" data-line="14"><span class="code-ln">14</span><span data-editable>pet.speak();  <span class="tok-cmt">// Meow!</span></span></div>
+</div></div><div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4"><div><div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div><div class="space-y-2"><button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="The same call, pet.speak(), gives a different result for each animal.">ALL LINES</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="1,2,3" data-note="Animal is the parent. It has a speak() method.">01-03 // The Parent</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="4,5,6,7,8,9" data-note="Dog and Cat extend Animal. Each one writes its own speak().">04-09 // The Children</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="11,12,13,14" data-note="The call is always pet.speak(). The object decides the result.">11-14 // Same Call</button>
+</div></div><div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>The same call, pet.speak(), gives a different result for each animal.</div></div></div>
     </section>
 
     <!-- ======================================================================
@@ -1857,7 +1800,7 @@
     <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Exception Handling">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>09 // RESILIENT CONTROL FLOW</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>09 // WHEN THINGS GO WRONG</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Exception Handling</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
@@ -1883,8 +1826,8 @@
 <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
 <div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>try</div><div class="text-xs mt-0.5" data-editable>100 / 0</div></div><div class="text-center"><div class="text-xs font-bold text-[#D92626]" data-editable>error!</div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div></div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>catch</div><div class="text-xs mt-0.5" data-editable>show message</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>finally</div><div class="text-xs mt-0.5 text-muted" data-editable>clean up</div></div>
             </div>
-            <div class="text-center text-xs text-muted" data-editable>No error? catch is skipped, finally still runs.</div>
-            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Types</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Checked</div><div class="text-xs mt-0.5 text-muted" data-editable>compiler checks it<br/>IOException</div></div><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Unchecked</div><div class="text-xs mt-0.5 text-muted" data-editable>happens while running<br/>ArithmeticException</div></div><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Error</div><div class="text-xs mt-0.5 text-muted" data-editable>serious system problem<br/>OutOfMemoryError</div></div></div></div>
+            <div class="border-t border-obsidian pt-4"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-3" data-editable>Two possible paths</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="bg-soft border-obsidian border-2 rounded-lg p-4 font-mono-code"><div class="font-bold text-sm mb-2" data-editable>x = 5 &rarr; no error</div><div class="text-xs text-muted py-0.5" data-editable>try: runs fine</div><div class="text-xs text-muted py-0.5" data-editable>catch: skipped</div><div class="text-xs text-muted py-0.5" data-editable>finally: runs</div></div><div class="bg-soft border-obsidian border-2 rounded-lg p-4 font-mono-code"><div class="font-bold text-sm mb-2" data-editable>x = 0 &rarr; error</div><div class="text-xs text-muted py-0.5" data-editable>try: stops at the error</div><div class="text-xs text-muted py-0.5" data-editable>catch: runs</div><div class="text-xs text-muted py-0.5" data-editable>finally: runs</div></div></div></div>
+            
           </div>
       </div>
 
@@ -1912,7 +1855,7 @@
               <span id="status-try" class="px-2 py-0.5 bg-soft rounded text-[10px] font-bold">IDLE</span>
             </div>
             <div class="font-mono-code text-xs bg-obsidian text-cream p-3 rounded" data-editable>int r = 100 / x;<br/>print("Result: " + r);</div>
-            <div class="font-mono-code text-[11px] text-muted" data-editable>Guarded risky operation.</div>
+            <div class="font-mono-code text-[11px] text-muted" data-editable>The risky code goes here.</div>
           </div>
 
           <div id="block-catch" class="brutal-card bg-cream p-5 flex flex-col justify-between gap-3 transition-all">
@@ -1921,7 +1864,7 @@
               <span id="status-catch" class="px-2 py-0.5 bg-soft rounded text-[10px] font-bold">IDLE</span>
             </div>
             <div class="font-mono-code text-xs bg-obsidian text-cream p-3 rounded" data-editable>print("Cannot divide by 0");</div>
-            <div class="font-mono-code text-[11px] text-muted" data-editable>Runs ONLY if try throws.</div>
+            <div class="font-mono-code text-[11px] text-muted" data-editable>Runs only if something goes wrong.</div>
           </div>
 
           <div id="block-finally" class="brutal-card bg-cream p-5 flex flex-col justify-between gap-3 transition-all">
@@ -1929,60 +1872,40 @@
               <span class="font-bold">03 // finally { }</span>
               <span id="status-finally" class="px-2 py-0.5 bg-soft rounded text-[10px] font-bold">IDLE</span>
             </div>
-            <div class="font-mono-code text-xs bg-obsidian text-cream p-3 rounded" data-editable>closeResources();</div>
-            <div class="font-mono-code text-[11px] text-muted" data-editable>ALWAYS executes — error or not.</div>
+            <div class="font-mono-code text-xs bg-obsidian text-cream p-3 rounded" data-editable>print("Done.");</div>
+            <div class="font-mono-code text-[11px] text-muted" data-editable>Always runs, error or not.</div>
           </div>
         </div>
 
         <div id="exc-console" class="brutal-card bg-obsidian text-cream p-4 font-mono-code text-xs">
-          &gt; Pick divisor 0 or 5 and click RUN STEPPER to trace JVM execution.
+          &gt; Pick 5 or 0, then press RUN STEPPER to see what happens.
         </div>
       </div>
 
       <!-- CODE PANEL -->
-      <div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch">
-        <div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between border-b border-cream/20 pb-2.5">
-            <span class="font-mono-code text-xs text-orange font-bold" data-editable>SafeDivider.java</span>
-            <button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button>
-          </div>
-          <div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block>
-            <div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable><span class="tok-kw">public static void</span> divide(<span class="tok-kw">int</span> x) {</span></div>
-            <div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable>    <span class="tok-kw">try</span> {</span></div>
-            <div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable>        <span class="tok-kw">int</span> result = <span class="tok-num">100</span> / x;</span></div>
-            <div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>        System.out.println(<span class="tok-str">"Result: "</span> + result);</span></div>
-            <div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable>    } <span class="tok-kw">catch</span> (ArithmeticException e) {</span></div>
-            <div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable>        System.err.println(<span class="tok-str">"Zero divisor blocked!"</span>);</span></div>
-            <div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable>    } <span class="tok-kw">finally</span> {</span></div>
-            <div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable>        System.out.println(<span class="tok-str">"Cleanup always runs."</span>);</span></div>
-            <div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>    }</span></div>
-            <div class="code-line" data-line="10"><span class="code-ln">10</span><span data-editable>}</span></div>
-          </div>
-        </div>
-        <div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div>
-            <div class="space-y-2">
-              <button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="Gracefully recover from runtime errors without crashing the JVM.">ALL LINES</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="2,3,4" data-note="If x == 0, line 3 throws ArithmeticException and line 4 is skipped.">02-04 // try Block</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="5,6" data-note="catch intercepts the exact exception type and handles fallback UX.">05-06 // catch Handler</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="7,8,9" data-note="finally guarantees files, sockets, or DB connections always close.">07-09 // finally Cleanup</button>
-            </div>
-          </div>
-          <div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>
-            Gracefully recover from runtime errors without crashing the JVM.
-          </div>
-        </div>
-      </div>
+<div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch"><div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between border-b border-cream/20 pb-2.5"><span class="font-mono-code text-xs text-orange font-bold" data-editable>SafeDivide.java</span><button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button></div><div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block><div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable>int x = 0;</span></div>
+<div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable><span class="tok-kw">try</span> {</span></div>
+<div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable>    int result = 100 / x;</span></div>
+<div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>    System.out.println(<span class="tok-str">"Result: "</span> + result);</span></div>
+<div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable>} <span class="tok-kw">catch</span> (ArithmeticException e) {</span></div>
+<div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable>    System.out.println(<span class="tok-str">"Cannot divide by zero!"</span>);</span></div>
+<div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable>} <span class="tok-kw">finally</span> {</span></div>
+<div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable>    System.out.println(<span class="tok-str">"Done."</span>);</span></div>
+<div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>}</span></div>
+</div></div><div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4"><div><div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div><div class="space-y-2"><button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="try tests risky code. catch handles the problem. finally always runs.">ALL LINES</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="2,3,4" data-note="Put the risky code here. If line 3 fails, line 4 is skipped.">02-04 // try</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="5,6" data-note="If there is a problem, this code runs instead of crashing.">05-06 // catch</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="7,8,9" data-note="This runs every time, with or without an error.">07-09 // finally</button>
+</div></div><div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>try tests risky code. catch handles the problem. finally always runs.</div></div></div>
     </section>
 
     <!-- ======================================================================
          SLIDE 09: EVENT HANDLING — THE OBSERVER LOOP (VISUAL + CODE TOGGLE)
          ====================================================================== -->
-    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Event Handling (Observer)">
+    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Event Handling">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>10 // THE OBSERVER LOOP</div>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>10 // EVENTS</div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Event Handling</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
@@ -1993,115 +1916,36 @@
       </div>
 
       <!-- THEORY PANEL -->
-      <div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch">
-          <div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3">
-            <div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>DEFINITION</div>
-            <p class="font-display text-xl font-bold leading-snug" data-editable>An event is an action, like a click. Event handling is the code that answers it.</p>
-            <p class="text-sm text-muted" data-editable><strong>Like:</strong> a doorbell. Someone presses it, you hear it, you open the door.</p>
-            <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
-              <li data-editable><b>Source</b> creates the event</li>
-              <li data-editable><b>Listener</b> responds to it</li>
-            </ul>
-          </div>
-          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
-<div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Real life</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128276; Doorbell</div><div class="text-xs mt-0.5 text-muted" data-editable>someone presses</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128266; Ding-dong</div><div class="text-xs mt-0.5 text-muted" data-editable>the signal</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>&#128694; You</div><div class="text-xs mt-0.5 text-muted" data-editable>open the door</div></div></div></div>
-            <div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>In Java</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>JButton</div><div class="text-xs mt-0.5" data-editable>source</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>ActionEvent</div><div class="text-xs mt-0.5" data-editable>event</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>actionPerformed()</div><div class="text-xs mt-0.5" data-editable>listener</div></div></div></div>
-            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Common event types</div><div class="flex flex-wrap gap-2 justify-center"><div class="border-2 border-obsidian rounded-full px-3 py-1 text-xs font-bold bg-soft" data-editable>&#128433; Mouse</div><div class="border-2 border-obsidian rounded-full px-3 py-1 text-xs font-bold bg-soft" data-editable>&#9000; Key</div><div class="border-2 border-obsidian rounded-full px-3 py-1 text-xs font-bold bg-soft" data-editable>&#128070; Button (Action)</div><div class="border-2 border-obsidian rounded-full px-3 py-1 text-xs font-bold bg-soft" data-editable>&#129695; Window</div></div></div>
-          </div>
-      </div>
+<div data-panel="theory" class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch"><div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>IN SIMPLE WORDS</div><p class="font-display text-xl font-bold leading-snug" data-editable>An event is something that happens, like a click. Event handling is the code that runs when it happens.</p><p class="text-sm text-muted" data-editable><strong>Like:</strong> a doorbell. Someone presses it, you hear it, you open the door.</p><ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3"><li data-editable><b>Source:</b> where it happens (the button)</li><li data-editable><b>Listener:</b> the code that reacts</li></ul></div><div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4"><div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Real life</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>&#128276; Doorbell</div><div class="text-xs mt-0.5" data-editable>someone presses it</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>&#128266; Ding-dong</div><div class="text-xs mt-0.5" data-editable>the event</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>&#128694; You</div><div class="text-xs mt-0.5" data-editable>open the door</div></div></div></div><div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>In Java</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>Button</div><div class="text-xs mt-0.5" data-editable>the source</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>Click</div><div class="text-xs mt-0.5" data-editable>the event</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center"><div class="font-bold text-sm" data-editable>Listener</div><div class="text-xs mt-0.5" data-editable>your code runs</div></div></div></div></div></div>
 
       <!-- VISUAL PANEL -->
-      <div data-panel="visual" class="hidden flex flex-col justify-center gap-6 flex-1">
-        <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center">
-          <!-- Node 1: Event Source -->
-          <div class="lg:col-span-3 brutal-card bg-cream p-5 flex flex-col justify-between gap-4">
-            <div class="font-mono-code text-[10px] text-orange font-bold uppercase">01 // EVENT SOURCE</div>
-            <div class="font-display text-xl font-bold" data-editable>JButton</div>
-            <button id="btn-obs-click" class="brutal-btn-orange w-full py-3 rounded-lg font-mono-code text-xs font-bold">CLICK SIMULATED UI</button>
-          </div>
-
-          <!-- Pulse Track 1 -->
-          <div class="lg:col-span-1 hidden lg:flex items-center relative h-8">
-            <div class="w-full h-[2px] bg-obsidian"></div>
-            <div id="obs-pulse-1" class="pulse-dot"></div>
-          </div>
-
-          <!-- Node 2: Event Object -->
-          <div id="obs-node-2" class="lg:col-span-3 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3 transition-all">
-            <div class="font-mono-code text-[10px] text-orange font-bold uppercase">02 // EVENT OBJECT</div>
-            <div class="font-display text-xl font-bold" data-editable>ActionEvent</div>
-            <div class="font-mono-code text-[11px] bg-cream/10 p-3 rounded space-y-1">
-              <div>src: <span id="obs-src" class="text-orange">waiting...</span></div>
-              <div>time: <span id="obs-time" class="text-cream/80">--:--:--</span></div>
-            </div>
-          </div>
-
-          <!-- Pulse Track 2 -->
-          <div class="lg:col-span-1 hidden lg:flex items-center relative h-8">
-            <div class="w-full h-[2px] bg-obsidian"></div>
-            <div id="obs-pulse-2" class="pulse-dot"></div>
-          </div>
-
-          <!-- Node 3: Listener -->
-          <div id="obs-node-3" class="lg:col-span-3 brutal-card bg-cream p-5 flex flex-col justify-between gap-3 transition-all">
-            <div class="font-mono-code text-[10px] text-orange font-bold uppercase">03 // LISTENER</div>
-            <div class="font-display text-xl font-bold" data-editable>actionPerformed()</div>
-            <div class="font-mono-code text-xs bg-soft border border-subtle p-3 rounded flex items-center justify-between">
-              <span>Callbacks Fired:</span>
-              <span id="obs-count" class="text-orange font-bold text-lg">0</span>
-            </div>
-          </div>
-        </div>
-        <div class="text-center font-mono-code text-xs text-muted" data-editable>Decoupled UI: JButton never hardcodes app logic — it simply notifies registered listeners.</div>
-      </div>
+<div data-panel="visual" class="hidden flex flex-col justify-center gap-6 flex-1"><div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center"><div class="lg:col-span-3 brutal-card bg-cream p-5 flex flex-col justify-between gap-4"><div class="font-mono-code text-[10px] text-orange font-bold uppercase">01 // THE BUTTON</div><div class="font-display text-xl font-bold" data-editable>Button</div><button id="btn-obs-click" class="brutal-btn-orange w-full py-3 rounded-lg font-mono-code text-xs font-bold">CLICK THE BUTTON</button></div><div class="lg:col-span-1 hidden lg:flex items-center relative h-8"><div class="w-full h-[2px] bg-obsidian"></div><div id="obs-pulse-1" class="pulse-dot"></div></div><div id="obs-node-2" class="lg:col-span-3 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3 transition-all"><div class="font-mono-code text-[10px] text-orange font-bold uppercase">02 // THE CLICK EVENT</div><div class="font-display text-xl font-bold" data-editable>Click event</div><div class="font-mono-code text-[11px] bg-cream/10 p-3 rounded space-y-1"><div>from: <span id="obs-src" class="text-orange">waiting...</span></div><div>at: <span id="obs-time" class="text-cream/80">--:--:--</span></div></div></div><div class="lg:col-span-1 hidden lg:flex items-center relative h-8"><div class="w-full h-[2px] bg-obsidian"></div><div id="obs-pulse-2" class="pulse-dot"></div></div><div id="obs-node-3" class="lg:col-span-3 brutal-card bg-cream p-5 flex flex-col justify-between gap-3 transition-all"><div class="font-mono-code text-[10px] text-orange font-bold uppercase">03 // THE LISTENER</div><div class="font-display text-xl font-bold" data-editable>Your code runs</div><div class="font-mono-code text-xs bg-soft border border-subtle p-3 rounded flex items-center justify-between"><span>Times it ran:</span><span id="obs-count" class="text-orange font-bold text-lg">0</span></div></div></div><div class="text-center font-mono-code text-xs text-muted" data-editable>The button does not know what your code does. It just says &ldquo;I was clicked!&rdquo;</div></div>
 
       <!-- CODE PANEL -->
-      <div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch">
-        <div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between border-b border-cream/20 pb-2.5">
-            <span class="font-mono-code text-xs text-orange font-bold" data-editable>ObserverDemo.java</span>
-            <button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button>
-          </div>
-          <div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block>
-            <div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable><span class="tok-kw">import</span> javax.swing.*;</span></div>
-            <div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable><span class="tok-kw">import</span> java.awt.event.*;</span></div>
-            <div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable></span></div>
-            <div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>JButton clickBtn = <span class="tok-kw">new</span> JButton(<span class="tok-str">"Click"</span>); <span class="tok-cmt">// 1. Source</span></span></div>
-            <div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable></span></div>
-            <div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable>ActionListener listener = <span class="tok-kw">new</span> ActionListener() {</span></div>
-            <div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable>    <span class="tok-ann">@Override</span></span></div>
-            <div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable>    <span class="tok-kw">public void</span> actionPerformed(ActionEvent e) { <span class="tok-cmt">// 2. Event</span></span></div>
-            <div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>        System.out.println(<span class="tok-str">"Fired: "</span> + e.getActionCommand());</span></div>
-            <div class="code-line" data-line="10"><span class="code-ln">10</span><span data-editable>    }</span></div>
-            <div class="code-line" data-line="11"><span class="code-ln">11</span><span data-editable>};</span></div>
-            <div class="code-line" data-line="12"><span class="code-ln">12</span><span data-editable>clickBtn.addActionListener(listener); <span class="tok-cmt">// 3. Subscribe</span></span></div>
-          </div>
-        </div>
-        <div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div>
-            <div class="space-y-2">
-              <button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="Classic Observer pattern wiring a Swing button to an ActionListener.">ALL LINES</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="4" data-note="JButton is the Event Source emitting clicks onto the EDT.">04 // Event Source</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="8,9" data-note="ActionEvent carries metadata (source, timestamp, command).">08-09 // Event Callback</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="12" data-note="addActionListener registers the observer to receive future clicks.">12 // Register Listener</button>
-            </div>
-          </div>
-          <div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>
-            Classic Observer pattern wiring a Swing button to an ActionListener.
-          </div>
-        </div>
-      </div>
+<div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch"><div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between border-b border-cream/20 pb-2.5"><span class="font-mono-code text-xs text-orange font-bold" data-editable>ClickDemo.java</span><button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button></div><div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block><div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable>JButton button = <span class="tok-kw">new</span> JButton(<span class="tok-str">"Click me"</span>);  <span class="tok-cmt">// Step 1: the button</span></span></div>
+<div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable></span></div>
+<div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable>ActionListener listener = <span class="tok-kw">new</span> ActionListener() {  <span class="tok-cmt">// Step 2: the listener</span></span></div>
+<div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>    <span class="tok-kw">public void</span> actionPerformed(ActionEvent e) {</span></div>
+<div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable>        System.out.println(<span class="tok-str">"Button clicked!"</span>);</span></div>
+<div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable>    }</span></div>
+<div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable>};</span></div>
+<div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable></span></div>
+<div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>button.addActionListener(listener);  <span class="tok-cmt">// Step 3: connect them</span></span></div>
+</div></div><div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4"><div><div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div><div class="space-y-2"><button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="Three steps: make a button, write what happens on a click, connect them.">ALL LINES</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="1" data-note="The button is the source. Clicks start here.">01 // Step 1: Button</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="3,4,5,6,7" data-note="This code runs every time the button is clicked.">03-07 // Step 2: Listener</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="9" data-note="addActionListener tells the button: when you are clicked, call my listener.">09 // Step 3: Connect</button>
+</div></div><div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>Three steps: make a button, write what happens on a click, connect them.</div></div></div>
     </section>
 
     <!-- ======================================================================
          SLIDE 10: SWING & LAMBDAS PART 1 — VERBOSITY DIFF (VISUAL + CODE TOGGLE)
          ====================================================================== -->
-    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Lambdas — Verbosity Diff">
+    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Lambdas">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>11 // SWING &amp; LAMBDAS (PART 1)</div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>The Verbosity Problem</h2>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>11 // LAMBDAS</div>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Shorter Code with Lambdas</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
           <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
@@ -2118,51 +1962,47 @@
             <p class="text-sm text-muted" data-editable><strong>Like:</strong> saying "Open!" instead of writing a long letter.</p>
             <ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3">
               <li data-editable>Less code, easier to read</li>
-              <li data-editable>Works only with a functional interface</li>
+              <li data-editable>Works when the interface has just one method</li>
             </ul>
           </div>
-          <div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-4">
-<div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Parts of a lambda</div><div class="flex items-start justify-center gap-2"><div class="flex flex-col items-center gap-1"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center font-mono-code min-w-[5rem]"><div class="font-bold text-sm" data-editable>(a, b)</div></div><div class="text-xs font-bold text-orange" data-editable>inputs</div></div><div class="flex flex-col items-center gap-1"><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center font-mono-code min-w-[5rem]"><div class="font-bold text-sm" data-editable>-&gt;</div></div><div class="text-xs font-bold text-orange" data-editable>arrow</div></div><div class="flex flex-col items-center gap-1"><div class="bg-soft border-obsidian border-2 rounded-lg px-3 py-2 text-center font-mono-code min-w-[5rem]"><div class="font-bold text-sm" data-editable>a + b</div></div><div class="text-xs font-bold text-orange" data-editable>action</div></div></div></div>
-            <div class="border-t border-obsidian pt-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-2" data-editable>Functional interface</div><div class="flex flex-col sm:flex-row items-center justify-center gap-3"><div class="bg-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>interface</div><div class="text-xs mt-0.5 text-muted" data-editable>exactly 1 method<br/>run()</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center font-mono-code"><div class="font-bold text-sm" data-editable>lambda</div><div class="text-xs mt-0.5" data-editable>() -&gt; start()</div></div><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><div class="bg-obsidian text-cream border-obsidian border-2 rounded-lg px-3 py-2 text-center "><div class="font-bold text-sm" data-editable>Ready to use</div><div class="text-xs mt-0.5" data-editable>no extra class</div></div></div></div>
-          </div>
+          <div class="lg:col-span-8 brutal-card bg-cream p-6 flex flex-col justify-center gap-6"><div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-3" data-editable>Parts of a lambda</div><div class="flex flex-wrap items-start justify-center gap-3"><div class="flex flex-col items-center gap-2"><div class="bg-soft border-obsidian border-2 rounded-lg px-5 py-3 text-center font-mono-code min-w-[6rem]"><div class="font-bold text-lg" data-editable>(a, b)</div></div><div class="text-sm font-bold text-orange" data-editable>inputs</div></div><div class="flex flex-col items-center gap-2"><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-5 py-3 text-center font-mono-code min-w-[6rem]"><div class="font-bold text-lg" data-editable>-&gt;</div></div><div class="text-sm font-bold text-orange" data-editable>arrow</div></div><div class="flex flex-col items-center gap-2"><div class="bg-soft border-obsidian border-2 rounded-lg px-5 py-3 text-center font-mono-code min-w-[6rem]"><div class="font-bold text-lg" data-editable>a + b</div></div><div class="text-sm font-bold text-orange" data-editable>what to do</div></div></div></div><div class="border-t border-obsidian pt-5"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-3" data-editable>In our button example</div><div class="flex flex-wrap items-start justify-center gap-3"><div class="flex flex-col items-center gap-2"><div class="bg-soft border-obsidian border-2 rounded-lg px-5 py-3 text-center font-mono-code min-w-[6rem]"><div class="font-bold text-lg" data-editable>e</div></div><div class="text-sm font-bold text-orange" data-editable>the click</div></div><div class="flex flex-col items-center gap-2"><div class="bg-orange text-cream border-obsidian border-2 rounded-lg px-5 py-3 text-center font-mono-code min-w-[6rem]"><div class="font-bold text-lg" data-editable>-&gt;</div></div><div class="text-sm font-bold text-orange" data-editable>arrow</div></div><div class="flex flex-col items-center gap-2"><div class="bg-soft border-obsidian border-2 rounded-lg px-5 py-3 text-center font-mono-code min-w-[6rem]"><div class="font-bold text-lg" data-editable>label.setText(&quot;Clicked!&quot;)</div></div><div class="text-sm font-bold text-orange" data-editable>what to do</div></div></div></div></div>
       </div>
 
       <!-- VISUAL DIFF SLIDER PANEL -->
       <div data-panel="visual" class="hidden flex flex-col gap-4 flex-1 justify-center">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono-code text-xs">
-          <span class="text-muted" data-editable>Drag slider to strip 5 lines of Anonymous Inner Class boilerplate.</span>
+          <span class="text-muted" data-editable>Drag the slider: same job, much less code.</span>
           <div class="flex gap-1.5">
-            <button data-diff="0" class="diff-snap brutal-btn bg-cream px-2.5 py-1 rounded text-[11px] font-bold">BEFORE (JAVA 7)</button>
+            <button data-diff="0" class="diff-snap brutal-btn bg-cream px-2.5 py-1 rounded text-[11px] font-bold">BEFORE (LONG WAY)</button>
             <button data-diff="50" class="diff-snap brutal-btn bg-soft px-2.5 py-1 rounded text-[11px] font-bold">50 / 50</button>
-            <button data-diff="100" class="diff-snap brutal-btn-orange px-2.5 py-1 rounded text-[11px] font-bold">LAMBDA (JAVA 8+)</button>
+            <button data-diff="100" class="diff-snap brutal-btn-orange px-2.5 py-1 rounded text-[11px] font-bold">AFTER (LAMBDA)</button>
           </div>
         </div>
 
         <!-- Comparison Stage -->
         <div class="relative w-full h-64 brutal-card overflow-hidden select-none">
-          <!-- Layer 1: Verbose Anonymous Inner Class -->
+          <!-- Layer 1: Verbose The long way -->
           <div class="absolute inset-0 bg-cream p-6 flex flex-col justify-between">
             <div class="flex items-center justify-between font-mono-code text-xs">
-              <span class="bg-[#D92626] text-cream px-2 py-0.5 rounded font-bold">BEFORE // 6 LINES BOILERPLATE</span>
-              <span class="text-muted">Anonymous Inner Class</span>
+              <span class="bg-[#D92626] text-cream px-2 py-0.5 rounded font-bold">BEFORE // 5 LINES</span>
+              <span class="text-muted">The long way</span>
             </div>
             <pre class="font-mono-code text-xs sm:text-sm leading-relaxed overflow-x-auto my-auto"><span class="line-through opacity-50">btn.addActionListener(new ActionListener() {</span>
-<span class="line-through opacity-50">    @Override</span>
 <span class="line-through opacity-50">    public void actionPerformed(ActionEvent e) {</span>
         <span class="font-bold text-obsidian">label.setText("Clicked!");</span>
 <span class="line-through opacity-50">    }</span>
 <span class="line-through opacity-50">});</span></pre>
-            <div class="font-mono-code text-[11px] text-[#D92626] font-bold">83% CEREMONY // 17% ACTUAL LOGIC</div>
+            <div class="font-mono-code text-[11px] text-[#D92626] font-bold">Only one line really matters</div>
           </div>
 
           <!-- Layer 2: Crisp 1-Line Lambda Overlay -->
           <div id="diff-overlay" class="absolute inset-0 bg-obsidian text-cream p-6 flex flex-col justify-between" style="clip-path: inset(0 0 0 50%);">
             <div class="flex items-center justify-between font-mono-code text-xs">
-              <span class="bg-orange text-cream px-2 py-0.5 rounded font-bold">AFTER // 1 LINE LAMBDA</span>
-              <span class="text-cream/70">Functional Interface</span>
+              <span class="bg-orange text-cream px-2 py-0.5 rounded font-bold">AFTER // 1 LINE</span>
+              <span class="text-cream/70">Lambda</span>
             </div>
             <pre class="font-mono-code text-sm sm:text-lg leading-relaxed overflow-x-auto my-auto text-center"><span class="text-cream">btn.addActionListener(</span><span class="text-orange font-bold">e -&gt; label.setText("Clicked!")</span><span class="text-cream">);</span></pre>
-            <div class="font-mono-code text-[11px] text-orange font-bold text-right">ZERO BOILERPLATE // 100% SIGNAL</div>
+            <div class="font-mono-code text-[11px] text-orange font-bold text-right">Same job, one line</div>
           </div>
 
           <!-- Vertical Divider -->
@@ -2173,52 +2013,29 @@
       </div>
 
       <!-- CODE PANEL -->
-      <div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch">
-        <div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between border-b border-cream/20 pb-2.5">
-            <span class="font-mono-code text-xs text-orange font-bold" data-editable>LambdaRefactor.java</span>
-            <button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button>
-          </div>
-          <div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block>
-            <div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable><span class="tok-ann">@FunctionalInterface</span> <span class="tok-cmt">// Exactly 1 abstract method</span></span></div>
-            <div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable><span class="tok-kw">public interface</span> ActionListener {</span></div>
-            <div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable>    <span class="tok-kw">void</span> actionPerformed(ActionEvent e);</span></div>
-            <div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>}</span></div>
-            <div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable></span></div>
-            <div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable><span class="tok-cmt">// Java 7 (Verbose)</span></span></div>
-            <div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable>btn.addActionListener(<span class="tok-kw">new</span> ActionListener() {</span></div>
-            <div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable>    <span class="tok-kw">public void</span> actionPerformed(ActionEvent e) { label.setText(<span class="tok-str">"Clicked!"</span>); }</span></div>
-            <div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>});</span></div>
-            <div class="code-line" data-line="10"><span class="code-ln">10</span><span data-editable></span></div>
-            <div class="code-line" data-line="11"><span class="code-ln">11</span><span data-editable><span class="tok-cmt">// Java 8+ Lambda (Type inferred by compiler)</span></span></div>
-            <div class="code-line" data-line="12"><span class="code-ln">12</span><span data-editable>btn.addActionListener(e -&gt; label.setText(<span class="tok-str">"Clicked!"</span>));</span></div>
-          </div>
-        </div>
-        <div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div>
-            <div class="space-y-2">
-              <button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="Lambdas work on any Functional Interface with a single abstract method.">ALL LINES</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="1,2,3,4" data-note="Because ActionListener has only 1 method, javac knows what the lambda implements.">01-04 // Functional Interface</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="7,8,9" data-note="Old syntax forces wrapping one line of logic inside an anonymous class.">07-09 // Java 7 Ceremony</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="12" data-note="Arrow syntax (param -> body) compiles to the exact same behavior cleanly.">12 // 1-Line Lambda</button>
-            </div>
-          </div>
-          <div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>
-            Lambdas work on any Functional Interface with a single abstract method.
-          </div>
-        </div>
-      </div>
+<div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch"><div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between border-b border-cream/20 pb-2.5"><span class="font-mono-code text-xs text-orange font-bold" data-editable>LambdaDemo.java</span><button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button></div><div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block><div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable><span class="tok-cmt">// The long way</span></span></div>
+<div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable>button.addActionListener(<span class="tok-kw">new</span> ActionListener() {</span></div>
+<div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable>    <span class="tok-kw">public void</span> actionPerformed(ActionEvent e) {</span></div>
+<div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>        label.setText(<span class="tok-str">"Clicked!"</span>);</span></div>
+<div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable>    }</span></div>
+<div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable>});</span></div>
+<div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable></span></div>
+<div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable><span class="tok-cmt">// The lambda way (same job)</span></span></div>
+<div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>button.addActionListener(e -&gt; label.setText(<span class="tok-str">"Clicked!"</span>));</span></div>
+</div></div><div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4"><div><div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div><div class="space-y-2"><button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="Both versions do the same job. The lambda is just shorter.">ALL LINES</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="2,3,4,5,6" data-note="Five lines to say one thing: set the label text.">02-06 // The Long Way</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="9" data-note="e is the click. The arrow -&gt; points to what to do.">09 // The Lambda</button>
+</div></div><div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>Both versions do the same job. The lambda is just shorter.</div></div></div>
     </section>
 
     <!-- ======================================================================
          SLIDE 11: LIVE SWING JFRAME SANDBOX (VISUAL + CODE TOGGLE)
          ====================================================================== -->
-    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Live Swing JFrame Sandbox">
+    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Swing — Building a Window">
       <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
         <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>12 // SWING &amp; LAMBDAS (PART 2)</div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Live Swing JFrame Sandbox</h2>
+          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>12 // SWING</div>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Building a Window with Swing</h2>
         </div>
         <div class="inline-flex border-[1.5px] border-obsidian rounded-lg overflow-hidden font-mono-code text-xs font-bold bg-cream">
           <button data-view-target="theory" class="view-tab active px-3.5 py-1.5">THEORY</button>
@@ -2283,8 +2100,8 @@
         <!-- Real-Time Firing Lambda Highlighter -->
         <div class="lg:col-span-6 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-4">
           <div class="flex items-center justify-between border-b border-cream/20 pb-2.5 font-mono-code text-xs">
-            <span class="text-orange font-bold">LIVE LAMBDA DISPATCHER</span>
-            <span id="swing-exec-tag" class="text-[11px] opacity-75">CLICK ANY JBUTTON</span>
+            <span class="text-orange font-bold">WHICH CODE RUNS?</span>
+            <span id="swing-exec-tag" class="text-[11px] opacity-75">CLICK A BUTTON</span>
           </div>
 
           <div class="space-y-2.5 font-mono-code text-xs">
@@ -2299,158 +2116,44 @@
             </div>
           </div>
 
-          <div class="font-mono-code text-[11px] text-cream/65" data-editable>Each Swing click fires its bound lambda expression immediately on the EDT.</div>
+          <div class="font-mono-code text-[11px] text-cream/65" data-editable>Each button has its own lambda. Click a button and its line lights up.</div>
         </div>
       </div>
 
       <!-- CODE PANEL -->
-      <div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch">
-        <div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between border-b border-cream/20 pb-2.5">
-            <span class="font-mono-code text-xs text-orange font-bold" data-editable>SwingCounterApp.java</span>
-            <button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button>
-          </div>
-          <div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block>
-            <div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable><span class="tok-kw">public class</span> SwingCounterApp {</span></div>
-            <div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable>    <span class="tok-kw">private static int</span> count = <span class="tok-num">0</span>;</span></div>
-            <div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable>    <span class="tok-kw">public static void</span> main(String[] args) {</span></div>
-            <div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>        SwingUtilities.invokeLater(() -&gt; {</span></div>
-            <div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable>            JFrame f = <span class="tok-kw">new</span> JFrame(<span class="tok-str">"Counter"</span>);</span></div>
-            <div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable>            JLabel lbl = <span class="tok-kw">new</span> JLabel(<span class="tok-str">"Count: 0"</span>);</span></div>
-            <div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable>            JButton inc = <span class="tok-kw">new</span> JButton(<span class="tok-str">"+1"</span>);</span></div>
-            <div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable>            inc.addActionListener(e -&gt; lbl.setText(<span class="tok-str">"Count: "</span> + (++count)));</span></div>
-            <div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>            f.add(lbl); f.add(inc); f.pack(); f.setVisible(<span class="tok-kw">true</span>);</span></div>
-            <div class="code-line" data-line="10"><span class="code-ln">10</span><span data-editable>        });</span></div>
-            <div class="code-line" data-line="11"><span class="code-ln">11</span><span data-editable>    }</span></div>
-            <div class="code-line" data-line="12"><span class="code-ln">12</span><span data-editable>}</span></div>
-          </div>
-        </div>
-        <div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4">
-          <div>
-            <div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div>
-            <div class="space-y-2">
-              <button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="Complete runnable Swing app combining JFrame, state, and lambdas.">ALL LINES</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="4,10" data-note="invokeLater() builds the UI safely on Swing's Event Dispatch Thread.">04 // EDT Thread Safety</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="5,6,7" data-note="Instantiate core Swing components: Window, Label, and Button.">05-07 // Swing Widgets</button>
-              <button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="8" data-note="Single lambda wires click events directly to state mutation and UI refresh.">08 // Lambda Listener</button>
-            </div>
-          </div>
-          <div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>
-            Complete runnable Swing app combining JFrame, state, and lambdas.
-          </div>
-        </div>
-      </div>
+<div data-panel="code" class="hidden grid-cols-1 lg:grid-cols-12 gap-5 flex-1 items-stretch"><div class="lg:col-span-8 brutal-card bg-obsidian text-cream p-5 flex flex-col justify-between gap-3"><div class="flex items-center justify-between border-b border-cream/20 pb-2.5"><span class="font-mono-code text-xs text-orange font-bold" data-editable>CounterApp.java</span><button class="btn-copy-code brutal-btn bg-cream text-obsidian px-2.5 py-1 rounded font-mono-code text-[10px] font-bold">COPY JAVA</button></div><div class="code-host font-mono-code text-xs sm:text-[13px] leading-relaxed overflow-x-auto my-auto" data-code-block><div class="code-line" data-line="1"><span class="code-ln">01</span><span data-editable><span class="tok-kw">public class</span> CounterApp {</span></div>
+<div class="code-line" data-line="2"><span class="code-ln">02</span><span data-editable>    <span class="tok-kw">static int</span> count = 0;</span></div>
+<div class="code-line" data-line="3"><span class="code-ln">03</span><span data-editable>    <span class="tok-kw">public static void</span> main(String[] args) {</span></div>
+<div class="code-line" data-line="4"><span class="code-ln">04</span><span data-editable>        JFrame frame = <span class="tok-kw">new</span> JFrame(<span class="tok-str">"Counter"</span>);</span></div>
+<div class="code-line" data-line="5"><span class="code-ln">05</span><span data-editable>        JLabel label = <span class="tok-kw">new</span> JLabel(<span class="tok-str">"Count: 0"</span>);</span></div>
+<div class="code-line" data-line="6"><span class="code-ln">06</span><span data-editable>        JButton button = <span class="tok-kw">new</span> JButton(<span class="tok-str">"+1"</span>);</span></div>
+<div class="code-line" data-line="7"><span class="code-ln">07</span><span data-editable>        button.addActionListener(e -&gt; {</span></div>
+<div class="code-line" data-line="8"><span class="code-ln">08</span><span data-editable>            count++;</span></div>
+<div class="code-line" data-line="9"><span class="code-ln">09</span><span data-editable>            label.setText(<span class="tok-str">"Count: "</span> + count);</span></div>
+<div class="code-line" data-line="10"><span class="code-ln">10</span><span data-editable>        });</span></div>
+<div class="code-line" data-line="11"><span class="code-ln">11</span><span data-editable>        frame.setLayout(<span class="tok-kw">new</span> FlowLayout());</span></div>
+<div class="code-line" data-line="12"><span class="code-ln">12</span><span data-editable>        frame.add(label);</span></div>
+<div class="code-line" data-line="13"><span class="code-ln">13</span><span data-editable>        frame.add(button);</span></div>
+<div class="code-line" data-line="14"><span class="code-ln">14</span><span data-editable>        frame.setSize(250, 120);</span></div>
+<div class="code-line" data-line="15"><span class="code-ln">15</span><span data-editable>        frame.setVisible(<span class="tok-kw">true</span>);</span></div>
+<div class="code-line" data-line="16"><span class="code-ln">16</span><span data-editable>    }</span></div>
+<div class="code-line" data-line="17"><span class="code-ln">17</span><span data-editable>}</span></div>
+</div></div><div class="lg:col-span-4 brutal-card bg-cream p-5 flex flex-col justify-between gap-4"><div><div class="font-mono-code text-[11px] font-bold text-orange uppercase tracking-wider mb-3" data-editable>LINE SPOTLIGHT</div><div class="space-y-2"><button class="spot-pill active w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="all" data-note="A small window with a label and a button that counts clicks.">ALL LINES</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="4,5,6" data-note="Make a window, a text label and a button.">04-06 // Make the parts</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="7,8,9,10" data-note="A lambda: when the button is clicked, add 1 and update the label.">07-10 // Click action</button>
+<button class="spot-pill w-full text-left px-3 py-2 rounded-md font-mono-code text-xs font-bold" data-lines="11,12,13,14,15" data-note="Set the layout, add the parts to the window, and show it.">11-15 // Show it</button>
+</div></div><div class="bg-soft border border-subtle p-3.5 rounded-lg font-mono-code text-xs leading-relaxed" data-spot-note data-editable>A small window with a label and a button that counts clicks.</div></div></div>
     </section>
 
     <!-- ======================================================================
          SLIDE 12: HOW IT ALL CONNECTS (ARCHITECTURAL MIND-MAP)
          ====================================================================== -->
-    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="How It All Connects">
-      <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3">
-        <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>13 // COMPLETE ARCHITECTURE</div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>How It All Connects</h2>
-        </div>
-        <button id="btn-trace-map" class="brutal-btn-orange px-4 py-2 rounded-lg font-mono-code text-xs font-bold">TRACE SIGNAL FLOW &rarr;</button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-center">
-        <!-- Mind-Map Grid -->
-        <div class="lg:col-span-7 grid grid-cols-2 gap-4 relative">
-          <button data-map="events" class="map-node brutal-card bg-cream p-5 text-left cursor-pointer">
-            <div class="font-mono-code text-[10px] text-orange font-bold">01 // UI LAYER</div>
-            <div class="font-display text-xl font-bold mt-1" data-editable>Swing Events</div>
-            <div class="font-mono-code text-[11px] text-muted mt-1" data-editable>JButton &rarr; ActionEvent</div>
-          </button>
-
-          <button data-map="lambdas" class="map-node brutal-card bg-cream p-5 text-left cursor-pointer">
-            <div class="font-mono-code text-[10px] text-orange font-bold">02 // GLUE LAYER</div>
-            <div class="font-display text-xl font-bold mt-1" data-editable>Lambdas</div>
-            <div class="font-mono-code text-[11px] text-muted mt-1" data-editable>e -&gt; controller.run()</div>
-          </button>
-
-          <button data-map="pillars" class="map-node brutal-card bg-cream p-5 text-left ring-2 ring-[#FF5500] cursor-pointer">
-            <div class="font-mono-code text-[10px] text-orange font-bold">03 // DOMAIN LAYER</div>
-            <div class="font-display text-xl font-bold mt-1" data-editable>4 OOP Pillars</div>
-            <div class="font-mono-code text-[11px] text-muted mt-1" data-editable>Encapsulated Models</div>
-          </button>
-
-          <button data-map="exceptions" class="map-node brutal-card bg-cream p-5 text-left cursor-pointer">
-            <div class="font-mono-code text-[10px] text-orange font-bold">04 // SAFETY NET</div>
-            <div class="font-display text-xl font-bold mt-1" data-editable>Exceptions</div>
-            <div class="font-mono-code text-[11px] text-muted mt-1" data-editable>try / catch / finally</div>
-          </button>
-        </div>
-
-        <!-- Detail Inspector -->
-        <div class="lg:col-span-5 brutal-card bg-obsidian text-cream p-6 flex flex-col justify-between gap-5 min-h-[260px]">
-          <div class="space-y-3">
-            <div id="map-detail-tag" class="font-mono-code text-[11px] text-orange font-bold uppercase">01 // OOP PILLARS</div>
-            <h3 id="map-detail-title" class="font-display text-2xl font-bold">Encapsulated Domain Models</h3>
-            <p id="map-detail-desc" class="font-mono-code text-xs text-cream/80 leading-relaxed">Classes hold private app data. Inheritance and Polymorphism keep features modular.</p>
-          </div>
-          <div class="bg-cream/10 border border-orange/60 p-3.5 rounded-lg font-mono-code text-xs text-orange" id="map-detail-code">
-            private UserModel model = new AdminUser();
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="How It All Connects"><div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3"><div><div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>13 // THE BIG PICTURE</div><h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>How It All Connects</h2></div><button id="btn-trace-map" class="brutal-btn-orange px-4 py-2 rounded-lg font-mono-code text-xs font-bold">FOLLOW THE ARROWS &rarr;</button></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 content-center items-stretch"><div class="lg:col-span-4 brutal-card bg-soft p-5 flex flex-col justify-center gap-3"><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange" data-editable>IN SIMPLE WORDS</div><p class="font-display text-xl font-bold leading-snug" data-editable>Every click follows the same four steps.</p><p class="text-sm text-muted" data-editable><strong>Like:</strong> ordering food. You order, the kitchen reacts, the cooks work, and the meal arrives.</p><ul class="list-disc pl-5 space-y-2 text-sm border-t border-obsidian pt-3"><li data-editable><b>Events and lambdas</b> react to the user</li><li data-editable><b>Classes</b> do the real work</li><li data-editable><b>Exceptions</b> keep it all safe</li></ul></div><div class="lg:col-span-8 brutal-card bg-cream p-5 flex flex-col justify-center gap-5"><div><div class="font-mono-code text-[11px] font-bold uppercase tracking-widest text-orange mb-3" data-editable>Follow one click</div><div class="flex flex-col sm:flex-row items-center gap-3"><button class="flow-node w-full sm:flex-1 min-w-0 bg-cream border-obsidian border-2 rounded-lg px-3 py-4 text-center cursor-pointer transition-transform"><div class="font-mono-code text-[11px] font-bold text-orange">01</div><div class="font-display text-base font-bold mt-1" data-editable>User clicks</div><div class="font-mono-code text-[11px] text-muted mt-1" data-editable>a button makes an event</div></button><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><button class="flow-node w-full sm:flex-1 min-w-0 bg-cream border-obsidian border-2 rounded-lg px-3 py-4 text-center cursor-pointer transition-transform"><div class="font-mono-code text-[11px] font-bold text-orange">02</div><div class="font-display text-base font-bold mt-1" data-editable>Lambda reacts</div><div class="font-mono-code text-[11px] text-muted mt-1" data-editable>short code: e -&gt; ...</div></button><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><button class="flow-node w-full sm:flex-1 min-w-0 bg-cream border-obsidian border-2 rounded-lg px-3 py-4 text-center cursor-pointer transition-transform"><div class="font-mono-code text-[11px] font-bold text-orange">03</div><div class="font-display text-base font-bold mt-1" data-editable>Classes work</div><div class="font-mono-code text-[11px] text-muted mt-1" data-editable>they use the 4 pillars</div></button><div class="text-orange font-bold text-2xl leading-none text-center shrink-0 rotate-90 sm:rotate-0">&rarr;</div><button class="flow-node w-full sm:flex-1 min-w-0 bg-cream border-obsidian border-2 rounded-lg px-3 py-4 text-center cursor-pointer transition-transform"><div class="font-mono-code text-[11px] font-bold text-orange">04</div><div class="font-display text-base font-bold mt-1" data-editable>Screen updates</div><div class="font-mono-code text-[11px] text-muted mt-1" data-editable>the user sees the change</div></button></div></div><div class="border-2 border-dashed border-orange rounded-lg px-4 py-3 text-center font-mono-code text-xs font-bold" data-editable>EXCEPTION HANDLING: a safety net (try / catch) under every step</div><div id="flow-caption" class="bg-obsidian text-cream rounded-lg px-4 py-3 font-mono-code text-xs leading-relaxed min-h-[3.25rem] flex items-center">Press FOLLOW THE ARROWS, or click a box, to see each step.</div></div></div></section>
 
     <!-- ======================================================================
          SLIDE 13: FOCUSED RECAP MATRIX
          ====================================================================== -->
-    <section class="slide flex-col gap-6 min-h-[74vh]" data-slide-title="Recap">
-      <div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-4">
-        <div>
-          <div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>14 // KEY TAKEAWAYS</div>
-          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-1" data-editable>Java OOP Recap</h2>
-        </div>
-        <span class="font-mono-code text-xs text-muted" data-editable>6 Core Rules to Remember</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-auto">
-        <div class="brutal-card bg-cream p-5 space-y-2">
-          <div class="font-mono-code text-xs text-orange font-bold" data-editable>01 // OBJECTS</div>
-          <div class="font-display text-xl font-bold" data-editable>Blueprints &amp; State</div>
-          <div class="font-mono-code text-xs text-muted" data-editable>Classes define structure; each new instance owns isolated Heap state.</div>
-        </div>
-
-        <div class="brutal-card bg-cream p-5 space-y-2">
-          <div class="font-mono-code text-xs text-orange font-bold" data-editable>02 // ENCAPSULATION</div>
-          <div class="font-display text-xl font-bold" data-editable>Guard Your Fields</div>
-          <div class="font-mono-code text-xs text-muted" data-editable>Keep fields private; validate every change through public methods.</div>
-        </div>
-
-        <div class="brutal-card bg-cream p-5 space-y-2">
-          <div class="font-mono-code text-xs text-orange font-bold" data-editable>03 // INHERITANCE + POLY</div>
-          <div class="font-display text-xl font-bold" data-editable>Extend &amp; Dispatch</div>
-          <div class="font-mono-code text-xs text-muted" data-editable>Share common contracts; let JVM pick runtime behavior dynamically.</div>
-        </div>
-
-        <div class="brutal-card bg-cream p-5 space-y-2">
-          <div class="font-mono-code text-xs text-orange font-bold" data-editable>04 // ABSTRACTION</div>
-          <div class="font-display text-xl font-bold" data-editable>Hide Complexity</div>
-          <div class="font-mono-code text-xs text-muted" data-editable>Expose clean interfaces while shielding intricate internal steps.</div>
-        </div>
-
-        <div class="brutal-card bg-cream p-5 space-y-2">
-          <div class="font-mono-code text-xs text-orange font-bold" data-editable>05 // EXCEPTIONS</div>
-          <div class="font-display text-xl font-bold" data-editable>Fail Gracefully</div>
-          <div class="font-mono-code text-xs text-muted" data-editable>Wrap risky code in try/catch and always release resources in finally.</div>
-        </div>
-
-        <div class="brutal-card bg-obsidian text-cream p-5 space-y-2">
-          <div class="font-mono-code text-xs text-orange font-bold" data-editable>06 // SWING + LAMBDAS</div>
-          <div class="font-display text-xl font-bold" data-editable>Concise Event Wiring</div>
-          <div class="font-mono-code text-xs text-cream/80" data-editable>Replace verbose ActionListeners with clean 1-line lambda expressions.</div>
-        </div>
-      </div>
-
-      <div class="border-t-[1.5px] border-obsidian pt-3 flex flex-wrap items-center justify-between gap-2 font-mono-code text-xs">
-        <span class="font-bold text-orange" data-editable>THANK YOU // QUESTIONS?</span>
-        <span class="text-muted" data-editable>Press F for Full-View Presentation Mode</span>
-      </div>
-    </section>
+    <section class="slide flex-col gap-5 min-h-[74vh]" data-slide-title="Recap"><div class="flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-obsidian pb-3"><div><div class="font-mono-code text-xs text-orange font-bold uppercase tracking-widest" data-editable>14 // RECAP</div><h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-1" data-editable>Java OOP at a Glance</h2></div></div><div class="flex-1 flex flex-col justify-center gap-4 w-full"><div class="grid grid-cols-1 lg:grid-cols-[150px_1fr] gap-2 lg:gap-6 items-center border-t border-subtle pt-4"><div><div class="font-mono-code text-[11px] font-bold text-orange tracking-widest" data-editable>01</div><div class="font-display text-lg font-bold" data-editable>Foundation</div></div><div class="brutal-card bg-obsidian text-cream px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div class="font-display text-xl font-bold" data-editable>Class &amp; Object</div><div class="font-mono-code text-xs text-cream/75" data-editable>A class is the blueprint. An object is the real thing built from it.</div></div></div><div class="grid grid-cols-1 lg:grid-cols-[150px_1fr] gap-2 lg:gap-6 items-center border-t border-subtle pt-4"><div><div class="font-mono-code text-[11px] font-bold text-orange tracking-widest" data-editable>02</div><div class="font-display text-lg font-bold" data-editable>Four Pillars</div></div><div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><div class="brutal-card bg-cream p-4"><div class="font-mono-code text-[11px] font-bold text-orange" data-editable>A</div><div class="font-display text-lg font-bold mt-1" data-editable>Encapsulation</div><div class="font-mono-code text-[11px] text-muted mt-1" data-editable>Keep data private</div></div><div class="brutal-card bg-cream p-4"><div class="font-mono-code text-[11px] font-bold text-orange" data-editable>B</div><div class="font-display text-lg font-bold mt-1" data-editable>Inheritance</div><div class="font-mono-code text-[11px] text-muted mt-1" data-editable>Reuse the parent&rsquo;s code</div></div><div class="brutal-card bg-cream p-4"><div class="font-mono-code text-[11px] font-bold text-orange" data-editable>C</div><div class="font-display text-lg font-bold mt-1" data-editable>Polymorphism</div><div class="font-mono-code text-[11px] text-muted mt-1" data-editable>One call, many results</div></div><div class="brutal-card bg-cream p-4"><div class="font-mono-code text-[11px] font-bold text-orange" data-editable>D</div><div class="font-display text-lg font-bold mt-1" data-editable>Abstraction</div><div class="font-mono-code text-[11px] text-muted mt-1" data-editable>Hide the hard parts</div></div></div></div><div class="grid grid-cols-1 lg:grid-cols-[150px_1fr] gap-2 lg:gap-6 items-center border-t border-subtle pt-4"><div><div class="font-mono-code text-[11px] font-bold text-orange tracking-widest" data-editable>03</div><div class="font-display text-lg font-bold" data-editable>Toolkit</div></div><div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><div class="brutal-card-subtle px-4 py-3"><div class="font-display text-base font-bold" data-editable>Exceptions</div><div class="font-mono-code text-[11px] text-muted mt-0.5" data-editable>try / catch / finally</div></div><div class="brutal-card-subtle px-4 py-3"><div class="font-display text-base font-bold" data-editable>Events</div><div class="font-mono-code text-[11px] text-muted mt-0.5" data-editable>click &rarr; listener</div></div><div class="brutal-card-subtle px-4 py-3"><div class="font-display text-base font-bold" data-editable>Lambdas</div><div class="font-mono-code text-[11px] text-muted mt-0.5" data-editable>short code for one method</div></div><div class="brutal-card-subtle px-4 py-3"><div class="font-display text-base font-bold" data-editable>Swing</div><div class="font-mono-code text-[11px] text-muted mt-0.5" data-editable>windows and buttons</div></div></div></div></div><div class="border-t-[1.5px] border-obsidian pt-3 font-mono-code text-xs font-bold text-orange" data-editable>THANK YOU // QUESTIONS?</div></section>
 
   </main>
 
@@ -2995,14 +2698,14 @@
         "THEORY: OOP means writing programs with objects. An object keeps data and actions together. OOP stands on four pillars: Encapsulation, Inheritance, Polymorphism and Abstraction.\n\nVISUAL: In the old way, both cars share one speed. I speed up only the orange car, but the green car changes too. That is the problem. In OOP, each car object has its own speed, so the others do not change.\n\nCODE: Here is a Car class with a model and a speed. We create two objects using the word new. When car1 accelerates, only car1 changes. car2 stays at zero.",
         "THEORY: Encapsulation means keeping data safe inside a class. It is like an ATM. We use the buttons, but we cannot open the cash box. There are four access levels: private, default, protected and public.\n\nVISUAL: The balance is private. When I call deposit, the balance goes up. When I try to change the balance directly, it is blocked.\n\nCODE: The balance field is private. The deposit method checks the amount first. If the amount is zero or less, it throws an error. To read the balance, we use getBalance.",
         "THEORY: Inheritance means a child class gets features from a parent class. We use the word extends. It can be single, multilevel or hierarchical. Java does not allow two parent classes.\n\nVISUAL: Vehicle is the parent. ElectricCar and Drone are its children. Both get speed and stop from Vehicle. But each one moves in its own way.\n\nCODE: ElectricCar and Drone both extend Vehicle. They write their own move method. This is called overriding.",
-        "THEORY: Polymorphism means many forms. The same method name can work in different ways. Overriding happens when a child changes the parent method. Overloading means the same name with different inputs.\n\nVISUAL: I call the same send method. It can become an email, an SMS or a push notification. The call is the same, but the result is different.\n\nCODE: Notification is an interface. Email and Sms both implement it. In one loop, we call send, and Java picks the correct method while the program runs.",
+        "THEORY: Polymorphism means many forms. One action can give different results. Think of the word speak. A dog says woof, a cat says meow. Same word, different result. Overriding is when a child class writes its own version of the parent's method. Overloading is the same method name with different inputs, like adding two whole numbers or two decimals.\n\nVISUAL: I press the same speak button. With a Dog object, I get woof. With a Cat object, I get meow. The call is the same, but the object decides the result.\n\nCODE: Animal is the parent, with a speak method. Dog and Cat extend Animal and write their own speak. Now look at the last four lines. The variable is an Animal, but first it holds a Dog, then a Cat. Same call, pet dot speak, different result.",
         "THEORY: Abstraction means showing what something does and hiding how it does it. In Java, we use abstract classes and interfaces.\n\nVISUAL: The driver only presses Start Engine. Behind it, the car checks the key, pumps fuel and fires the spark. The driver does not need to know these steps.\n\nCODE: Engine is an abstract class. It only says that an engine must start. TurboEngine writes how it starts. The small steps are private, so they stay hidden.",
-        "THEORY: An exception is a problem that happens while the program runs. If we handle it, the program does not crash. There are checked exceptions, unchecked exceptions and errors.\n\nVISUAL: First I choose five. The code works, so catch is skipped. Now I choose zero. Dividing by zero causes an error, catch handles it, and finally still runs.\n\nCODE: The risky line is inside try. The catch block handles ArithmeticException. The finally block is used for cleanup, and it runs in both cases.",
-        "THEORY: An event is an action, like clicking a button. It is like a doorbell. Someone presses it, we hear it, and we open the door.\n\nVISUAL: The button is the source. When I click it, an ActionEvent object is created. It goes to the listener, and the actionPerformed method runs.\n\nCODE: First we create a button. Then we write an ActionListener. Finally, we connect them using addActionListener.",
-        "THEORY: A lambda is a short method without a name. It came in Java 8. It works only with a functional interface, which has exactly one abstract method.\n\nVISUAL: On one side is the old way, with many lines. On the other side is the lambda, with only one line. Both do the same job.\n\nCODE: ActionListener has only one method. So instead of writing a full anonymous class, we write e, an arrow, and the action.",
-        "THEORY: Swing is used to make windows, buttons and text boxes in Java. Layouts such as FlowLayout, BorderLayout and GridLayout decide where they go.\n\nVISUAL: This is a small counter app. Plus One increases the count. Toggle Alert changes the color. Reset sets everything back. Each button runs its own lambda.\n\nCODE: We create a window, a label and a button. A lambda updates the count when the button is clicked. invokeLater builds the window on the correct Swing thread.",
-        "Now let us connect everything. The user clicks a button, which creates an event. A lambda receives it and calls our objects. Those objects use the OOP pillars. Exception handling protects the program if something goes wrong.",
-        "To recap: a class is a blueprint and an object is the real thing. Keep data private. Reuse code with inheritance. Use one name in many forms. Hide hard details. Handle exceptions, and use lambdas for short event code. Thank you. Any questions?"
+        "THEORY: An exception is a problem that happens while the program is running. If we handle it, the program does not crash. Think of a payment that fails. The app shows a message instead of closing. We use three blocks: try, catch and finally.\n\nVISUAL: First I choose five. The code works, so catch is skipped. Now I choose zero. Dividing by zero causes a problem, catch handles it, and finally still runs.\n\nCODE: The risky line is inside try. If it fails, catch runs and prints a message. The finally block runs every time, with or without an error.",
+        "THEORY: An event is something that happens, like a click. Event handling is the code that runs when it happens. Think of a doorbell. Someone presses it, you hear it, and you open the door. In Java it is the same. The button is pressed, a click event is created, and our listener code runs.\n\nVISUAL: I click the button. That creates a click event. The event goes to the listener, and our code runs. The counter goes up each time.\n\nCODE: Three steps. Step one, create the button. Step two, write the listener, which says what to do on a click. Step three, connect them with addActionListener.",
+        "THEORY: A lambda is a short way to write a method without a name. It is like saying Open instead of writing a long letter. A lambda has inputs, an arrow, and an action. It works when the interface has just one method.\n\nVISUAL: On one side is the long way, with five lines. On the other side is the lambda, with one line. Both do the same job.\n\nCODE: ActionListener has only one method. So instead of the long version, we write e, an arrow, and what to do.",
+        "THEORY: Swing is how Java makes windows, buttons and text boxes. A window holds the parts, and a layout decides where each part goes.\n\nVISUAL: This is a small counter app. Plus One adds to the count. Toggle Alert changes the color. Reset sets everything back. Each button has its own lambda, and its line lights up when you click.\n\nCODE: Step one, make a window, a label and a button. Step two, add a lambda that adds one to the count and updates the label. Step three, add the parts to the window and show it.",
+        "Now let us connect everything. Follow the arrows. The user clicks a button. A lambda catches the click. The lambda calls our objects, and they use the four pillars. Then the screen updates. Under it all, exception handling is a safety net, so the program does not crash.",
+        "Let us recap with one picture. The foundation is class and object. On top of it stand four pillars. Encapsulation keeps data private. Inheritance reuses code. Polymorphism gives one call many results. Abstraction hides the hard parts. We also learned four tools: exceptions to stay safe, events to react to clicks, lambdas for short code, and Swing to build windows. Thank you. Any questions?"
       ];
 
       /* --------------------------------------------------------------------
@@ -4577,78 +4280,28 @@
       nodeDrone.addEventListener('click', () => selectInheritanceNode('drone'));
 
       // SLIDE 06: Polymorphism Runtime Morph
-      const polyOrder = ['email', 'sms', 'push'];
+      const polyOrder = ['dog', 'cat', 'cow'];
       let polyIdx = 0;
-
-      const polyCards = {
-        email: {
-          runtime: 'EmailNotification',
-          html: `
-            <div class="flex items-center justify-between border-b border-subtle pb-3">
-              <div class="flex items-center gap-2 font-mono-code text-xs font-bold">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="1.75"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                <span>SMTP // EMAIL DISPATCH</span>
-              </div>
-              <span class="font-mono-code text-[10px] bg-obsidian text-cream px-2 py-0.5 rounded">HTML PAYLOAD</span>
-            </div>
-            <div class="my-4 space-y-2">
-              <div class="font-mono-code text-xs text-muted">To: team@java.dev</div>
-              <div class="font-display text-2xl font-bold">Subject: Deploy Complete</div>
-              <div class="font-mono-code text-xs bg-soft p-3 rounded border border-subtle">Release v2.4 shipped via EmailNotification.send()</div>
-            </div>
-            <div class="font-mono-code text-[11px] text-orange font-bold">STATUS: DELIVERED VIA PORT 587</div>
-          `
-        },
-        sms: {
-          runtime: 'SmsNotification',
-          html: `
-            <div class="flex items-center justify-between border-b border-subtle pb-3">
-              <div class="flex items-center gap-2 font-mono-code text-xs font-bold">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="1.75"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>CELLULAR // SMS GATEWAY</span>
-              </div>
-              <span class="font-mono-code text-[10px] bg-orange text-cream px-2 py-0.5 rounded">160 CHARS MAX</span>
-            </div>
-            <div class="my-5 flex justify-start">
-              <div class="bg-obsidian text-cream px-5 py-3.5 rounded-2xl rounded-bl-sm max-w-sm">
-                <div class="font-mono-code text-[10px] text-orange mb-1">+1 (555) 019-2834</div>
-                <div class="font-display text-lg font-bold">Deploy Complete.</div>
-              </div>
-            </div>
-            <div class="font-mono-code text-[11px] text-muted">ROUTED VIA SmsNotification.send()</div>
-          `
-        },
-        push: {
-          runtime: 'PushNotification',
-          html: `
-            <div class="flex items-center justify-between border-b border-subtle pb-3">
-              <div class="flex items-center gap-2 font-mono-code text-xs font-bold">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-orange)" stroke-width="1.75"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                <span>MOBILE // PUSH BANNER</span>
-              </div>
-              <span class="font-mono-code text-[10px] border border-obsidian px-2 py-0.5 rounded">NOW</span>
-            </div>
-            <div class="my-4 border-2 border-obsidian bg-soft p-4 rounded-xl flex items-center justify-between">
-              <div>
-                <div class="font-mono-code text-[10px] uppercase font-bold text-orange">JAVA BUILDER APP</div>
-                <div class="font-display text-xl font-bold mt-0.5">Deploy Complete</div>
-              </div>
-              <div class="w-9 h-9 rounded-full bg-orange text-cream flex items-center justify-center font-mono-code text-xs font-bold">1</div>
-            </div>
-            <div class="font-mono-code text-[11px] text-orange font-bold">DISPATCHED VIA PushNotification.send()</div>
-          `
-        }
+      const polyData = {
+        dog: { name: 'Dog', icon: '&#128054;', say: 'Woof!' },
+        cat: { name: 'Cat', icon: '&#128049;', say: 'Meow!' },
+        cow: { name: 'Cow', icon: '&#128046;', say: 'Moo!' }
       };
-
       function renderPolymorphism(type) {
+        const d = polyData[type];
         const card = document.getElementById('poly-card');
-        document.getElementById('poly-runtime-type').textContent = polyCards[type].runtime;
+        document.getElementById('poly-runtime-type').textContent = d.name;
         card.style.transform = 'scale(0.97)';
         setTimeout(() => {
-          card.innerHTML = polyCards[type].html;
+          card.innerHTML = `
+            <div class="font-mono-code text-xs font-bold border-b border-subtle pb-3">animal.speak()</div>
+            <div class="my-4 flex items-center gap-5">
+              <div class="text-7xl">${d.icon}</div>
+              <div class="bg-obsidian text-cream px-6 py-4 rounded-2xl rounded-bl-sm"><div class="font-display text-3xl font-bold">${d.say}</div></div>
+            </div>
+            <div class="font-mono-code text-[11px] text-orange font-bold">The ${d.name} object ran its own speak() method.</div>`;
           card.style.transform = 'scale(1)';
         }, 90);
-
         document.querySelectorAll('.poly-pill').forEach(pill => {
           const active = pill.dataset.poly === type;
           pill.classList.toggle('bg-orange', active);
@@ -4657,19 +4310,17 @@
           pill.classList.toggle('border-cream/30', !active);
         });
       }
-
       document.querySelectorAll('.poly-pill').forEach(pill => {
         pill.addEventListener('click', () => {
           polyIdx = polyOrder.indexOf(pill.dataset.poly);
           renderPolymorphism(pill.dataset.poly);
         });
       });
-
       document.getElementById('btn-poly-trigger').addEventListener('click', () => {
         polyIdx = (polyIdx + 1) % polyOrder.length;
         renderPolymorphism(polyOrder[polyIdx]);
       });
-      renderPolymorphism('email');
+      renderPolymorphism('dog');
 
       // SLIDE 07: Abstraction 3D Flip Card & Engine Ignition
       const absCard = document.getElementById('abstraction-card');
@@ -4767,7 +4418,7 @@
           bFinally.style.borderColor = 'var(--accent-orange)';
           bFinally.style.transform = 'translateY(-4px)';
           sFinally.textContent = 'EXECUTED';
-          excConsole.textContent += '  |  finally: closeResources() ran.';
+          excConsole.textContent += '  |  finally: it always runs.';
         }, 1150));
       });
 
@@ -4786,7 +4437,7 @@
         pulse1.classList.add('running');
 
         setTimeout(() => {
-          document.getElementById('obs-src').textContent = 'JButton("Click")';
+          document.getElementById('obs-src').textContent = 'The button';
           document.getElementById('obs-time').textContent = now;
           obsNode2.style.borderColor = 'var(--accent-orange)';
 
@@ -4870,57 +4521,25 @@
         flashLambdaLine('lambda-line-reset', 'resetBtn Lambda');
       });
 
-      // SLIDE 12: Architectural Mind-Map
-      const mapDetails = {
-        pillars: {
-          tag: '03 // OOP PILLARS',
-          title: 'Encapsulated Domain Models',
-          desc: 'Classes hold private app data. Inheritance and Polymorphism keep features modular.',
-          code: 'private UserModel model = new AdminUser();'
-        },
-        events: {
-          tag: '01 // EVENT LOOP',
-          title: 'Swing Observer Pipeline',
-          desc: 'User clicks emit ActionEvent objects onto the Event Dispatch Thread.',
-          code: 'JButton -> ActionEvent -> EventQueue'
-        },
-        lambdas: {
-          tag: '02 // LAMBDAS',
-          title: 'Concise Action Wiring',
-          desc: 'One-line functional handlers connect UI events straight to model methods.',
-          code: 'saveBtn.addActionListener(e -> model.save());'
-        },
-        exceptions: {
-          tag: '04 // EXCEPTIONS',
-          title: 'Resilient Try-Catch Guards',
-          desc: 'Wraps risky IO or math inside handlers so the Swing UI never freezes or crashes.',
-          code: 'try { model.save(); } catch (IOException ex) { ... }'
-        }
-      };
-
-      function selectMapNode(key) {
-        const d = mapDetails[key];
-        document.getElementById('map-detail-tag').textContent = d.tag;
-        document.getElementById('map-detail-title').textContent = d.title;
-        document.getElementById('map-detail-desc').textContent = d.desc;
-        document.getElementById('map-detail-code').textContent = d.code;
-
-        document.querySelectorAll('.map-node').forEach(node => {
-          const active = node.dataset.map === key;
-          node.classList.toggle('ring-2', active);
-          node.classList.toggle('ring-[#FF5500]', active);
-          node.style.borderColor = active ? 'var(--accent-orange)' : 'var(--ink-black)';
+      // SLIDE 13: How It All Connects (flow diagram)
+      const flowNodes = Array.from(document.querySelectorAll('.flow-node'));
+      const flowCaption = document.getElementById('flow-caption');
+      const flowSteps = [
+        'A user clicks a button. This creates an event.',
+        'A lambda catches the event. It is short code that says what to do.',
+        'The lambda calls our objects. They use the 4 pillars.',
+        'The screen updates. If something goes wrong, try/catch keeps the program safe.'
+      ];
+      function selectFlow(i) {
+        flowNodes.forEach((n, k) => {
+          n.style.borderColor = k === i ? 'var(--accent-orange)' : 'var(--ink-black)';
+          n.style.transform = k === i ? 'translateY(-4px)' : 'none';
         });
+        flowCaption.textContent = flowSteps[i];
       }
-
-      document.querySelectorAll('.map-node').forEach(node => {
-        node.addEventListener('click', () => selectMapNode(node.dataset.map));
-      });
-
+      flowNodes.forEach((n, i) => n.addEventListener('click', () => selectFlow(i)));
       document.getElementById('btn-trace-map').addEventListener('click', () => {
-        ['events', 'lambdas', 'pillars', 'exceptions'].forEach((key, idx) => {
-          setTimeout(() => selectMapNode(key), idx * 680);
-        });
+        flowNodes.forEach((_, i) => setTimeout(() => selectFlow(i), i * 1100));
       });
 
       /* --------------------------------------------------------------------
@@ -5149,7 +4768,7 @@
          11d. AUTOSAVE + BACKUP (text edits, shapes, custom slides, speaker
               scripts, theme, slide backgrounds, current slide)
          -------------------------------------------------------------------- */
-      const SAVE_KEY = `oop-deck:${location.pathname}`;
+      const SAVE_KEY = `oop-deck:v3:${location.pathname}`;
 
       // Editable text blocks that can be addressed by position (skips shapes and demo-driven ids)
       function editableList(slide) {
